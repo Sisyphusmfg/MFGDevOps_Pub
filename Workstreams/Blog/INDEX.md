@@ -49,7 +49,7 @@ Published posts appear on the blog from their date. A draft is not filed in this
 
 | File | Date | Category | Status | Title |
 |------|------|----------|--------|-------|
-| [`posts/2026-11-25_Blog_From_README_To_Rulebook.md`](posts/2026-11-25_Blog_From_README_To_Rulebook.md) | 2026-11-25 | Systems | Published | From README to rulebook: turning engineering knowledge into guidance people and agents can follow |
+| [`posts/2026-11-25_Blog_From_README_To_Rulebook.md`](posts/2026-11-25_Blog_From_README_To_Rulebook.md) | 2026-11-25 | Systems | Published | From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow |
 
 ## Agent layer register (outside this folder, owned here)
 
