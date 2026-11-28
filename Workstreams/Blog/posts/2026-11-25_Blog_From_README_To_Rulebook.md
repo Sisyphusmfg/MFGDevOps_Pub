@@ -5,7 +5,7 @@ Document Type: Blog Post
 doc_type: record
 Status: Published
 agent_grounding: false
-title: "From README to rulebook: turning engineering knowledge into guidance people and agents can follow"
+title: "From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow"
 category: Systems
 date: 2026-11-25
 summary: "How a folder-of-READMEs habit became a machine-first repository that tells people and AI agents what a manufacturing system shall be defined as, or how a workflow shall work."
