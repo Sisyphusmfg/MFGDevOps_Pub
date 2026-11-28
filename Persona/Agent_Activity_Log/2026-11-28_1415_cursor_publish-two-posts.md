@@ -5,7 +5,7 @@ Status: Active
 agent_grounding: false
 Agent: Cursor cloud agent
 Timestamp: "2026-11-28T14:15:00-05:00"
-Pull Request: none
+Pull Request: https://github.com/Sisyphusmfg/MFGDevOps_Pub/pull/26
 Decisions: BLOG-D-02, BLOG-D-05, BLOG-D-06
 ---
 
