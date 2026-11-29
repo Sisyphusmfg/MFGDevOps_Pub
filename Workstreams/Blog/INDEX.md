@@ -3,7 +3,7 @@ title: Blog — Domain Index
 doc_type: readme-index
 domain: blog
 Contributed By: Marc Dugas
-Last Updated: 2026-11-28
+Last Updated: 2026-11-29
 Document Type: Domain Index
 Status: Active
 authority_rank: 1
@@ -21,7 +21,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-11-28 |
+| Last Updated | 2026-11-29 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -50,8 +50,8 @@ Published posts appear on the blog from their date. A draft is not filed in this
 | File | Date | Category | Status | Title |
 |------|------|----------|--------|-------|
 | [`posts/2026-11-25_Blog_From_README_To_Rulebook.md`](posts/2026-11-25_Blog_From_README_To_Rulebook.md) | 2026-11-25 | Systems | Published | From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow |
-| [`posts/2026-12-01_Blog_Thank_You_For_Writing_It_Down.md`](posts/2026-12-01_Blog_Thank_You_For_Writing_It_Down.md) | 2026-12-01 | Systems | Published | Thank you for writing it down: what a harness engineering article changed in my repositories |
-| [`posts/2026-12-08_Blog_IOED_Is_the_FMEA_of_Knowledge.md`](posts/2026-12-08_Blog_IOED_Is_the_FMEA_of_Knowledge.md) | 2026-12-08 | Systems | Published | The illusion of explanatory depth is the FMEA of knowledge |
+| [`posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md`](posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md) | 2026-11-29 | Systems | Published | Thank you for writing it down: what a harness engineering article changed in my repositories |
+| [`posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md`](posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md) | 2026-11-29 | Systems | Published | The illusion of explanatory depth is the FMEA of knowledge |
 
 ## Agent layer register (outside this folder, owned here)
 
