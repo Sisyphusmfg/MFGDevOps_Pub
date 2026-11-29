@@ -3,7 +3,7 @@ title: Sisyphusdev_Site — Domain Index
 doc_type: readme-index
 domain: sisyphusdev-site
 Contributed By: Marc Dugas
-Last Updated: 2026-11-26
+Last Updated: 2026-11-29
 Document Type: Domain Index
 Status: Active
 authority_rank: 1
@@ -22,7 +22,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-11-26 |
+| Last Updated | 2026-11-29 |
 
 ## Question → authoritative document
 
@@ -44,7 +44,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-11-24 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2026-11-29 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-11-22 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-11-25 | — | Domain agent instructions |
 | [`POSIWID_Design_Purpose_Accounts.md`](POSIWID_Design_Purpose_Accounts.md) | 2026-11-25 | 1 | Draft POSIWID design: optional sign-in (Neon Auth), personal and team spaces, Neon Postgres with row-level security, Worker `/api/*`, account approval by Marc (SDEV-D-19), decisions D1–D6 (all but D4 decided), phases P0–P6, measurable change |
@@ -63,7 +63,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 | [`site/public/logo-small.png`](site/public/logo-small.png) | 2026-11-22 | 1 | 120×105 copy for page headers (shown at 40 px, sharp on high-density screens). About 16 KB instead of 379 KB |
 | [`site/public/favicon.png`](site/public/favicon.png) | 2026-11-22 | 1 | 48×48 square copy for the browser tab |
 | [`site/public/apple-touch-icon.png`](site/public/apple-touch-icon.png) | 2026-11-22 | 1 | 180×180 square copy for phone home screens |
-| [`site/public/apps.json`](site/public/apps.json) | 2026-11-24 | 1 | App list: 2 Live (System Design and Analysis at `purpose.sisyphusdev.com`, MFGDevOps_Pub), 1 Building (Blog at `blog.sisyphusdev.com`), 2 Planned (IOED, AI Lab) |
+| [`site/public/apps.json`](site/public/apps.json) | 2026-11-29 | 1 | App list: 3 Live (System Design and Analysis at `purpose.sisyphusdev.com`, Blog at `blog.sisyphusdev.com`, MFGDevOps_Pub), 2 Planned (IOED, AI Lab) |
 | [`site/public/404.html`](site/public/404.html) | 2026-11-26 | — | Not-found page, with the logo and a footer link to `/privacy` |
 | [`worker/index.mjs`](worker/index.mjs) | 2026-11-26 | 1 | Routing Worker (SDEV-D-12): sends each app path on sisyphusdev.com to its subdomain (`/posiwid/`, `/design/`, `/goals/` → `purpose`; `/blog/` → `blog`) and opens `/` on each subdomain at its first page. Leaves `/privacy` for assets, which serves `privacy.html` at that path. Its daily `scheduled` handler POSTs the `BLOG_DEPLOY_HOOK` secret when `blog/schedule.json` shows a post is due (SDEV-D-13) |
 | [`worker/test/route.test.mjs`](worker/test/route.test.mjs) | 2026-11-26 | — | Tests for the routing Worker. `/privacy` is passed to assets unchanged on every host. Run `node --test Workstreams/Sisyphusdev_Site/worker/test/route.test.mjs` |

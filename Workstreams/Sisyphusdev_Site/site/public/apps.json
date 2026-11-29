@@ -16,8 +16,8 @@
   {
     "name": "Blog",
     "host": "blog.sisyphusdev.com",
-    "status": "Building",
-    "desc": "Notes on manufacturing, systems and AI. First posts are on the way.",
+    "status": "Live",
+    "desc": "Notes on manufacturing, systems and AI.",
     "tags": [
       "Writing"
     ],
