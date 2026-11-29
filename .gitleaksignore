@@ -1,0 +1,3 @@
+# Placeholder in the vendored Cloudflare workers-best-practices skill, shown as an
+# anti-pattern ("sk-live-abc123..."). It is not a real secret. PUB-D-15.
+.agents/skills/workers-best-practices/references/configuration.md:generic-api-key:82
