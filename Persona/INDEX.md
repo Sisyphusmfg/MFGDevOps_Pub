@@ -3,7 +3,7 @@ title: Persona — Domain Index
 doc_type: readme-index
 domain: persona
 Contributed By: Marc Dugas
-Last Updated: 2026-11-25
+Last Updated: 2026-11-28
 Document Type: Domain Index
 Status: Active
 authority_rank: 1
@@ -22,7 +22,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-11-25 |
+| Last Updated | 2026-11-28 |
 
 ## Question → authoritative document
 
@@ -64,7 +64,10 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`../scripts/check_activity_entry.py`](../scripts/check_activity_entry.py) | 2026-11-25 | 1 | Fails a pull request with no new, well-formed activity-log entry (PUB-D-13). Run `python3 scripts/check_activity_entry.py <base-sha> [<head-sha>]` |
 | [`../.github/workflows/activity-log-entry.yml`](../.github/workflows/activity-log-entry.yml) | 2026-11-25 | — | Runs the activity-entry check on every pull request |
 | [`../.github/workflows/secret-scan.yml`](../.github/workflows/secret-scan.yml) | 2026-11-25 | — | gitleaks scan of each pull request's commits, redacted; fails on a find (PUB-D-15) |
+| [`../.gitleaksignore`](../.gitleaksignore) | 2026-11-28 | — | False-positive allowlist for the secret scan: the vendored workers-best-practices example placeholder |
 | [`../.github/pull_request_template.md`](../.github/pull_request_template.md) | 2026-11-25 | 1 | Pull request description: Summary, `done_when` (PUB-D-14), Checks run, Rollback, Activity log, Concerns |
+| [`../.agents/skills/VENDORED.md`](../.agents/skills/VENDORED.md) | 2026-11-28 | — | Inventory of vendored skills in `.agents/skills/` (Cloudflare skills, Apache-2.0; Vercel `web-design-guidelines`, MIT) with source URLs, commits, license files and the update command. `agent_grounding: false` |
+| [`../skills-lock.json`](../skills-lock.json) | 2026-11-28 | — | Lockfile the skills CLI writes for `npx skills check` and `npx skills update` |
 
 ## Cross-links
 

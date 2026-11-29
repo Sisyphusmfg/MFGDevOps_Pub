@@ -61,6 +61,7 @@ Skills and agents: `.agents/` is canonical (`.agents/skills/<name>/SKILL.md`, `.
 | `posiwid-analysis` · `posiwid-measurement-simulator` | POSIWID modes, and predicting the result of a change. Route: [`Workstreams/POSIWID_Analysis/INDEX.md`](Workstreams/POSIWID_Analysis/INDEX.md) |
 | `machine-first-scaffold` | Scaffolding a new domain, following [`Persona/Machine_First_Method.md`](Persona/Machine_First_Method.md) (PUB-D-12). Route: [`Persona/INDEX.md`](Persona/INDEX.md) |
 | `decision-review` | Settling a domain's open decisions with the owner: list `proposed` rows, ask for a choice on each, record only the owner's answers |
+| Vendored web skills | Vendor-maintained guidance in [`.agents/skills/`](.agents/skills/): the Cloudflare skills and Vercel's `web-design-guidelines`. Sources, commits, licenses and how to update are in [`.agents/skills/VENDORED.md`](.agents/skills/VENDORED.md). |
 
 Methods agents follow live in Persona (PUB-D-05): [`Persona/Machine_First_Method.md`](Persona/Machine_First_Method.md), [`Persona/POSIWID_Method_Reference.md`](Persona/POSIWID_Method_Reference.md), [`Persona/POSIWID_Diagnostic_Grounding.md`](Persona/POSIWID_Diagnostic_Grounding.md) and [`Persona/POSIWID_Design_Goal_Agent.md`](Persona/POSIWID_Design_Goal_Agent.md). If a skill and its Persona method disagree, the Persona method wins.
 
