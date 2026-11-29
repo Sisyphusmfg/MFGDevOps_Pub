@@ -15,6 +15,14 @@ In 1970, Roger C. Conant and W. Ross Ashby published a nine-page paper with a ti
 
 Up to then, building a model of the thing you were trying to control was treated as optional—nice to have, if you had the time. Conant and Ashby proved it isn't optional at all. Under very broad conditions, any regulator that is maximally both successful and simple must be isomorphic with the system it regulates. As they put it informally: *"the best regulator of a system is one which is a model of that system in the sense that the regulator’s actions are merely the system’s actions as seen through a mapping h."*
 
+That mapping, `h`, is the function from the plant's states to the regulator's states and actions. For each relevant state or event in the plant, `h` picks the regulator's corresponding state or move.
+
+**Isomorphism** means the same shape, one to one. Every distinct state in the real system maps to its own distinct state in the model, and the relationships are preserved in both directions. A 1:1 wiring diagram is an isomorphism: every wire, sensor, and relay appears, and nothing is merged.
+
+**Homomorphism** means a similar shape, many to one. The model preserves the relationships that matter while simplifying, by grouping several real states into one. Three slightly different motor-overheat conditions can become one "over-temp fault" state when all three call for the same "stop and cool" response.
+
+A good regulator is at least a homomorphism of the plant. It drops the noise and keeps the relationships that affect control. Once you strip away the redundant states so it is maximally simple and still effective, what is left is an isomorphism of the relevant part of the plant. That is the Conant and Ashby condition.
+
 That theorem explains why so many "data-driven" factories still get blindsided—and why a real digital twin isn't a nice-to-have visualization layer in an AI-enabled manufacturing system. It is the minimum requirement for AI to regulate a plant at all.
 
 ## The Trap of the One-Coordinate Model
