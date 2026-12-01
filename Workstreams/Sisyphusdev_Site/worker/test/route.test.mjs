@@ -62,6 +62,25 @@ test("privacy reaches assets unchanged so /privacy can return the notice", async
   }
 });
 
+test("robots.txt is a static file on every host", async () => {
+  const env = {
+    ASSETS: { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname, { status: 200 }) },
+  };
+  for (const u of [
+    "https://sisyphusdev.com/robots.txt",
+    "https://www.sisyphusdev.com/robots.txt",
+    "https://purpose.sisyphusdev.com/robots.txt",
+    "https://blog.sisyphusdev.com/robots.txt",
+    "https://abc-mfgdevops-pub.example.workers.dev/robots.txt",
+  ]) {
+    assert.equal(r(u), null, u);
+    const res = await worker.fetch(new Request(u), env);
+    assert.equal(res.status, 200, u);
+    assert.equal(res.headers.get("location"), null, u);
+    assert.equal(await res.text(), "asset:/robots.txt", u);
+  }
+});
+
 test("fetch hands non-redirects to ASSETS", async () => {
   const env = { ASSETS: { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname) } };
   const ok = await worker.fetch(new Request("https://purpose.sisyphusdev.com/goals/"), env);
