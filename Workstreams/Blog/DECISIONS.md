@@ -2,7 +2,7 @@
 title: Blog — Decisions Log
 doc_type: decisions-log
 Contributed By: Marc Dugas
-Last Updated: 2026-11-25
+Last Updated: 2026-11-30
 Document Type: Decisions Log
 Status: Active
 agent_grounding: false
@@ -21,3 +21,4 @@ Why things are the way they are. Not for citing as fact.
 | 2026-11-24 | BLOG-D-04 — The blog uses the same fonts and off-white background as the rest of sisyphusdev.com | Marc chose "Same as my site" on 2026-11-24. Space Grotesk headings, Inter body, `#F4F5F2` background, white cards. | adopted |  |
 | 2026-11-25 | BLOG-D-05 — A post can be scheduled: `Status: Published` with a future `date` is merged now and appears on the blog on that date (America/New_York). Until then the build leaves it out | Marc, 2026-11-25: "I want to be able to make blog posts that delay publication." Uses the existing `date` field, so no new front matter. The post's Markdown is visible in this public repository from the merge, before its date. | adopted |  |
 | 2026-11-25 | BLOG-D-06 — Drafts are not written in this repository. A post comes here only when it is ready, with `Status: Published`, and the build stops on a `Status: Draft` post here | Marc, 2026-11-25, asked that draft posts stay out of this repository until they are ready. He chose a failing build over a written rule only, and moving the example draft out of this repository. A draft in a public repository can be read before it is ready. | adopted |  |
+| 2026-11-30 | BLOG-D-07 — A post with front matter `AI-Assisted: yes` shows this line at the bottom of the post body: "This post was written with AI assistance. Marc Dugas reviewed and edited it and takes editorial responsibility for it." | Marc, 2026-11-30: "Write the line at the bottom for blog posts assisted with AI." The line is a transparency notice. It is not a legal conclusion. Omit the field when the post was not written with AI assistance. Any other value stops the build. | adopted |  |

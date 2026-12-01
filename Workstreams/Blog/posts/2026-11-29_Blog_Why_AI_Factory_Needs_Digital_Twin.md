@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-11-29
+Last Updated: 2026-11-30
 Document Type: Blog Post
 doc_type: record
 Status: Published
@@ -9,6 +9,7 @@ title: "Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboar
 category: Systems
 date: 2026-11-29
 summary: "A real digital twin isn't a nice-to-have visualization layer in an AI-enabled manufacturing system; it is the minimum requirement for AI to regulate a plant at all. The quality of regulation is bounded by the quality of the model."
+AI-Assisted: yes
 ---
 
 In 1970, Roger C. Conant and W. Ross Ashby published a nine-page paper with a title that should sit on the wall of every manufacturing engineering office: *"Every good regulator of a system must be a model of that system"* (*International Journal of Systems Science*, 1970).
