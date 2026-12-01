@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-11-29
+Last Updated: 2026-11-30
 Document Type: Blog Post
 doc_type: record
 Status: Published
@@ -9,6 +9,7 @@ title: "Thank you for writing it down: what a harness engineering article change
 category: Systems
 date: 2026-11-29
 summary: "Trackmind's article on harness engineering gave me a checklist to hold my machine-first setup against. Here is what it found and what I changed in a day."
+AI-Assisted: yes
 ---
 
 Every so often someone publishes the thing you were trying to say, and says it better. Last week that was Trackmind, with an X article called [Harness Engineering: How to Fix Your Agent Without Changing the Model](https://x.com/0xTrackmind/status/2124105677748527453). I want to say thank you, in public, because writing like that is a gift. Somebody spent their time turning hard-won practice into something a stranger can use the same day. I used it the same day.

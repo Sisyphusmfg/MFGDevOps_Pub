@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-11-25
+Last Updated: 2026-11-30
 Document Type: Blog Post
 doc_type: record
 Status: Published
@@ -9,6 +9,7 @@ title: "From README to rulebook: Turning Engineering Knowledge Into Guidance Peo
 category: Systems
 date: 2026-11-25
 summary: "How a folder-of-READMEs habit became a machine-first repository that tells people and AI agents what a manufacturing system shall be defined as, or how a workflow shall work."
+AI-Assisted: yes
 ---
 
 Every programming class teaches the same habit: put a README in each folder that says what the folder is for. If you want to watch a fight start between two engineers, just wait for one to ask where some knowledge source is and the other to answer with "It's in the SharePoint". To get ahead of that, I at least started dropping README files in folders to provide some type of self sufficient bread crumb system.

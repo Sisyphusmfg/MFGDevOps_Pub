@@ -27,12 +27,13 @@ export function escapeHtml(s) {
 }
 
 // Front matter: "key: value" lines between --- markers. Quotes are stripped.
+// Keys may include hyphens (AI-Assisted) as well as letters, spaces and underscores.
 export function parseFrontMatter(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { data: {}, body: text };
   const data = {};
   for (const line of m[1].split(/\r?\n/)) {
-    const kv = line.match(/^([A-Za-z_][A-Za-z_ ]*):\s*(.*)$/);
+    const kv = line.match(/^([A-Za-z_][A-Za-z_ -]*):\s*(.*)$/);
     if (!kv) continue;
     let v = kv[2].trim();
     if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
@@ -116,6 +117,11 @@ export function slugFromFile(file) {
     .replace(/^-|-$/g, "");
 }
 
+// Shown at the bottom of a post when its front matter says `AI-Assisted: yes`.
+// A transparency line. It is not a legal conclusion.
+export const AI_ASSISTANCE_LINE =
+  "This post was written with AI assistance. Marc Dugas reviewed and edited it and takes editorial responsibility for it.";
+
 export function readPost(file, text) {
   const { data, body } = parseFrontMatter(text);
   const errors = [];
@@ -129,7 +135,12 @@ export function readPost(file, text) {
   if (!STATUSES.includes(status)) errors.push(`Status must be ${STATUSES.join(" or ")}`);
   const slug = data.slug || slugFromFile(file);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`slug "${slug}" must be lowercase words joined by hyphens`);
-  return { file, title, category, date, status, slug, summary: data.summary || "", body, errors };
+  let aiAssisted = false;
+  if (Object.hasOwn(data, "AI-Assisted")) {
+    if (String(data["AI-Assisted"]).toLowerCase() === "yes") aiAssisted = true;
+    else errors.push('AI-Assisted must be yes, or omit the field');
+  }
+  return { file, title, category, date, status, slug, summary: data.summary || "", body, errors, aiAssisted };
 }
 
 export function formatDate(iso) {
@@ -224,6 +235,11 @@ ${FOOT.replace("</body>", `<script>
 </body>`)}`;
 }
 
+function aiNotice(p) {
+  if (!p.aiAssisted) return "";
+  return `\n<p class="ai-notice">${escapeHtml(AI_ASSISTANCE_LINE)}</p>`;
+}
+
 export function renderPost(p) {
   return `${HEAD(`${p.title} — sisyphusdev blog`, p.summary || p.title)}
 <main class="wrap post">
@@ -232,7 +248,7 @@ export function renderPost(p) {
     <h1>${escapeHtml(p.title)}</h1>
     <time datetime="${p.date}">${formatDate(p.date)}</time>
     <div class="body">
-${markdownToHtml(p.body)}
+${markdownToHtml(p.body)}${aiNotice(p)}
     </div>
   </article>
   <p class="back"><a href="/blog/">← All posts</a></p>
@@ -282,6 +298,8 @@ time { display: block; font-size: 14px; color: var(--ink-3); }
 .post article { display: flex; flex-direction: column; gap: 16px; }
 .post h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); }
 .body { margin-top: 16px; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
+/* 14px --ink-3 (#4A5058) on --ground (#F4F5F2) is about 7.4:1, above WCAG 2.1 AA 4.5:1. */
+.ai-notice { margin: 36px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
 .body h2, .body h3, .body h4 { font-family: var(--head); color: var(--ink); letter-spacing: -.01em; margin: 36px 0 8px; }
 .body h2 { font-size: 28px; } .body h3 { font-size: 22px; } .body h4 { font-size: 18px; }
 .body blockquote { margin: 24px 0; padding: 4px 20px; border-left: 4px solid var(--accent); color: var(--ink); }

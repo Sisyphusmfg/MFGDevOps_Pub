@@ -3,7 +3,7 @@ title: Blog — Domain Index
 doc_type: readme-index
 domain: blog
 Contributed By: Marc Dugas
-Last Updated: 2026-11-29
+Last Updated: 2026-11-30
 Document Type: Domain Index
 Status: Active
 authority_rank: 1
@@ -21,14 +21,14 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-11-29 |
+| Last Updated | 2026-11-30 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
 
 | If the question is about… | Authoritative document | Rank |
 |---|---|---|
-| How to write, publish and schedule a post, and why a draft is not filed here | [`Post_Template.md`](Post_Template.md) | 1 |
+| How to write, publish and schedule a post, when to set `AI-Assisted`, and why a draft is not filed here | [`Post_Template.md`](Post_Template.md) | 1 |
 | What a post page and the post list look like, and how posts are built | [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 1 |
 | Which posts exist | Post register, below | 1 |
 | Whether the blog is live | [`../Sisyphusdev_Site/Sisyphusdev_Site_Status.md`](../Sisyphusdev_Site/Sisyphusdev_Site_Status.md) | 1 |
@@ -38,10 +38,10 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 
 | File | Updated | Rank | Description |
 |------|---------|------|-------------|
-| [`README.md`](README.md) | 2026-11-25 | — | Human onboarding |
+| [`README.md`](README.md) | 2026-11-30 | — | Human onboarding. Points at the `AI-Assisted` field |
 | [`AGENTS.md`](AGENTS.md) | 2026-11-25 | — | Agent instructions for this domain |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-11-25 | — | Decision log: BLOG-D-01 to BLOG-D-06 |
-| [`Post_Template.md`](Post_Template.md) | 2026-11-25 | 1 | Post front matter, file naming, the Markdown the build supports, how to publish and how to schedule a post (BLOG-D-05); a draft is not filed here (BLOG-D-06) |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-11-30 | — | Decision log: BLOG-D-01 to BLOG-D-07 |
+| [`Post_Template.md`](Post_Template.md) | 2026-11-30 | 1 | Post front matter, including optional `AI-Assisted: yes` (BLOG-D-07), file naming, the Markdown the build supports, how to publish and how to schedule a post (BLOG-D-05); a draft is not filed here (BLOG-D-06) |
 
 ## Post register
 
@@ -58,8 +58,8 @@ Published posts appear on the blog from their date. A draft is not filed in this
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-11-26 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. Leaves out Published posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05). Stops on a `Status: Draft` post (BLOG-D-06). Footer on the index and each post links to `/privacy`. No dependencies |
-| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-11-25 | — | Tests. Run `node --test scripts/test/build-blog.test.mjs` |
+| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-11-30 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. A post with `AI-Assisted: yes` gets a plain-HTML line at the bottom of the post body (BLOG-D-07). Leaves out Published posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05). Stops on a `Status: Draft` post (BLOG-D-06) and on an `AI-Assisted` value other than `yes`. Footer on the index and each post links to `/privacy`. No dependencies |
+| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-11-30 | — | Tests, including the AI-assistance line. Run `node --test scripts/test/build-blog.test.mjs` |
 
 ## Cross-links
 

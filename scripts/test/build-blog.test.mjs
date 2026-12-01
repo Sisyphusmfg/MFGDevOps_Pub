@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { markdownToHtml, readPost, slugFromFile, formatDate, build } from "../build-blog.mjs";
+import { markdownToHtml, readPost, slugFromFile, formatDate, build, renderPost, AI_ASSISTANCE_LINE } from "../build-blog.mjs";
 
 const post = (fm, body = "Hello **world**.") => `---\n${fm}\n---\n\n${body}\n`;
 const OK = 'Contributed By: Marc Dugas\nLast Updated: 2026-11-24\nDocument Type: Blog Post\ndoc_type: record\nStatus: Published\nagent_grounding: false\ntitle: "A: first post"\ncategory: Systems\ndate: 2026-11-24';
@@ -87,6 +87,57 @@ test("scheduled posts wait for their date (BLOG-D-05)", () => {
 
   const preview = build(posts, join(dir, "d"), { today: "2026-11-30", drafts: true });
   assert.equal(preview.length, 3);
+});
+
+test("AI-Assisted: yes renders a static line at the bottom of the post body", () => {
+  const line = "This post was written with AI assistance. Marc Dugas reviewed and edited it and takes editorial responsibility for it.";
+  assert.equal(AI_ASSISTANCE_LINE, line);
+
+  const assisted = readPost("2026-11-24_Blog_First_Post.md", post(OK + "\nAI-Assisted: yes"));
+  assert.deepEqual(assisted.errors, []);
+  assert.equal(assisted.aiAssisted, true);
+  const html = renderPost(assisted);
+  const at = html.indexOf(`<p class="ai-notice">${line}</p>`);
+  assert.ok(at > html.indexOf("<div class=\"body\">"));
+  assert.ok(at > html.lastIndexOf("Hello"));
+  assert.ok(at < html.indexOf('class="back"'));
+  assert.ok(at < html.indexOf("<footer"));
+  assert.doesNotMatch(html, /<script/);
+
+  const quoted = readPost("2026-11-24_Blog_First_Post.md", post(OK + '\nAI-Assisted: "yes"'));
+  assert.equal(quoted.aiAssisted, true);
+  assert.deepEqual(quoted.errors, []);
+  const upper = readPost("2026-11-24_Blog_First_Post.md", post(OK + "\nAI-Assisted: Yes"));
+  assert.equal(upper.aiAssisted, true);
+
+  const plain = readPost("2026-11-24_Blog_First_Post.md", post(OK));
+  assert.equal(plain.aiAssisted, false);
+  assert.equal(plain.errors.length, 0);
+  const plainHtml = renderPost(plain);
+  assert.equal(plainHtml.includes(line), false);
+  assert.equal(plainHtml.includes("ai-notice"), false);
+
+  const bad = readPost("x.md", post(OK + "\nAI-Assisted: no"));
+  assert.ok(bad.errors.some((e) => e.includes("AI-Assisted must be yes")));
+
+  const dir = mkdtempSync(join(tmpdir(), "blog-ai-"));
+  const posts = join(dir, "posts");
+  mkdirSync(posts);
+  writeFileSync(join(posts, "2026-11-24_Blog_Assisted.md"), post(OK + "\nAI-Assisted: yes", "Body paragraph."));
+  writeFileSync(join(posts, "2026-11-23_Blog_Alone.md"), post(OK.replace("date: 2026-11-24", "date: 2026-11-23").replace('"A: first post"', "Alone"), "Solo paragraph."));
+  const out = join(dir, "out");
+  build(posts, out, { today: "2026-11-30" });
+  const page = readFileSync(join(out, "assisted", "index.html"), "utf8");
+  const pageAt = page.indexOf(line);
+  assert.ok(pageAt > page.indexOf("Body paragraph."));
+  assert.ok(pageAt < page.indexOf("<footer"));
+  assert.doesNotMatch(page, /<script/);
+  assert.match(readFileSync(join(out, "blog.css"), "utf8"), /\.ai-notice \{[^}]*color: var\(--ink-3\)/);
+  assert.equal(readFileSync(join(out, "alone", "index.html"), "utf8").includes(line), false);
+  assert.equal(readFileSync(join(out, "index.html"), "utf8").includes(line), false);
+
+  writeFileSync(join(posts, "2026-11-22_Blog_Bad.md"), post(OK.replace("date: 2026-11-24", "date: 2026-11-22").replace('"A: first post"', "Bad") + "\nAI-Assisted: maybe"));
+  assert.throws(() => build(posts, join(dir, "bad"), { today: "2026-11-30" }), /AI-Assisted must be yes/);
 });
 
 test("today is the America/New_York calendar day", async () => {
