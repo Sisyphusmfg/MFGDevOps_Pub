@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-11-30
+Last Updated: 2026-12-03
 Document Type: Template
 doc_type: procedure
 Status: Active
@@ -17,7 +17,7 @@ A draft is not filed in this repository (BLOG-D-06). This page is the post forma
 2. Fill in the front matter and write the post below it. If an AI tool helped write the post, set `AI-Assisted: yes`. Omit that field when it did not.
 3. Add a row for the file to the post register in [`INDEX.md`](INDEX.md).
 4. Set `Status: Published` and open a pull request. Merging publishes the post. Publishing is a publication (PUB-D-04): the pull request says so.
-5. To schedule a post (BLOG-D-05), set `Status: Published` and set `date` to the day it should appear. Merge any time before then. The site checks once a day, at about 6:15 AM New York time in winter (7:15 AM in summer), and rebuilds when a scheduled date has arrived. The post's Markdown is public in the repository from the merge.
+5. To schedule a post (BLOG-D-05), set `Status: Published` and set `date` to the day it should appear. Merge any time before then. The site checks once a week, on Monday at 11:15 UTC (about 6:15 AM New York time in winter, 7:15 AM in summer), and rebuilds when a scheduled date has arrived. A dated post can go live up to six days after its date. The post's Markdown is public in the repository from the merge.
 
 ```markdown
 ---
