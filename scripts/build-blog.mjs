@@ -351,7 +351,7 @@ export function build(postsDir, outDir, { drafts = false, today = todayInNewYork
     mkdirSync(join(outDir, p.slug), { recursive: true });
     writeFileSync(join(outDir, p.slug, "index.html"), renderPost(p));
   }
-  // The Worker's daily check reads this to decide whether a rebuild is due
+  // The Worker's weekly Monday check reads this to decide whether a rebuild is due
   // (SDEV-D-13). Only the date is written; titles stay out of the built site.
   writeFileSync(join(outDir, "schedule.json"), JSON.stringify({ built: today, next: scheduled.length ? scheduled[0].date : null }) + "\n");
   posts.scheduled = scheduled;

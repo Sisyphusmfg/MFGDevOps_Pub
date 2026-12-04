@@ -51,9 +51,10 @@ export function route(url) {
 
 // Scheduled blog posts (BLOG-D-05, SDEV-D-13). The site is static, so a post
 // dated in the future only appears when the site is rebuilt on or after its
-// date. Once a day the cron trigger in wrangler.jsonc reads the deployed
-// blog/schedule.json; when its next date has arrived, it POSTs the Workers
-// Builds deploy hook, which rebuilds main and publishes the post.
+// date. Once a week (Monday, 11:15 UTC) the cron trigger in wrangler.jsonc
+// reads the deployed blog/schedule.json; when its next date has arrived, it
+// POSTs the Workers Builds deploy hook, which rebuilds main and publishes
+// the post. A dated post can go live up to six days after its date.
 // The hook URL is the Worker secret BLOG_DEPLOY_HOOK, never a file.
 export function todayInNewYork(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
