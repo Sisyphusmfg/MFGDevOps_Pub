@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-11-25
+Last Updated: 2026-12-07
 Document Type: Root README / Router
 Topic: MFGDevOps_Pub — public manufacturing engineering and AI work
 Status: Active
@@ -29,6 +29,7 @@ The public, machine-first workspace for Sisyphus Manufacturing: tools, methods a
 | `Workstreams/POSIWID_Analysis/` | POSIWID work: agent layer routing, facilitation template, analysis register, and the POSIWID and POSIWID Design forms at purpose.sisyphusdev.com | [`Workstreams/POSIWID_Analysis/INDEX.md`](Workstreams/POSIWID_Analysis/INDEX.md) |
 | `Workstreams/Goal_Agent/` | How AI manages goals: method, goal-agent and skills, templates, engagement register, and the goal form at purpose.sisyphusdev.com/goals | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
 | `Workstreams/Blog/` | The blog at blog.sisyphusdev.com: one Markdown file per post, the post template and the post register | [`Workstreams/Blog/INDEX.md`](Workstreams/Blog/INDEX.md) |
+| `Workstreams/Product_Lifecycle/` | Product design lifecycle from requirements to end of life, and the manufacturing system for one fastened joint | [`Workstreams/Product_Lifecycle/INDEX.md`](Workstreams/Product_Lifecycle/INDEX.md) |
 | `.agents/` (`.claude/`, `.cursor/` point to it) | AI agent layer: `goal-agent` and five goal skills; `posiwid-facilitator`, `posiwid-analyst` and two POSIWID skills | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
 | `wrangler.jsonc` · `scripts/` | Cloudflare Worker config and the build that assembles the site. Merging to `main` deploys (SDEV-D-05) | [`Workstreams/Sisyphusdev_Site/INDEX.md`](Workstreams/Sisyphusdev_Site/INDEX.md) |
 | `.github/workflows/` | CI: the check that GitHub links under `Sisyphusmfg` point only at `MFGDevOps_Pub` (PUB-D-03) | [`public-link-check.yml`](.github/workflows/public-link-check.yml) |
