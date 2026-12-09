@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility statement — sisyphusdev</title>
+<meta name="description" content="Accessibility statement for sisyphusdev.com and its subdomains. The site targets WCAG 2.1 Level AA. How to report a barrier.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --ground: #F4F5F2;
+    --ink: #15181C;
+    --ink-2: #3B4148;
+    --line: #D5D8D2;
+    --link: #1D4ED8;
+    --link-hover: #1E3A8A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { color: var(--link-hover); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .wrap { max-width: 42rem; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 19px; text-decoration: none; }
+  .brand:hover { color: var(--ink); }
+  main { padding-top: 40px; padding-bottom: 64px; }
+  h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; }
+  code { font-family: ui-monospace, monospace; font-size: 0.95em; overflow-wrap: anywhere; }
+  h2 { margin: 2.2rem 0 0.6rem; font-size: 1.45rem; line-height: 1.25; }
+  h3 { margin: 1.4rem 0 0.4rem; font-size: 1.15rem; line-height: 1.3; }
+  p, li { color: var(--ink); }
+  .lede, .meta { color: var(--ink-2); }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: 0.35rem 0; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { padding-top: 20px; padding-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://sisyphusdev.com/">
+      <img src="/logo-small.png" alt="" width="40" height="35">
+      sisyphusdev
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Accessibility statement</h1>
+  <p class="meta">Last reviewed: 2026-12-08</p>
+  <p class="lede">This statement covers sisyphusdev.com and its subdomains, including www.sisyphusdev.com, purpose.sisyphusdev.com and blog.sisyphusdev.com. You can read it with JavaScript turned off.</p>
+
+  <h2>Target</h2>
+  <p>Sisyphus Manufacturing targets WCAG 2.1 Level AA for these sites.</p>
+  <p>This page states that target and how to report a barrier. It does not claim that every page conforms to WCAG 2.1 AA. It is not a legal conclusion.</p>
+
+  <h2>Known limitations</h2>
+  <p>No completed accessibility audit is recorded for these sites. The limits below are what the pages do today. Other barriers may exist and are not listed here.</p>
+  <ul>
+    <li>The POSIWID, POSIWID Design, and Goal tools need JavaScript. Without it, the forms do not run.</li>
+    <li>The home page fills its app list with a script that reads <a href="/apps.json">the app list</a>. Without JavaScript, that list is empty. The page then points to the same file.</li>
+  </ul>
+
+  <h2>Report a barrier</h2>
+  <p>Email <a href="mailto:Marc.Dugas@sisyphusmfg.com">Marc.Dugas@sisyphusmfg.com</a>. Include the page address and what stopped you.</p>
+  <p>Mail sent to that address is read, and the report is used to look at the page you name. This statement does not set a response time.</p>
+
+  <h2>Changes</h2>
+  <p>This statement was last reviewed on 2026-12-08. When it changes, the date on this page changes.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© Sisyphus Manufacturing · Anderson, SC</span>
+    <span><a href="/privacy">Privacy</a> · <a href="/accessibility" aria-current="page">Accessibility</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -49,6 +49,7 @@ test("build: published only, newest first, a draft stops the build unless --draf
   assert.ok(index.indexOf("Newer") < index.indexOf("Older"));
   assert.match(index, /class="flag">AI</);
   assert.match(index, /class="card featured"[^>]*data-cat="AI"/);
+  assert.match(index, /<a href="\/privacy">Privacy<\/a> · <a href="\/accessibility">Accessibility<\/a>/);
   assert.ok(existsSync(join(out, "newer", "index.html")));
   assert.ok(!existsSync(join(out, "draft")));
   writeFileSync(join(posts, "2026-11-26_Blog_Broken.md"), post("title: Broken"));

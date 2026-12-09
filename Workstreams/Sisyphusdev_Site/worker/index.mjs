@@ -2,8 +2,10 @@
 // Static files come from dist/ through the ASSETS binding. This script sends
 // app paths to the subdomain that owns them and opens the app at its first tool.
 // The privacy notice is dist/privacy.html. Assets HTML handling serves that file
-// at /privacy with status 200. Do not rewrite /privacy to /privacy/index.html:
-// that path is redirected back to /privacy, which loops.
+// at /privacy with status 200. The accessibility statement is
+// dist/accessibility.html, served at /accessibility the same way.
+// Do not rewrite /privacy or /accessibility to /<name>/index.html:
+// that path is redirected back to the extensionless path, which loops.
 // Owner domain: Workstreams/Sisyphusdev_Site/ (see its INDEX.md).
 
 // Subdomain -> the app paths it serves and the path "/" opens.
@@ -45,7 +47,7 @@ export function route(url) {
     }
   }
   // Every other host (workers.dev previews included) and path serves files as-is.
-  // /privacy is one of those paths. It must reach ASSETS unchanged.
+  // /privacy and /accessibility are two of those paths. They must reach ASSETS unchanged.
   return null;
 }
 
