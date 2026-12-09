@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-12-03
+Last Updated: 2026-12-08
 Document Type: Status Report
 doc_type: record
 Topic: Sisyphusdev_Site — live status
@@ -48,6 +48,7 @@ Source: Cloudflare API output, 2026-11-22
 | 2026-11-26 | `curl` of HTML on sisyphusdev.com, www, purpose (`/posiwid/`, `/design/`, `/goals/`) and blog, plus a fetch of the served HTML | From this environment, `curl` of those HTML URLs returned HTTP 403 with `cf-mitigated: challenge`, script `/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1`, header `server: cloudflare`, and no `Set-Cookie`. `https://sisyphusdev.com/robots.txt` returned 200 (that file is not in this repo). Fetched HTML of the real pages includes Google Fonts (`fonts.googleapis.com`), a Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`), and `/cdn-cgi/challenge-platform/scripts/jsd/main.js`. `wrangler.jsonc` has no observability or logpush block. A privacy notice is not deployed yet |
 | 2026-11-26 | After pull request #21 merged: fetch `https://sisyphusdev.com/privacy` | HTTP 307. The Worker rewrote `/privacy` to `/privacy/index.html`, and assets HTML handling redirects that path back to `/privacy`, so the notice did not load. Fix: serve `privacy.html` at `/privacy` and do not rewrite the path |
 | 2026-11-30 | `curl` of `/robots.txt` and `/sitemap.xml` on sisyphusdev.com, www, blog and purpose | From this environment those hosts are not in the network allowlist. `curl` exited 35 (`SSL_ERROR_SYSCALL`) and a fetch of the same URLs was rejected. GitHub contents API returned 404 for `Workstreams/Sisyphusdev_Site/site/public/robots.txt` (the folder lists 404.html, apple-touch-icon.png, apps.json, favicon.png, index.html, logo-small.png, logo.png, privacy.html). This pull request adds `robots.txt`. It is not on the live site until merge |
+| 2026-12-08 | `curl -sI` of `https://sisyphusdev.com/` and `https://sisyphusdev.com/accessibility`; Lighthouse 12.8.2 on the live home page; local `wrangler dev` on `127.0.0.1:8787` | `curl` of both live URLs returned HTTP 403 with `cf-mitigated: challenge` and no `Set-Cookie`. Headless Chrome Lighthouse reached `https://sisyphusdev.com/`: performance 100, accessibility 100, best-practices 82 (deprecated APIs), SEO 100. Lighthouse on `https://sisyphusdev.com/accessibility` got HTTP 404, so the statement is not on the live site. Local Worker: `GET /accessibility` is 200 with the full statement and no `Set-Cookie` when `Host` is `sisyphusdev.com`, `www.sisyphusdev.com`, `purpose.sisyphusdev.com`, `blog.sisyphusdev.com`, or a preview host. `/accessibility/` is 307 to `/accessibility`. Lighthouse on the local home page and `/accessibility`: performance 100, accessibility 100, best-practices 100, SEO 100. The statement goes live on merge |
 
 ## Deploy log
 
@@ -56,6 +57,7 @@ Source: Cloudflare API output, 2026-11-22
 | 2026-11-22 | — | Workers Builds failed: no Wrangler config at repo root | — |
 | 2026-11-26 | pending merge | Observability block added to `wrangler.jsonc` (SDEV-D-21). Takes effect on the deploy after merge; check Workers & Pages → `mfgdevops-pub` → Observability shows logs and traces | — |
 | 2026-12-03 | pending merge | Cron trigger in `wrangler.jsonc` changed from daily `15 11 * * *` to weekly Monday `15 11 * * MON` (SDEV-D-13). Takes effect on the deploy after merge. Not checked live in this session | — |
+| 2026-12-08 | pending merge | Accessibility statement `accessibility.html` served at `/accessibility` on every host, with a footer link beside Privacy (MPUB-D-42). Takes effect on the deploy after merge | Local `wrangler dev`: `/accessibility` 200, no `Set-Cookie`. Live URL still 404 until merge |
 
 ## Open items
 

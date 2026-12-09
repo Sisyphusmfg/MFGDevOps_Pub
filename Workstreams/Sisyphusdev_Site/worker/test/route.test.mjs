@@ -38,6 +38,11 @@ test("everything else is served as-is", () => {
     "https://purpose.sisyphusdev.com/privacy",
     "https://blog.sisyphusdev.com/privacy",
     "https://abc-mfgdevops-pub.example.workers.dev/privacy",
+    "https://sisyphusdev.com/accessibility",
+    "https://www.sisyphusdev.com/accessibility/",
+    "https://purpose.sisyphusdev.com/accessibility",
+    "https://blog.sisyphusdev.com/accessibility",
+    "https://abc-mfgdevops-pub.example.workers.dev/accessibility",
   ]) assert.equal(r(u), null, u);
 });
 
@@ -54,6 +59,27 @@ test("privacy reaches assets unchanged so /privacy can return the notice", async
     "https://purpose.sisyphusdev.com/privacy",
     "https://blog.sisyphusdev.com/privacy",
     "https://preview.example.workers.dev/privacy",
+  ]) {
+    const res = await worker.fetch(new Request(u), env);
+    assert.equal(res.status, 200, u);
+    assert.equal(res.headers.get("location"), null, u);
+    assert.equal(await res.text(), "asset:" + new URL(u).pathname, u);
+  }
+});
+
+test("accessibility reaches assets unchanged so /accessibility can return the statement", async () => {
+  // dist/accessibility.html is served at /accessibility by assets HTML handling (200).
+  // Rewriting the request to /accessibility/index.html makes assets redirect back
+  // to /accessibility, and the Worker would loop.
+  const env = {
+    ASSETS: { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname, { status: 200 }) },
+  };
+  for (const u of [
+    "https://sisyphusdev.com/accessibility",
+    "https://www.sisyphusdev.com/accessibility/",
+    "https://purpose.sisyphusdev.com/accessibility",
+    "https://blog.sisyphusdev.com/accessibility",
+    "https://preview.example.workers.dev/accessibility",
   ]) {
     const res = await worker.fetch(new Request(u), env);
     assert.equal(res.status, 200, u);
