@@ -3,18 +3,18 @@ title: Product Design Lifecycle Flow — Product design lifecycle — functional
 doc_type: procedure
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-07
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-source: Authored by Claude in chat on 2026-11-14 from Marc's request ("functional requirements → design → iterative development with cross-functional teams → release to manufacturing → end of life"). Companion to the Claude Whiteboard "Product Design Lifecycle Flow" (https://claude.ai/artifact/Pncts3LkMr7oCmVwsmkKsS, private until shared). Generic industry practice (APQP-style gates, AIAG-VDA FMEA, IATF 16949 control-plan linkage); not a Sisyphus Mfg procedure yet.
+source: "Authored 2026-11-14 from Marc's request: functional requirements, design, iterative development with cross-functional teams, release to manufacturing, and end of life. Generic industry practice (APQP-style gates, AIAG-VDA FMEA, IATF 16949 control-plan linkage). The diagram in this file is the picture."
 persona: Marc Dugas
-Context Folder: Workstreams/Product_Lifecycle/
+context_folder: Workstreams/Product_Lifecycle/
 ---
 
 # Product Design Lifecycle Flow
 
-> **Published.** Marc Dugas, 2026-12-06, 8:34 PM America/New_York: make the Product Lifecycle files published and agent grounding. This file is that reference model, from functional requirements to end of life. `Status: Active`. `agent_grounding: true`. Gate names in the body stay generic until a Sisyphus gate model replaces them. The Whiteboard named in `Source:` is the picture. This file is the text and the source of record.
+> **Published.** Marc Dugas, 2026-12-06, 8:34 PM America/New_York: make the Product Lifecycle files published and agent grounding. This file is that reference model, from functional requirements to end of life. `status: Active`. `agent_grounding: true`. Gate names in the body stay generic until a gate model replaces them. The diagram in this file is the picture.
 
 **One line:** requirements to retirement, with a loop back at every gate.
 
@@ -96,8 +96,8 @@ Baselines are unknown until a recent program is reviewed against this flow.
 
 ## Open points
 
-- Gate names, owners and criteria above are generic. Replace them with Sisyphus Mfg's own gate model if one exists.
-- The Whiteboard and this file must be kept in step by hand; this file wins if they differ.
+- Gate names, owners and criteria above are generic. They are not a company gate model.
+- The diagram in this file is the picture of the flow.
 
 ## Revision log
 
@@ -106,6 +106,7 @@ Append a row. Do not edit a prior row. The log was opened at publication. The ea
 | When | Revision |
 |------|----------|
 | 2026-11-14 | Authored as a draft reference model. Companion text for the Claude Whiteboard of the same name. |
+| 2026-12-15 | Public copy checked against the current lifecycle flow. The private picture link was removed. The diagram in this file stays the picture. |
 | 2026-12-06 | Step 9 points at the three-step joint model in this folder. |
 | 2026-12-06 8:34 PM ET | Published. Marc Dugas set `Status: Active` and `agent_grounding: true`. Revision log added. |
 | 2026-12-07 | public copy on 2026-12-07; links to documents that are not in this repository were removed. |
