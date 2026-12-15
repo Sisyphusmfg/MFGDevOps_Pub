@@ -58,6 +58,7 @@ test("the built home page lists every app and drops the empty state", () => {
   assert.doesNotMatch(html, /<noscript>/i);
   assert.match(html, /data-f="All"/);
   assert.match(html, /function showFiltered/);
+  assert.match(html, /\.card\[hidden\] \{\s*display:\s*none;\s*\}/);
 });
 
 test("a status outside Live, Building and Planned stops the build", () => {

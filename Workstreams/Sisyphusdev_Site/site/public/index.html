@@ -43,6 +43,7 @@
   .filters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   .card { display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card[hidden] { display: none; }
   .card .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .host { font-family: var(--mono); font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
   .status { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
