@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-12-08
+Last Updated: 2026-12-14
 Document Type: Procedure
 doc_type: procedure
 Topic: Build, preview, deploy, add an app, and roll back sisyphusdev.com
@@ -29,6 +29,10 @@ Cloudflare Workers Builds watches `main` on `Sisyphusmfg/MFGDevOps_Pub`. On ever
 | `/accessibility` on every host the Worker serves (apex, www, purpose, blog, and preview hosts) | `/accessibility.html` | `Workstreams/Sisyphusdev_Site/site/public/accessibility.html` |
 
 The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static files (SDEV-D-12). On `sisyphusdev.com` and `www.sisyphusdev.com` it redirects `/posiwid/`, `/design/` and `/goals/` (301) to `purpose.sisyphusdev.com`. On `purpose.sisyphusdev.com` it sends `/` to `/posiwid/`. The privacy notice is `dist/privacy.html`. Assets HTML handling (`auto-trailing-slash`) serves that file at `/privacy` with status 200, and redirects `/privacy/` to `/privacy`. The accessibility statement is `dist/accessibility.html`, served at `/accessibility` the same way, including the redirect from `/accessibility/` to `/accessibility`. The Worker does not rewrite `/privacy` or `/accessibility`. Rewriting either path to `/<name>/index.html` makes assets redirect back to the extensionless path, which loops. Every other request, including previews on `workers.dev`, is a static file from `dist/`. To add an app on its own subdomain: add its folder to `scripts/build-site.sh`, its subdomain and paths to `APPS` in the script, a custom-domain route in `wrangler.jsonc`, and a card in `apps.json`. Run the tests with `node --test Workstreams/Sisyphusdev_Site/worker/test/route.test.mjs`.
+
+## What the build writes into the home page (MPUB-D-04)
+
+`scripts/build-home.mjs` reads `site/public/apps.json` and writes one card per entry into `dist/index.html`, plus the app count and the Live, Building and Planned numbers. The status filters hide and show those cards. With JavaScript off, every card is visible and the count matches the file. Adding an app is still one entry in `apps.json`.
 
 **Merging to `main` publishes the site.** Treat every merge that touches these folders, `wrangler.jsonc` or `scripts/build-site.sh` as a publication (PUB-D-04).
 
