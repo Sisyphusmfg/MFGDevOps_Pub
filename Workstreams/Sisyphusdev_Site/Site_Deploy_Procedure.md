@@ -34,6 +34,10 @@ The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static 
 
 `scripts/build-home.mjs` reads `site/public/apps.json` and writes one card per entry into `dist/index.html`, plus the app count and the Live, Building and Planned numbers. The status filters hide and show those cards. With JavaScript off, every card is visible and the count matches the file. Adding an app is still one entry in `apps.json`.
 
+## /llms.txt (MPUB-D-05)
+
+`scripts/build-llms.mjs` writes `dist/llms.txt` in the llmstxt.org shape: a title, a short summary, then every app in `apps.json` with its description and URL, then the privacy notice, the accessibility statement, the blog and the three purpose tool pages. A planned app with no URL links to its card on the home page. The file is served at `/llms.txt`.
+
 **Merging to `main` publishes the site.** Treat every merge that touches these folders, `wrangler.jsonc` or `scripts/build-site.sh` as a publication (PUB-D-04).
 
 ## 1. Preview locally
