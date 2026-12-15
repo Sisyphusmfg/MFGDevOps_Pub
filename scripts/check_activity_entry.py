@@ -19,7 +19,11 @@ import yaml
 
 LOG_DIR = "Persona/Agent_Activity_Log/"
 NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}_\d{4}_[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
-REQUIRED = ["Document Type", "doc_type", "Status", "agent_grounding", "Agent", "Timestamp", "Pull Request", "Decisions"]
+REQUIRED = [
+    "title", "doc_type", "status", "last_updated", "contributed_by", "agent_grounding",
+    "Agent", "Timestamp", "Pull Request", "Decisions",
+]
+RETIRED = {"Document Type", "Topic", "Contributed By", "Last Updated", "Status", "Persona", "Source", "Title"}
 
 
 def added_files(base: str, head: str) -> list[str]:
@@ -47,8 +51,19 @@ def entry_problems(path: str, text: str) -> list[str]:
     missing = [k for k in REQUIRED if k not in fm or fm[k] in (None, "")]
     if missing:
         problems.append("missing fields: " + ", ".join(missing))
-    if fm.get("agent_grounding") not in (False, "false"):
+    retired = [k for k in fm if k in RETIRED]
+    if retired:
+        problems.append("retired fields: " + ", ".join(sorted(retired)))
+    if fm.get("doc_type") != "record":
+        problems.append("doc_type must be record")
+    if fm.get("status") != "Active":
+        problems.append("status must be Active")
+    if fm.get("agent_grounding") is not False:
         problems.append("agent_grounding must be false")
+    updated = fm.get("last_updated")
+    updated_text = updated.isoformat() if hasattr(updated, "isoformat") and not isinstance(updated, str) else str(updated or "")
+    if not (len(updated_text) == 10 and updated_text[4] == "-" and updated_text[7] == "-"):
+        problems.append("last_updated must be YYYY-MM-DD")
     if not text[m.end():].strip():
         problems.append("no Action text below the front matter")
     return problems

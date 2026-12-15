@@ -1,15 +1,14 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Template
-Topic: Goal proposal template
-Status: Active
+title: "GOAL-PROP-YYYYMMDD: short topic — Goal proposal template"
 doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
 
-<!-- Copy this file to Engagements/GOAL-PROP-YYYYMMDD-short-topic.md. In the copy set Document Type: Goal Proposal, Status: Proposed, Topic: the goal. Delete this comment. -->
+<!-- Copy this file to Engagements/GOAL-PROP-YYYYMMDD-short-topic.md. In the copy set title to the goal, doc_type: goal-proposal, status: Proposed. Delete this comment. -->
 
 # GOAL-PROP-YYYYMMDD: short topic
 

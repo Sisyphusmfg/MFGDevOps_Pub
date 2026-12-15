@@ -1,10 +1,9 @@
 ---
-title: "Progress: accounts and saved work for purpose.sisyphusdev.com"
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Progress File
+title: "Progress: accounts and saved work for purpose.sisyphusdev.com (Progress File)"
 doc_type: record
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: false
 agent_maintenance: true
 ---

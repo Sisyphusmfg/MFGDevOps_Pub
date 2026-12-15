@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-12-14
-Document Type: Procedure
+title: Site Deploy Procedure — sisyphusdev.com — Build, preview, deploy, add an app, and roll back sisyphusdev.com
 doc_type: procedure
-Topic: Build, preview, deploy, add an app, and roll back sisyphusdev.com
-Status: Draft
+status: Draft
+contributed_by: Marc Dugas
+last_updated: 2026-12-14
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1

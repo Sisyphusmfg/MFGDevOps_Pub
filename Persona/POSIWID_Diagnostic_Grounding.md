@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Governance Standard
-Topic: POSIWID diagnostic grounding
-Status: Active
+title: POSIWID Diagnostic Grounding (Governance Standard)
 doc_type: canonical-spec
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-Source: Marc's POSIWID grounding rule (PUB-D-06)
+source: Marc's POSIWID grounding rule (PUB-D-06)
 ---
 
 # POSIWID Diagnostic Grounding

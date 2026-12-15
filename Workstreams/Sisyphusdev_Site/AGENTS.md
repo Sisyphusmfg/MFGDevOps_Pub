@@ -1,9 +1,10 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Agent Operating Instructions
-Topic: Sisyphusdev_Site
-Status: Active
+title: Sisyphusdev Site — Agent Instructions
+doc_type: agent-instructions
+domain: Sisyphusdev_Site
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: false
 agent_maintenance: false
 ---

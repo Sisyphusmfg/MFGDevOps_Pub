@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-30
-Document Type: Blog Post
-doc_type: record
-Status: Published
-agent_grounding: false
 title: "Thank you for writing it down: what a harness engineering article changed in my repositories"
+doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-30
+agent_grounding: false
 category: Systems
 date: 2026-11-29
-summary: "Trackmind's article on harness engineering gave me a checklist to hold my machine-first setup against. Here is what it found and what I changed in a day."
+summary: Trackmind's article on harness engineering gave me a checklist to hold my machine-first setup against. Here is what it found and what I changed in a day.
 AI-Assisted: yes
 ---
 

@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Template
-Topic: POSIWID simulation template
-Status: Active
+title: POSIWID simulation template
 doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -15,16 +14,14 @@ One file per diagnostic, saved beside it, with one block per step 4 change. Fill
 
 ````markdown
 ---
-Contributed By: Marc Dugas
-Last Updated: YYYY-MM-DD
-Document Type: POSIWID Simulation
-Topic: POSIWID simulation — [system, change]
-Status: Draft
+title: "POSIWID simulation — [system, change]"
 doc_type: record
+status: Draft
+contributed_by: Marc Dugas
+last_updated: YYYY-MM-DD
 agent_grounding: false
 agent_maintenance: true
-authority_rank: —
-Source: [diagnostic path, step 4 change ID]
+source: "[diagnostic path, step 4 change ID]"
 ---
 
 # POSIWID Simulation — [system]

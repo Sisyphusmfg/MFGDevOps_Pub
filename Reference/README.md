@@ -1,11 +1,11 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Folder README
-Topic: Reference
-Status: Active
+title: Reference — Overview
 doc_type: readme-index
-agent_grounding: false
+domain: Reference
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-22
+agent_grounding: true
 agent_maintenance: true
 ---
 

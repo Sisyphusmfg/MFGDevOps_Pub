@@ -1,3 +1,12 @@
+---
+title: MFGDevOps_Pub — Agent Instructions
+doc_type: agent-instructions
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
+agent_grounding: false
+agent_maintenance: false
+---
 # Agent Operating Instructions — Root
 
 These are behavioral instructions for agents working in `MFGDevOps_Pub`. This file is not a knowledge source.
@@ -29,10 +38,10 @@ This repository and sisyphusdev.com are public. The repo uses a machine-first Ma
 | `INDEX.md` | **Yes. Canonical routing** |
 | `DECISIONS.md` | **No. HITL / maintenance only** |
 | `AGENTS.md` | Instructions only |
-| `README.md` | Human onboarding. Defer routing to INDEX |
+| `README.md` | **Yes, for what the repository or domain is.** Question routing stays in INDEX (PUB-D-31, PUB-D-32) |
 | `*_Status.md` | Yes. Live state of a workstream |
 
-`AGENTS.md`, `INDEX.md`, `DECISIONS.md` and `README.md` are always `Status: Active`. Content maturity lives in the documents they route to.
+`AGENTS.md`, `INDEX.md`, `DECISIONS.md` and `README.md` are always `status: Active` (PUB-D-23). Content maturity lives in the documents they route to. The fixed header for each filename, and the version 2 keys, are in [`Persona/Artifact_Metadata_Standard.md`](Persona/Artifact_Metadata_Standard.md). Where each rule lives is [`Persona/Machine_First_Guide.md`](Persona/Machine_First_Guide.md).
 
 Every `DECISIONS.md` keeps its decisions in one table: `| Date | Decision | Rationale | Status | Superseded by |`. The Decision cell starts with an ID (`<PREFIX>-D-NN — title`). Status is one of `proposed`, `adopted`, `superseded`, `rejected`. `Superseded by` holds the replacing decision ID and is filled only when Status is `superseded`. Each row holds exactly one decision: when a later decision replaces part of an earlier one, split the earlier row first so the replaced part has its own row marked `superseded`. Open-work and unresolved-question tables are not decision tables (PUB-D-10, PUB-D-11).
 
@@ -103,8 +112,10 @@ Design artifacts use `doc_type: posiwid-design`. Diagnostics use `doc_type: fore
 ## Hard rules
 
 - Never write passwords, passphrases, API keys or tokens, SSNs, government ID numbers, or bank, card or account numbers into any file. CI scans each pull request's commits for secrets and fails it on a find (`.github/workflows/secret-scan.yml`, PUB-D-15).
-- **Work that spans sessions keeps a progress file (PUB-D-16).** Before starting, list `Persona/Progress/PROGRESS_*.md` and read any `Status: Active` file that matches the task. When work will not finish in one session or one pull request, create `Persona/Progress/PROGRESS_<Topic>.md` from [`Persona/Progress_Template.md`](Persona/Progress_Template.md) and update it in every pull request of that work. Set `Status: Closed` with an Outcome when it ends.
-- **No archive folders (PUB-D-17, Marc 2026-11-25).** Edit files in place in git. Old versions live in git history (`git log -p <file>`, or the file's history on GitHub); a document's standing comes from its front matter (`Status`, `agent_grounding`) and its INDEX row (`authority_rank`). Don't create `Archive/`, `archive/` or `_vN` copies. To retire a file, delete it in a pull request (git keeps it) or mark it `Status: Superseded` and drop its INDEX route.
+- **Work that spans sessions keeps a progress file (PUB-D-16).** Before starting, list `Persona/Progress/PROGRESS_*.md` and read any `status: Active` file that matches the task. When work will not finish in one session or one pull request, create `Persona/Progress/PROGRESS_<Topic>.md` from [`Persona/Progress_Template.md`](Persona/Progress_Template.md) and update it in every pull request of that work. Set `status: Closed` with an Outcome when it ends.
+- **No archive folders (PUB-D-17, Marc 2026-11-25).** Edit files in place in git. Old versions live in git history (`git log -p <file>`, or the file's history on GitHub); a document's standing comes from its front matter (`status`, `agent_grounding`) and its INDEX row (`authority_rank`). Don't create `Archive/`, `archive/` or `_vN` copies. To retire a file, delete it in a pull request (git keeps it) or mark it `status: Superseded` and drop its INDEX route.
+- **Front matter is version 2 (PUB-D-18 through PUB-D-28).** Snake_case keys, the seven `status` values, and the fixed routing-file headers are in [`Persona/Artifact_Metadata_Standard.md`](Persona/Artifact_Metadata_Standard.md). Change `last_updated` only when the file's content changes (PUB-D-27). `scripts/check_front_matter.py` fails a pull request when Markdown it adds or changes breaks that header (PUB-D-22). A template that shows how to write a file emits that header (PUB-D-28).
+- **Each system is explained in exactly one README (PUB-D-33).** The root README says what the repository is and routes to domains (PUB-D-31). Each domain README explains that domain (PUB-D-32).
 - When a file changes, update its row in the domain `INDEX.md` register (date, description).
 - Every `.md` artifact needs front matter per [`Persona/Artifact_Metadata_Standard.md`](Persona/Artifact_Metadata_Standard.md). Non-markdown files get a register row in their domain INDEX.
 - Each operated workstream keeps a `*_Status.md`. Update it at the end of every session, and record system state from live output, not from memory.

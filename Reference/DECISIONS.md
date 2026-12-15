@@ -1,10 +1,10 @@
 ---
 title: Reference — Decisions Log
 doc_type: decisions-log
-Contributed By: Marc Dugas
-Last Updated: 2026-11-24
-Document Type: Record
-Status: Active
+domain: Reference
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-24
 agent_grounding: false
 agent_maintenance: true
 ---

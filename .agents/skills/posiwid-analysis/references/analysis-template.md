@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Template
-Topic: POSIWID diagnostic template
-Status: Active
+title: POSIWID diagnostic template
 doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -15,16 +14,15 @@ Every section is required unless marked optional.
 
 ````markdown
 ---
-Contributed By: Marc Dugas
-Last Updated: YYYY-MM-DD
-Document Type: Forensic Analysis
-Topic: POSIWID analysis — [system name]
-Status: Active
+title: "POSIWID analysis — [system name]"
 doc_type: forensic-analysis
+status: Active
+contributed_by: Marc Dugas
+last_updated: YYYY-MM-DD
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-Source: [facilitation draft path, data sources]
+source: "[facilitation draft path, data sources]"
 ---
 
 # POSIWID Analysis — [short title]

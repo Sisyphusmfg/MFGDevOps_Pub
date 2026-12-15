@@ -1,10 +1,10 @@
 ---
 title: Goal_Agent — Decisions Log
 doc_type: decisions-log
-Contributed By: Marc Dugas
-Last Updated: 2026-12-03
-Document Type: Record
-Status: Active
+domain: Goal_Agent
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-03
 agent_grounding: false
 agent_maintenance: true
 ---

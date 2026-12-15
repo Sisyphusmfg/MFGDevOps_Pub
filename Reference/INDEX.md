@@ -2,14 +2,13 @@
 title: Reference — Domain Index
 doc_type: readme-index
 domain: reference
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
-source_of_truth: true
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
+source_of_truth: true
 ---
 
 # Reference — Domain Index
@@ -22,7 +21,7 @@ Public method references: POSIWID, machine-first indexing, systems thinking and 
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-11-25 |
+| Last Updated | 2026-12-15 |
 
 ## Question → authoritative document
 
@@ -34,10 +33,10 @@ Public method references: POSIWID, machine-first indexing, systems thinking and 
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-11-22 | 1 | This file — domain router |
-| [`README.md`](README.md) | 2026-11-22 | — | Human onboarding |
-| [`AGENTS.md`](AGENTS.md) | 2026-11-25 | — | Domain agent instructions |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-11-24 | — | HITL *(not for grounding)*. No decisions yet |
+| [`INDEX.md`](INDEX.md) | 2026-12-15 | 1 | This file — domain router |
+| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
+| [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | HITL *(not for grounding)*. No decisions yet |
 
 ## Cross-links
 

@@ -1,10 +1,10 @@
 ---
 title: Product Lifecycle — Decisions Log
 doc_type: decisions-log
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Decisions Log
-Status: Active
+domain: Product_Lifecycle
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-07
 agent_grounding: false
 agent_maintenance: true
 ---

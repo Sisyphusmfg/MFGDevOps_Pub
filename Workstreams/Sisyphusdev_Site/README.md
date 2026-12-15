@@ -1,11 +1,11 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Folder README
-Topic: Sisyphusdev_Site
-Status: Active
+title: Sisyphusdev Site — Overview
 doc_type: readme-index
-agent_grounding: false
+domain: Sisyphusdev_Site
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-22
+agent_grounding: true
 agent_maintenance: true
 ---
 

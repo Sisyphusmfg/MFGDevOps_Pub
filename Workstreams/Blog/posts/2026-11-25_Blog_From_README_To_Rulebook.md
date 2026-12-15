@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-30
-Document Type: Blog Post
-doc_type: record
-Status: Published
-agent_grounding: false
 title: "From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow"
+doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-30
+agent_grounding: false
 category: Systems
 date: 2026-11-25
-summary: "How a folder-of-READMEs habit became a machine-first repository that tells people and AI agents what a manufacturing system shall be defined as, or how a workflow shall work."
+summary: How a folder-of-READMEs habit became a machine-first repository that tells people and AI agents what a manufacturing system shall be defined as, or how a workflow shall work.
 AI-Assisted: yes
 ---
 

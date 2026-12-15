@@ -1,9 +1,10 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Agent Operating Instructions
-Topic: Goal_Agent
-Status: Active
+title: Goal Agent — Agent Instructions
+doc_type: agent-instructions
+domain: Goal_Agent
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-22
 agent_grounding: false
 agent_maintenance: false
 ---

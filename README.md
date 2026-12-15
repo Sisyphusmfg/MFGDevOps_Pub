@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Root README / Router
-Topic: MFGDevOps_Pub — public manufacturing engineering and AI work
-Status: Active
+title: MFGDevOps_Pub — Overview
 doc_type: readme-index
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
 ---
@@ -23,7 +22,7 @@ The public, machine-first workspace for Sisyphus Manufacturing: tools, methods a
 
 | Domain | Purpose | INDEX |
 |--------|---------|-------|
-| `Persona/` | The methods agents follow (POSIWID, goal agent), metadata standard, repo-wide decisions, shared agent activity log | [`Persona/INDEX.md`](Persona/INDEX.md) |
+| `Persona/` | The methods agents follow (POSIWID, goal agent), the machine-first guide, the metadata standard, repo-wide decisions, shared agent activity log | [`Persona/INDEX.md`](Persona/INDEX.md) |
 | `Reference/` | Public method references. Empty until the first reference is published | [`Reference/INDEX.md`](Reference/INDEX.md) |
 | `Workstreams/Sisyphusdev_Site/` | sisyphusdev.com: home page and app directory, deploy procedure, live status. Owns root `wrangler.jsonc` and `scripts/build-site.sh` | [`Workstreams/Sisyphusdev_Site/INDEX.md`](Workstreams/Sisyphusdev_Site/INDEX.md) |
 | `Workstreams/POSIWID_Analysis/` | POSIWID work: agent layer routing, facilitation template, analysis register, and the POSIWID and POSIWID Design forms at purpose.sisyphusdev.com | [`Workstreams/POSIWID_Analysis/INDEX.md`](Workstreams/POSIWID_Analysis/INDEX.md) |
@@ -32,7 +31,7 @@ The public, machine-first workspace for Sisyphus Manufacturing: tools, methods a
 | `Workstreams/Product_Lifecycle/` | Product design lifecycle from requirements to end of life, and the manufacturing system for one fastened joint | [`Workstreams/Product_Lifecycle/INDEX.md`](Workstreams/Product_Lifecycle/INDEX.md) |
 | `.agents/` (`.claude/`, `.cursor/` point to it) | AI agent layer: `goal-agent` and five goal skills; `posiwid-facilitator`, `posiwid-analyst` and two POSIWID skills | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
 | `wrangler.jsonc` · `scripts/` | Cloudflare Worker config and the build that assembles the site. Merging to `main` deploys (SDEV-D-05) | [`Workstreams/Sisyphusdev_Site/INDEX.md`](Workstreams/Sisyphusdev_Site/INDEX.md) |
-| `.github/workflows/` | CI: the check that GitHub links under `Sisyphusmfg` point only at `MFGDevOps_Pub` (PUB-D-03) | [`public-link-check.yml`](.github/workflows/public-link-check.yml) |
+| `.github/workflows/` | CI: public-link check (PUB-D-03), activity-log entry (PUB-D-13), secret scan (PUB-D-15), front matter (PUB-D-22) | [`public-link-check.yml`](.github/workflows/public-link-check.yml) |
 | `Inbox/` | Unsorted drops waiting to be filed (not grounding) | [`Inbox/README.md`](Inbox/README.md) |
 
 ## Rules of the road

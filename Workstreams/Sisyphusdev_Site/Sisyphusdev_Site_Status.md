@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-12-14
-Document Type: Status Report
+title: Sisyphusdev_Site Status — Sisyphusdev_Site — live status (Status Report)
 doc_type: record
-Topic: Sisyphusdev_Site — live status
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-14
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-Source: Cloudflare API output, 2026-11-22
+source: Cloudflare API output, 2026-11-22
 ---
 
 # Sisyphusdev_Site Status

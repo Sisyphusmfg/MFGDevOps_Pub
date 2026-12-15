@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-24
-Document Type: POSIWID Design
-Topic: POSIWID design — goal agent (how AI manages goals)
-Status: Draft
+title: POSIWID Design — Goal Agent — POSIWID design — goal agent (how AI manages goals)
 doc_type: posiwid-design
+status: Draft
+contributed_by: Marc Dugas
+last_updated: 2026-11-24
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1
-Source: Public version of Marc's goal-agent design
+source: Public version of Marc's goal-agent design
 ---
 
 # POSIWID Design — Goal Agent

@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Record
+title: "Agent activity log — format and entries before 2026-11-24"
 doc_type: record
-Topic: Agent activity log — format and entries before 2026-11-24
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -28,9 +27,11 @@ Copy this block:
 
 ```
 ---
-Document Type: Agent Activity Entry
+title: "<short action>"
 doc_type: record
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: YYYY-MM-DD
 agent_grounding: false
 Agent: <name>
 Timestamp: "<ISO 8601 with numeric offset>"
@@ -42,6 +43,8 @@ Decisions: <DOMAIN-D-NN or none>
 
 <What changed, files touched. Rollback: how to undo.>
 ```
+
+New entries use that header (PUB-D-26). Merged entry files keep the header they were written with.
 
 - The file name time and the Timestamp field are the same instant.
 - An entry file is not edited after it merges. A correction is a new entry file that names the earlier file.

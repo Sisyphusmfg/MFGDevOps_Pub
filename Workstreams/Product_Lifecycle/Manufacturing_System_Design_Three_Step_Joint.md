@@ -1,15 +1,14 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Research Report
+title: Manufacturing system design — three steps, one joint — Three-step fastened joint — manufacturing system design (Research Report)
 doc_type: record
-Topic: Three-step fastened joint — manufacturing system design
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-07
 agent_grounding: true
-authority_rank: 1
 agent_maintenance: true
-Persona: Marc Dugas
-Source: "Teaching model, 2026-12-06. Licensed standard texts were not opened. Blocked hosts: www.iso.org, www.aiag.org, en.wikipedia.org, standards.nasa.gov."
+authority_rank: 1
+source: "Teaching model, 2026-12-06. Licensed standard texts were not opened. Blocked hosts: www.iso.org, www.aiag.org, en.wikipedia.org, standards.nasa.gov."
+persona: Marc Dugas
 Context Folder: Workstreams/Product_Lifecycle/
 ---
 

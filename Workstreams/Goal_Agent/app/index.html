@@ -293,18 +293,25 @@
   }
   function renderAll() { renderList(guards, field('guards'), 'guard'); renderList(miles, field('miles'), 'mile'); }
 
+  function fmQuote(s) {
+    return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  }
+  function fmUnquote(s) {
+    s = String(s || '').trim();
+    if ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') || (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'")) s = s.slice(1, -1);
+    return s;
+  }
   function record() {
     var title = val('title') || '[Goal]';
     var u = val('unit') ? ' ' + val('unit') : '';
     var L = [];
     L.push('---');
-    L.push('Contributed By: ' + (val('owner') || '[Owner]'));
-    L.push('Last Updated: ' + today());
-    L.push('Document Type: Goal Charter');
-    L.push('Status: ' + (field('g1').checked && field('g2').checked ? 'Active' : field('g1').checked ? 'Approved' : 'Proposed'));
-    L.push('doc_type: record');
+    L.push('title: ' + fmQuote('Goal — ' + title));
+    L.push('doc_type: goal-engagement');
+    L.push('status: ' + (field('g1').checked ? 'Active' : 'Proposed'));
+    L.push('contributed_by: ' + fmQuote(val('owner') || '[Owner]'));
+    L.push('last_updated: ' + today());
     L.push('agent_grounding: false');
-    L.push('Topic: Goal — ' + title);
     L.push('---', '');
     L.push('# Goal: ' + title, '');
     L.push('| Field | Value |', '|-------|-------|');
@@ -435,8 +442,8 @@
     var r = {};
     var fm = md.match(/^---\n([\s\S]*?)\n---/m);
     if (fm) {
-      var by = fm[1].match(/^Contributed By:\s*(.+)$/m); if (by && !/^\[/.test(by[1])) r.owner = by[1].trim();
-      var dt = fm[1].match(/^Last Updated:\s*(.+)$/m); if (dt) r.date = dt[1].trim();
+      var by = fm[1].match(/^(?:contributed_by|Contributed By):\s*(.+)$/m); if (by && !/^\[/.test(fmUnquote(by[1]))) r.owner = fmUnquote(by[1]);
+      var dt = fm[1].match(/^(?:last_updated|Last Updated):\s*(.+)$/m); if (dt) r.date = fmUnquote(dt[1]);
     }
     var h = md.match(/^#\s*POSIWID analysis:\s*(.+)$/m); r.system = h ? h[1].trim() : '';
     var s2 = section(md, 2);

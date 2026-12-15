@@ -1,9 +1,10 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Agent Operating Instructions
-Topic: Reference
-Status: Active
+title: Reference — Agent Instructions
+doc_type: agent-instructions
+domain: Reference
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: false
 agent_maintenance: false
 ---

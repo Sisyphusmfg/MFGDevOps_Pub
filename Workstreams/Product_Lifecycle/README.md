@@ -1,11 +1,12 @@
 ---
 title: Product Lifecycle
 doc_type: readme-index
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Folder README
-Status: Active
-agent_grounding: false
+domain: Product_Lifecycle
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-07
+agent_grounding: true
+agent_maintenance: true
 ---
 
 # Product Lifecycle
