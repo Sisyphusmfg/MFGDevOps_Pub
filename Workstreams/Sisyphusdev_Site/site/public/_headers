@@ -1,0 +1,14 @@
+# Content types for files the build generates (MPUB-D-05, MPUB-D-30).
+# The Worker sets the same types on the response. One wildcard or one
+# placeholder per rule: a second star is rejected.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+
+/:tool/index.md
+  Content-Type: text/markdown; charset=utf-8
+
+/blog/:slug/index.md
+  Content-Type: text/markdown; charset=utf-8

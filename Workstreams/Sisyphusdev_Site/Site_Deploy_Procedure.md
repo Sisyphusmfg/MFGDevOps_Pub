@@ -36,7 +36,22 @@ The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static 
 
 ## /llms.txt (MPUB-D-05)
 
-`scripts/build-llms.mjs` writes `dist/llms.txt` in the llmstxt.org shape: a title, a short summary, then every app in `apps.json` with its description and URL, then the privacy notice, the accessibility statement, the blog and the three purpose tool pages. A planned app with no URL links to its card on the home page. The file is served at `/llms.txt`.
+`scripts/build-llms.mjs` writes `dist/llms.txt` in the llmstxt.org shape: a title, a short summary, then every app in `apps.json` with its description and URL, then the privacy notice, the accessibility statement, the blog and the three purpose tool pages. A planned app with no URL links to its card on the home page. The file is served at `/llms.txt` as `text/plain`.
+
+## Sitemaps, markdown and structured data (MPUB-D-30)
+
+`scripts/build-discovery.mjs` runs at the end of the build.
+
+| What | Where |
+|------|--------|
+| Sitemap for sisyphusdev.com and for www | `/sitemap.xml` on that host. Lists `/`, `/index.md`, `/privacy`, `/accessibility` and `/llms.txt` |
+| Sitemap for purpose.sisyphusdev.com | `/sitemap.xml` on that host. Lists `/posiwid/`, `/design/`, `/goals/` and each `index.md`. `/` is a redirect, so it is not listed |
+| Sitemap for blog.sisyphusdev.com | `/sitemap.xml` on that host. Lists `/blog/`, each post and each markdown alternate. `/` is a redirect, so it is not listed |
+| Preview hosts | `/sitemap.xml` lists the same paths on the preview host, because a preview serves every path |
+| Markdown alternate | `/index.md`, `/posiwid/index.md`, `/design/index.md`, `/goals/index.md`, `/blog/index.md` and `/blog/<slug>/index.md`, linked with `<link rel="alternate" type="text/markdown">`. Served as `text/markdown` |
+| Canonical link and JSON-LD | One `<link rel="canonical">` and one `application/ld+json` block on each content page. The 404 page is a template for missing URLs, so it has neither |
+
+`robots.txt` stays `User-agent: *` and `Allow: /` (MPUB-D-25). It also names the four sitemaps. It has no `Disallow`.
 
 **Merging to `main` publishes the site.** Treat every merge that touches these folders, `wrangler.jsonc` or `scripts/build-site.sh` as a publication (PUB-D-04).
 

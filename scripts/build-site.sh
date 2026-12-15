@@ -38,4 +38,7 @@ node scripts/build-home.mjs dist
 # /llms.txt from apps.json and the built pages (MPUB-D-05).
 node scripts/build-llms.mjs dist
 
+# Sitemaps, markdown alternates, canonical links and JSON-LD (MPUB-D-30).
+node scripts/build-discovery.mjs dist
+
 echo "build-site: $(find dist -type f | wc -l | tr -d ' ') files in dist/"
