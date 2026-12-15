@@ -266,6 +266,9 @@
 
   function renderAll() { renderList(gaps, gapsEl, 'gap'); renderList(changes, changesEl, 'change'); }
 
+  function fmQuote(s) {
+    return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  }
   function build() {
     var system = val('system') || '[System]';
     var date = val('date') || today();
@@ -273,13 +276,12 @@
     var noexp = field('noexp').checked;
     var L = [];
     L.push('---');
-    L.push('Contributed By: ' + (val('owner') || '[Analyst]'));
-    L.push('Last Updated: ' + date);
-    L.push('Document Type: ' + (mode === 'design' ? 'POSIWID Design' : 'Forensic Analysis'));
-    L.push('Status: Draft');
+    L.push('title: ' + fmQuote((mode === 'design' ? 'POSIWID design — ' : 'POSIWID analysis — ') + system));
     L.push('doc_type: ' + (mode === 'design' ? 'posiwid-design' : 'forensic-analysis'));
+    L.push('status: Draft');
+    L.push('contributed_by: ' + fmQuote(val('owner') || '[Analyst]'));
+    L.push('last_updated: ' + date);
     L.push('agent_grounding: false');
-    L.push('Topic: POSIWID analysis — ' + system);
     L.push('---', '');
     L.push('# POSIWID analysis: ' + system, '');
     if (val('scope')) L.push('**Scope:** ' + val('scope'), '');

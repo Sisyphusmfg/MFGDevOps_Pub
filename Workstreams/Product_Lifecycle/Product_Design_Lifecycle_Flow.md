@@ -1,15 +1,14 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Process Flow
+title: Product Design Lifecycle Flow — Product design lifecycle — functional requirements to end of life (Process Flow)
 doc_type: procedure
-Topic: Product design lifecycle — functional requirements to end of life
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-07
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-Persona: Marc Dugas
-Source: Authored by Claude in chat on 2026-11-14 from Marc's request ("functional requirements → design → iterative development with cross-functional teams → release to manufacturing → end of life"). Companion to the Claude Whiteboard "Product Design Lifecycle Flow" (https://claude.ai/artifact/Pncts3LkMr7oCmVwsmkKsS, private until shared). Generic industry practice (APQP-style gates, AIAG-VDA FMEA, IATF 16949 control-plan linkage); not a Sisyphus Mfg procedure yet.
+source: Authored by Claude in chat on 2026-11-14 from Marc's request ("functional requirements → design → iterative development with cross-functional teams → release to manufacturing → end of life"). Companion to the Claude Whiteboard "Product Design Lifecycle Flow" (https://claude.ai/artifact/Pncts3LkMr7oCmVwsmkKsS, private until shared). Generic industry practice (APQP-style gates, AIAG-VDA FMEA, IATF 16949 control-plan linkage); not a Sisyphus Mfg procedure yet.
+persona: Marc Dugas
 Context Folder: Workstreams/Product_Lifecycle/
 ---
 

@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { markdownToHtml, readPost, slugFromFile, formatDate, build, renderPost, AI_ASSISTANCE_LINE } from "../build-blog.mjs";
 
 const post = (fm, body = "Hello **world**.") => `---\n${fm}\n---\n\n${body}\n`;
-const OK = 'Contributed By: Marc Dugas\nLast Updated: 2026-11-24\nDocument Type: Blog Post\ndoc_type: record\nStatus: Published\nagent_grounding: false\ntitle: "A: first post"\ncategory: Systems\ndate: 2026-11-24';
+const OK = 'title: "A: first post"\ndoc_type: record\nstatus: Active\ncontributed_by: Marc Dugas\nlast_updated: 2026-11-24\nagent_grounding: false\ncategory: Systems\ndate: 2026-11-24';
 
 test("markdown subset, with HTML escaped", () => {
   const h = markdownToHtml("# Head\n\nPara with `<b>` and [a link](https://x.test) and *it*.\n\n- one\n- two\n\n> quote\n\n```\n<raw>\n```\n\n<script>bad()</script>");
@@ -29,7 +29,7 @@ test("front matter, slug and date", () => {
   assert.equal(p.slug, "first-post");
   assert.equal(slugFromFile("2026-11-24_Blog_Hello_World.md"), "hello-world");
   assert.equal(formatDate("2026-11-04"), "November 4, 2026");
-  const bad = readPost("x.md", post("title: T\nStatus: Live\ndate: 24/11/2026"));
+  const bad = readPost("x.md", post("title: T\nstatus: Live\ndate: 24/11/2026"));
   assert.equal(bad.errors.length, 3);
 });
 
@@ -38,8 +38,8 @@ test("build: published only, newest first, a draft stops the build unless --draf
   const posts = join(dir, "posts"); mkdirSync(posts);
   writeFileSync(join(posts, "2026-11-20_Blog_Older.md"), post(OK.replace("2026-11-24\n", "2026-11-24\n").replace("date: 2026-11-24", "date: 2026-11-20").replace('"A: first post"', "Older")));
   writeFileSync(join(posts, "2026-11-24_Blog_Newer.md"), post(OK.replace('"A: first post"', "Newer").replace("category: Systems", "category: AI")));
-  writeFileSync(join(posts, "2026-11-25_Blog_Draft.md"), post(OK.replace("Status: Published", "Status: Draft").replace('"A: first post"', "Draft")));
-  assert.throws(() => build(posts, join(dir, "out0")), /2026-11-25_Blog_Draft\.md: Status is Draft.*BLOG-D-06/);
+  writeFileSync(join(posts, "2026-11-25_Blog_Draft.md"), post(OK.replace("status: Active", "status: Draft").replace('"A: first post"', "Draft")));
+  assert.throws(() => build(posts, join(dir, "out0")), /2026-11-25_Blog_Draft\.md: status is Draft.*BLOG-D-06/);
   assert.equal(build(posts, join(dir, "out2"), { drafts: true }).length, 3);
   rmSync(join(posts, "2026-11-25_Blog_Draft.md"));
   const out = join(dir, "out");

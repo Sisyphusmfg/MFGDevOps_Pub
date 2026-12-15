@@ -1,13 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Method Reference
-Status: Draft
+title: POSIWID Method Reference
 doc_type: canonical-spec
+status: Draft
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1
-Source: Stafford Beer, The Heart of Enterprise (1979), Diagnosing the System for Organizations (1985), "What is cybernetics?" (2002)
+source: Stafford Beer, The Heart of Enterprise (1979), Diagnosing the System for Organizations (1985), "What is cybernetics?" (2002)
 ---
 
 # POSIWID Method Reference

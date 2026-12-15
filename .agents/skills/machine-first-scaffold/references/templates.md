@@ -1,9 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-24
-Document Type: Template
+title: Machine-first domain templates
 doc_type: canonical-spec
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -17,16 +17,15 @@ Templates for the four files of a machine-first domain, used by the `machine-fir
 
 ````markdown
 ---
-title: [Domain Name] — Domain Index
+title: "[Domain Name] — Domain Index"
 doc_type: readme-index
-domain: [domain-id]
-Contributed By: [Owner]
-Last Updated: [YYYY-MM-DD]
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
+domain: "[Domain]"
+status: Active
+contributed_by: "[Owner]"
+last_updated: YYYY-MM-DD
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
 ---
 
 # [Domain Name] — Domain Index
@@ -67,12 +66,12 @@ agent_maintenance: true
 
 ````markdown
 ---
-title: [Domain Name] — Decisions Log
+title: "[Domain Name] — Decisions Log"
 doc_type: decisions-log
-Contributed By: [Owner]
-Last Updated: [YYYY-MM-DD]
-Document Type: Decisions Log
-Status: Active
+domain: "[Domain]"
+status: Active
+contributed_by: "[Owner]"
+last_updated: YYYY-MM-DD
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -92,13 +91,14 @@ Rules: one decision per row; status `proposed`, `adopted`, `superseded` or `reje
 
 ````markdown
 ---
-title: [Domain Name] — Agent Instructions
-doc_type: readme-index
-Contributed By: [Owner]
-Last Updated: [YYYY-MM-DD]
-Document Type: Agent Operating Instructions
-Status: Active
+title: "[Domain Name] — Agent Instructions"
+doc_type: agent-instructions
+domain: "[Domain]"
+status: Active
+contributed_by: "[Owner]"
+last_updated: YYYY-MM-DD
 agent_grounding: false
+agent_maintenance: false
 ---
 
 # Agent instructions — [Domain Name]
@@ -115,13 +115,14 @@ Follow the root `AGENTS.md` first. This file adds what is specific to this folde
 
 ````markdown
 ---
-title: [Domain Name]
+title: "[Domain Name] — Overview"
 doc_type: readme-index
-Contributed By: [Owner]
-Last Updated: [YYYY-MM-DD]
-Document Type: Folder README
-Status: Active
-agent_grounding: false
+domain: "[Domain]"
+status: Active
+contributed_by: "[Owner]"
+last_updated: YYYY-MM-DD
+agent_grounding: true
+agent_maintenance: true
 ---
 
 # [Domain Name]

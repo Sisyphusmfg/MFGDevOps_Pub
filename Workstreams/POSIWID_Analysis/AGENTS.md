@@ -1,9 +1,10 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-24
-Document Type: Agent Operating Instructions
-Topic: POSIWID_Analysis
-Status: Active
+title: POSIWID Analysis — Agent Instructions
+doc_type: agent-instructions
+domain: POSIWID_Analysis
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-24
 agent_grounding: false
 agent_maintenance: false
 ---

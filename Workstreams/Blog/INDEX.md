@@ -2,13 +2,12 @@
 title: Blog — Domain Index
 doc_type: readme-index
 domain: blog
-Contributed By: Marc Dugas
-Last Updated: 2026-12-14
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
 ---
 
 # Blog — Domain Index
@@ -21,7 +20,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-14 |
+| Last Updated | 2026-12-15 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -39,28 +38,28 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 
 | File | Updated | Rank | Description |
 |------|---------|------|-------------|
-| [`README.md`](README.md) | 2026-11-30 | — | Human onboarding. Points at the `AI-Assisted` field |
-| [`AGENTS.md`](AGENTS.md) | 2026-11-25 | — | Agent instructions for this domain |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-11-30 | — | Decision log: BLOG-D-01 to BLOG-D-07 |
-| [`Post_Template.md`](Post_Template.md) | 2026-12-03 | 1 | Post front matter, including optional `AI-Assisted: yes` (BLOG-D-07), file naming, the Markdown the build supports, how to publish and how to schedule a post (BLOG-D-05, weekly Monday check, SDEV-D-13); a draft is not filed here (BLOG-D-06) |
+| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding. Points at the `AI-Assisted` field |
+| [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Agent instructions for this domain |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | Decision log: BLOG-D-01 to BLOG-D-12. A ready post uses `status: Active` (BLOG-D-11) |
+| [`Post_Template.md`](Post_Template.md) | 2026-12-15 | 1 | Post front matter, including optional `AI-Assisted: yes` (BLOG-D-07), file naming, the Markdown the build supports, how to publish and how to schedule a post (BLOG-D-05, weekly Monday check, SDEV-D-13); a draft is not filed here (BLOG-D-06) |
 
 ## Post register
 
-Published posts appear on the blog from their date. A draft is not filed in this repository (BLOG-D-06). One row per file in `posts/`.
+Posts with `status: Active` appear on the blog from their date (BLOG-D-11). A draft is not filed in this repository (BLOG-D-06). One row per file in `posts/`.
 
 | File | Date | Category | Status | Title |
 |------|------|----------|--------|-------|
-| [`posts/2026-11-25_Blog_From_README_To_Rulebook.md`](posts/2026-11-25_Blog_From_README_To_Rulebook.md) | 2026-11-25 | Systems | Published | From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow |
-| [`posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md`](posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md) | 2026-11-29 | Systems | Published | Thank you for writing it down: what a harness engineering article changed in my repositories |
-| [`posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md`](posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md) | 2026-11-29 | Systems | Published | The illusion of explanatory depth is the FMEA of knowledge |
-| [`posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md`](posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md) | 2026-11-29 | Systems | Published | Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboards) |
+| [`posts/2026-11-25_Blog_From_README_To_Rulebook.md`](posts/2026-11-25_Blog_From_README_To_Rulebook.md) | 2026-11-25 | Systems | Active | From README to rulebook: Turning Engineering Knowledge Into Guidance People and Agents Can Follow |
+| [`posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md`](posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md) | 2026-11-29 | Systems | Active | Thank you for writing it down: what a harness engineering article changed in my repositories |
+| [`posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md`](posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md) | 2026-11-29 | Systems | Active | The illusion of explanatory depth is the FMEA of knowledge |
+| [`posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md`](posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md) | 2026-11-29 | Systems | Active | Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboards) |
 
 ## Agent layer register (outside this folder, owned here)
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-12-08 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. A post with `AI-Assisted: yes` gets a plain-HTML line at the bottom of the post body (BLOG-D-07). Leaves out Published posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05). Stops on a `Status: Draft` post (BLOG-D-06) and on an `AI-Assisted` value other than `yes`. Footer on the index and each post links to `/privacy` and `/accessibility`. No dependencies. `scripts/build-discovery.mjs` then adds the canonical link, Blog or BlogPosting JSON-LD, and `index.md` (MPUB-D-30) |
-| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-12-08 | — | Tests, including the AI-assistance line and the footer Accessibility link. Run `node --test scripts/test/build-blog.test.mjs` |
+| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-12-15 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. A post with `AI-Assisted: yes` gets a plain-HTML line at the bottom of the post body (BLOG-D-07). Leaves out Active posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05, BLOG-D-11). Stops on a `status: Draft` post (BLOG-D-06) and on an `AI-Assisted` value other than `yes`. Footer on the index and each post links to `/privacy` and `/accessibility`. No dependencies. `scripts/build-discovery.mjs` then adds the canonical link, Blog or BlogPosting JSON-LD, and `index.md` (MPUB-D-30) |
+| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-12-15 | — | Tests, including the AI-assistance line and the footer Accessibility link. Run `node --test scripts/test/build-blog.test.mjs` |
 
 ## Cross-links
 

@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-30
-Document Type: Blog Post
+title: Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboards)
 doc_type: record
-Status: Published
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-30
 agent_grounding: false
-title: "Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboards)"
 category: Systems
 date: 2026-11-29
-summary: "A real digital twin isn't a nice-to-have visualization layer in an AI-enabled manufacturing system; it is the minimum requirement for AI to regulate a plant at all. The quality of regulation is bounded by the quality of the model."
+summary: A real digital twin isn't a nice-to-have visualization layer in an AI-enabled manufacturing system; it is the minimum requirement for AI to regulate a plant at all. The quality of regulation is bounded by the quality of the model.
 AI-Assisted: yes
 ---
 

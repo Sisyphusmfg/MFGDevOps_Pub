@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: POSIWID Design
-Topic: "POSIWID design — sign-in and saved work for purpose.sisyphusdev.com (individuals, organizations, teams)"
-Status: Draft
+title: POSIWID Design — Accounts and saved work for System Design and Analysis — POSIWID design — sign-in and saved work for purpose.sisyphusdev.com (individuals, organizations, teams)
 doc_type: posiwid-design
+status: Draft
+contributed_by: Marc Dugas
+last_updated: 2026-11-25
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1

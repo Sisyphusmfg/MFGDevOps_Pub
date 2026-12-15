@@ -2,14 +2,13 @@
 title: Sisyphusdev_Site — Domain Index
 doc_type: readme-index
 domain: sisyphusdev-site
-Contributed By: Marc Dugas
-Last Updated: 2026-12-14
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
-source_of_truth: true
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
+source_of_truth: true
 ---
 
 # Sisyphusdev_Site — Domain Index
@@ -22,7 +21,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-14 |
+| Last Updated | 2026-12-15 |
 
 ## Question → authoritative document
 
@@ -49,17 +48,17 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-14 | 1 | This file — domain router |
-| [`README.md`](README.md) | 2026-11-22 | — | Human onboarding |
-| [`AGENTS.md`](AGENTS.md) | 2026-11-25 | — | Domain agent instructions |
+| [`INDEX.md`](INDEX.md) | 2026-12-15 | 1 | This file — domain router |
+| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
+| [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
 | [`POSIWID_Design_Purpose_Accounts.md`](POSIWID_Design_Purpose_Accounts.md) | 2026-11-25 | 1 | Draft POSIWID design: optional sign-in (Neon Auth), personal and team spaces, Neon Postgres with row-level security, Worker `/api/*`, account approval by Marc (SDEV-D-19), decisions D1–D6 (all but D4 decided), phases P0–P6, measurable change |
 | [`db/migrations/0001_spaces.up.sql`](db/migrations/0001_spaces.up.sql) | 2026-11-25 | 1 | Migration up: role `app_api`, schema `app` (organizations, members, teams, spaces, records, access requests, platform admins, audit), `can_access`, guard triggers, row-level security, least grants |
 | [`db/migrations/0001_spaces.down.sql`](db/migrations/0001_spaces.down.sql) | 2026-11-25 | — | Migration down: drops schema `app` and role `app_api` (deletes data) |
 | [`db/test/isolation.sql`](db/test/isolation.sql) | 2026-11-25 | 1 | Isolation tests T1–T10: personal, team, admin and anonymous access; role and last-owner guards; access requests |
 | [`db/run.sh`](db/run.sh) | 2026-11-25 | — | Runs up, down or test with psql against a branch (`DATABASE_URL` from the shell) |
 | [`DECISIONS.md`](DECISIONS.md) | 2026-12-03 | — | HITL *(not for grounding)*. SDEV-D-01 to -03 site basics; SDEV-D-04 one Worker and build step; SDEV-D-05 root config, Worker `mfgdevops-pub`; SDEV-D-06 logo in `site/public/`, PNG for now; SDEV-D-07 PR preview builds; SDEV-D-09 each app its own subdomain; SDEV-D-11 POSIWID and Goal as System Design and Analysis at `purpose.sisyphusdev.com`; SDEV-D-12 old paths redirect; SDEV-D-13 weekly Monday check publishes scheduled blog posts through a deploy hook; SDEV-D-14 sign-in and saved work for purpose (proposed); SDEV-D-15 to -18 own org/team tables, email code, admins see all teams, new Neon project with Hyperdrive; SDEV-D-19 Marc approves every account; SDEV-D-20 request emails to Marc |
-| [`Sisyphusdev_Site_Status.md`](Sisyphusdev_Site_Status.md) | 2026-12-14 | 1 | Live state: home page, System Design and Analysis at `purpose.sisyphusdev.com` (POSIWID, POSIWID Design, Goal) and the blog at `blog.sisyphusdev.com`. 2026-12-14: local build serves the homepage cards, `/llms.txt`, per-host sitemaps and markdown alternates. Not on the live site until this pull request merges. Open items SDEV-OI-01 to -07 |
-| [`Site_Deploy_Procedure.md`](Site_Deploy_Procedure.md) | 2026-12-14 | 1 | Procedure: how Workers Builds deploys, path and subdomain map, routing Worker, privacy notice at `/privacy` and accessibility statement at `/accessibility` on every host, homepage cards written from `apps.json` at build (MPUB-D-04), `/llms.txt` (MPUB-D-05), per-host sitemaps, markdown alternates, canonical links and JSON-LD (MPUB-D-30), preview, link check, verify, add an app, roll back. Draft |
+| [`Sisyphusdev_Site_Status.md`](Sisyphusdev_Site_Status.md) | 2026-12-15 | 1 | Live state: home page, System Design and Analysis at `purpose.sisyphusdev.com` (POSIWID, POSIWID Design, Goal) and the blog at `blog.sisyphusdev.com`. 2026-12-14: local build serves the homepage cards, `/llms.txt`, per-host sitemaps and markdown alternates. Not on the live site until this pull request merges. Open items SDEV-OI-01 to -07 |
+| [`Site_Deploy_Procedure.md`](Site_Deploy_Procedure.md) | 2026-12-15 | 1 | Procedure: how Workers Builds deploys, path and subdomain map, routing Worker, privacy notice at `/privacy` and accessibility statement at `/accessibility` on every host, homepage cards written from `apps.json` at build (MPUB-D-04), `/llms.txt` (MPUB-D-05), per-host sitemaps, markdown alternates, canonical links and JSON-LD (MPUB-D-30), preview, link check, verify, add an app, roll back. Draft |
 | [`../../wrangler.jsonc`](../../wrangler.jsonc) | 2026-12-03 | 1 | Worker config at repo root (owned here): name `mfgdevops-pub`, script `Workstreams/Sisyphusdev_Site/worker/index.mjs`, build `bash scripts/build-site.sh`, assets `./dist` (binding `ASSETS`, Worker runs first), custom domains `sisyphusdev.com`, `www.sisyphusdev.com`, `purpose.sisyphusdev.com`, `blog.sisyphusdev.com`, weekly Monday cron 11:15 UTC (`15 11 * * MON`, SDEV-D-13), previews, observability logs and traces (SDEV-D-21) |
 | [`../../scripts/build-site.sh`](../../scripts/build-site.sh) | 2026-12-14 | 1 | Build script (owned here): copies `site/public/` to `dist/` and each listed app folder to `dist/<path>/` (`/posiwid`, `/design`, `/goals`); then runs `scripts/build-blog.mjs` for `/blog` (BLOG-D-02), `scripts/build-home.mjs` for the homepage cards (MPUB-D-04), `scripts/build-llms.mjs` for `/llms.txt` (MPUB-D-05) and `scripts/build-discovery.mjs` for sitemaps, markdown alternates, canonical links and JSON-LD (MPUB-D-30) |
 | [`../../scripts/build-home.mjs`](../../scripts/build-home.mjs) | 2026-12-14 | 1 | Writes one homepage card per `apps.json` entry into `dist/index.html`, with the count and the Live, Building and Planned numbers (MPUB-D-04). Run `node --test scripts/test/build-home.test.mjs` |

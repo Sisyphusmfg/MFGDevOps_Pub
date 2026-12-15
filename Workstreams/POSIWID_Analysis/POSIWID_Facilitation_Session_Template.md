@@ -1,15 +1,14 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Template
-Topic: POSIWID facilitation session template
-Status: Active
+title: "POSIW-FAC-YYYYMMDD: short topic — POSIWID facilitation session template"
 doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
 
-<!-- Copy to Sessions/POSIW-FAC-YYYYMMDD-short-topic.md. In the copy set Document Type: Facilitation Draft, doc_type: facilitation-draft, Status: Draft, Topic: the system. Delete this comment. -->
+<!-- Copy to Sessions/POSIW-FAC-YYYYMMDD-short-topic.md. In the copy set title to the system, doc_type: facilitation-draft, status: Draft, agent_grounding: false. Delete this comment. -->
 
 # POSIW-FAC-YYYYMMDD: short topic
 

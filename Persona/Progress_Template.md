@@ -1,10 +1,9 @@
 ---
 title: Progress file template
-Contributed By: Marc Dugas
-Last Updated: 2026-11-25
-Document Type: Template
 doc_type: procedure
-Status: Active
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -24,9 +23,9 @@ A one-session change doesn't need one.
 
 1. Name it `Persona/Progress/PROGRESS_<Topic>.md` (words joined with underscores). One file per piece of work.
 2. Create it in the first pull request of the work, and update it in every later pull request of that work.
-3. Before starting, an agent lists `Persona/Progress/PROGRESS_*.md` and reads any with `Status: Active` that match its task.
+3. Before starting, an agent lists `Persona/Progress/PROGRESS_*.md` and reads any with `status: Active` that match its task.
 4. Write facts from command output and files, not from memory. A dead end gets one line, so the next session doesn't try it again.
-5. When the work is finished or stopped, set `Status: Closed`, fill in **Outcome**, and leave the file in place as the record. Don't delete it.
+5. When the work is finished or stopped, set `status: Closed`, fill in **Outcome**, and leave the file in place as the record. Don't delete it.
 6. Register the file in [`INDEX.md`](INDEX.md) (Persona) when it is created, and update its row when its status changes.
 
 ## Copy this
@@ -34,11 +33,10 @@ A one-session change doesn't need one.
 ```markdown
 ---
 title: "Progress: <topic>"
-Contributed By: <owner>
-Last Updated: YYYY-MM-DD
-Document Type: Progress File
 doc_type: record
-Status: Active
+status: Active
+contributed_by: <owner>
+last_updated: YYYY-MM-DD
 agent_grounding: false
 agent_maintenance: true
 ---

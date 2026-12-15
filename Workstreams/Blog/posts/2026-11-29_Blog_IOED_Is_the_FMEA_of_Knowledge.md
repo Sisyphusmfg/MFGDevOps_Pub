@@ -1,14 +1,13 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-30
-Document Type: Blog Post
+title: The illusion of explanatory depth is the FMEA of knowledge
 doc_type: record
-Status: Published
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-30
 agent_grounding: false
-title: "The illusion of explanatory depth is the FMEA of knowledge"
 category: Systems
 date: 2026-11-29
-summary: "I built an IOED bot because I cannot tell, from the feeling of understanding, whether I actually have the mechanism or only the story. Writing it down is the detection step."
+summary: I built an IOED bot because I cannot tell, from the feeling of understanding, whether I actually have the mechanism or only the story. Writing it down is the detection step.
 AI-Assisted: yes
 ---
 

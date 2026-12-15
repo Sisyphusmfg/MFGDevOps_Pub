@@ -1,11 +1,11 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-24
-Document Type: Folder README
-Topic: Goal_Agent
-Status: Active
+title: Goal Agent — Overview
 doc_type: readme-index
-agent_grounding: false
+domain: Goal_Agent
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-24
+agent_grounding: true
 agent_maintenance: true
 ---
 

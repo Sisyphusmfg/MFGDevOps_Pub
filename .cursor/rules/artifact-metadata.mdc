@@ -1,0 +1,18 @@
+---
+description: Version 2 artifact front matter for Markdown in this repository
+alwaysApply: true
+---
+
+# Artifact front matter
+
+Every Markdown artifact starts with the version 2 header in `Persona/Artifact_Metadata_Standard.md`. The map of the rules is `Persona/Machine_First_Guide.md`.
+
+- Keys are snake_case: `title`, `doc_type`, `status`, `last_updated`, `contributed_by`, `agent_grounding`.
+- `status` is Draft, Proposed, Active, Open, Closed, Superseded, or Archived.
+- `doc_type` is the only type field. Do not write `Document Type` or `Topic`.
+- `AGENTS.md`, `INDEX.md`, `DECISIONS.md`, and `README.md` copy the fixed header for that filename. Their `status` is Active. A routing file at the repo root omits `domain`.
+- Change `last_updated` only when the file's content changes. When a file changes, update its domain INDEX row.
+- Do not use the retired keys `Contributed By`, `Last Updated`, `Document Type`, `Topic`, `Status`, `Persona`, `Source`, or `Title`.
+- A skill or template that shows an agent how to write a file emits that header.
+
+`scripts/check_front_matter.py` fails a pull request when Markdown it adds or changes breaks these rules.

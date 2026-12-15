@@ -2,14 +2,13 @@
 title: POSIWID_Analysis — Domain Index
 doc_type: readme-index
 domain: posiwid-analysis
-Contributed By: Marc Dugas
-Last Updated: 2026-12-08
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
-source_of_truth: true
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
+source_of_truth: true
 ---
 
 # POSIWID_Analysis — Domain Index
@@ -22,7 +21,7 @@ POSIWID work in public: the agent layer (posiwid-facilitator, posiwid-analyst an
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-08 |
+| Last Updated | 2026-12-15 |
 
 ## Question → authoritative document
 
@@ -44,14 +43,14 @@ POSIWID work in public: the agent layer (posiwid-facilitator, posiwid-analyst an
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-08 | 1 | This file — domain router |
-| [`README.md`](README.md) | 2026-11-24 | — | Human onboarding |
-| [`AGENTS.md`](AGENTS.md) | 2026-11-24 | — | Domain agent instructions |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-12-03 | — | HITL *(not for grounding)*. POS-D-01 public domain; POS-D-02 browser-only form (adopted); POS-D-03 served at `/posiwid`; POS-D-04 agent layer; POS-D-05 public analyses only (active) |
-| [`POSIWID_Facilitation_Session_Template.md`](POSIWID_Facilitation_Session_Template.md) | 2026-11-22 | 1 | Template for `Sessions/POSIW-FAC-*` drafts: intake, problem container, de-facto definition (C1), expectations, gap table (C2), outputs, mechanism check (C-MECH), controls, handoff (C3), concerns |
-| [`POSIWID_Analysis_Status.md`](POSIWID_Analysis_Status.md) | 2026-11-25 | 1 | Live state: form written, not deployed; open items POS-OI-01 to -03 |
-| [`app/index.html`](app/index.html) | 2026-12-08 | 1 | Guided form, crediting Stafford Beer, with the site logo (`/logo-small.png`) and tab icon: system details, questions 1–5, repeatable gaps and changes, progress checklist, live output with two tabs, "Analysis" (Markdown with front matter) and "Prompt for an AI" (method + analysis, GA-D-02), copy and download, and a "Start a goal" button that opens the Goal form filled from this analysis (GA-D-04). Draft kept in the browser's local storage only. Footer links to `/privacy` and `/accessibility` |
-| [`design-app/index.html`](design-app/index.html) | 2026-12-08 | 1 | POSIWID Design form (POS-D-06), served at `purpose.sisyphusdev.com/design/` in System Design and Analysis: expectations E1…, each with many expected outputs (O1.1…, with evidence) and many controls (K1.1…, naming the output they act on, with frequency); progress checks; Markdown or AI-prompt output; draft kept in local storage. Footer links to `/privacy` and `/accessibility` |
+| [`INDEX.md`](INDEX.md) | 2026-12-15 | 1 | This file — domain router |
+| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
+| [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | HITL *(not for grounding)*. POS-D-01 public domain; POS-D-02 browser-only form (adopted); POS-D-03 served at `/posiwid`; POS-D-04 agent layer; POS-D-05 public analyses only (active) |
+| [`POSIWID_Facilitation_Session_Template.md`](POSIWID_Facilitation_Session_Template.md) | 2026-12-15 | 1 | Template for `Sessions/POSIW-FAC-*` drafts: intake, problem container, de-facto definition (C1), expectations, gap table (C2), outputs, mechanism check (C-MECH), controls, handoff (C3), concerns |
+| [`POSIWID_Analysis_Status.md`](POSIWID_Analysis_Status.md) | 2026-12-15 | 1 | Live state: form written, not deployed; open items POS-OI-01 to -03 |
+| [`app/index.html`](app/index.html) | 2026-12-15 | 1 | Guided form, crediting Stafford Beer, with the site logo (`/logo-small.png`) and tab icon: system details, questions 1–5, repeatable gaps and changes, progress checklist, live output with two tabs, "Analysis" (Markdown with front matter) and "Prompt for an AI" (method + analysis, GA-D-02), copy and download, and a "Start a goal" button that opens the Goal form filled from this analysis (GA-D-04). Draft kept in the browser's local storage only. Footer links to `/privacy` and `/accessibility` |
+| [`design-app/index.html`](design-app/index.html) | 2026-12-15 | 1 | POSIWID Design form (POS-D-06), served at `purpose.sisyphusdev.com/design/` in System Design and Analysis: expectations E1…, each with many expected outputs (O1.1…, with evidence) and many controls (K1.1…, naming the output they act on, with frequency); progress checks; Markdown or AI-prompt output; draft kept in local storage. Footer links to `/privacy` and `/accessibility` |
 
 ## Agent layer register (outside this folder, owned here)
 

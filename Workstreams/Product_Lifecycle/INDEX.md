@@ -2,13 +2,12 @@
 title: Product Lifecycle — Domain Index
 doc_type: readme-index
 domain: product-lifecycle
-Contributed By: Marc Dugas
-Last Updated: 2026-12-07
-Document Type: Domain Index
-Status: Active
-authority_rank: 1
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
+authority_rank: 1
 ---
 
 # Product Lifecycle — Domain Index
@@ -21,7 +20,7 @@ Public copy of the product design lifecycle, and of the manufacturing-system mod
 |-------|-------|
 | Domain | product-lifecycle |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-07 |
+| Last Updated | 2026-12-15 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -37,12 +36,12 @@ Public copy of the product design lifecycle, and of the manufacturing-system mod
 
 | File | Updated | Rank | Description |
 |------|---------|------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-07 | 1 | This file — domain router |
-| [`README.md`](README.md) | 2026-12-07 | — | Human onboarding |
-| [`AGENTS.md`](AGENTS.md) | 2026-12-07 | — | Agent instructions for this domain |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-12-07 | — | Decision log (human-in-the-loop). Prefix `PLC-D` is unused |
-| [`Product_Design_Lifecycle_Flow.md`](Product_Design_Lifecycle_Flow.md) | 2026-12-07 | 1 | Product design lifecycle from functional requirements to end of life |
-| [`Manufacturing_System_Design_Three_Step_Joint.md`](Manufacturing_System_Design_Three_Step_Joint.md) | 2026-12-07 | 1 | Manufacturing system for one fastened joint: bolt path, clamp window, and the resource that runs the tool |
+| [`INDEX.md`](INDEX.md) | 2026-12-15 | 1 | This file — domain router |
+| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
+| [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Agent instructions for this domain |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | Decision log (human-in-the-loop). Prefix `PLC-D` is unused |
+| [`Product_Design_Lifecycle_Flow.md`](Product_Design_Lifecycle_Flow.md) | 2026-12-15 | 1 | Product design lifecycle from functional requirements to end of life |
+| [`Manufacturing_System_Design_Three_Step_Joint.md`](Manufacturing_System_Design_Three_Step_Joint.md) | 2026-12-15 | 1 | Manufacturing system for one fastened joint: bolt path, clamp window, and the resource that runs the tool |
 
 ## Cross-links
 

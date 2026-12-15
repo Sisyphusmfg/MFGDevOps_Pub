@@ -4,10 +4,11 @@
 //
 //   node scripts/build-blog.mjs [postsDir] [outDir] [--drafts] [--today=YYYY-MM-DD]
 //
-// Published posts dated today or earlier (America/New_York) only. A Published
-// post with a later date is scheduled and appears at the first build on or
-// after that date. A post with Status: Draft stops the build: drafts are kept
-// out of this public repository until they are ready (BLOG-D-06).
+// Posts with status Active dated today or earlier (America/New_York) only. An
+// Active post with a later date is scheduled and appears at the first build on
+// or after that date (BLOG-D-05, BLOG-D-11). A post with status Draft stops
+// the build: drafts are kept out of this public repository until they are
+// ready (BLOG-D-06).
 // --drafts allows drafts and includes scheduled posts, for previewing posts
 // kept elsewhere; --today sets the date the build treats as today.
 // A post with bad front matter stops the build with a message.
@@ -16,7 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const STATUSES = ["Draft", "Published"];
+const STATUSES = ["Draft", "Active"];
 
 export function escapeHtml(s) {
   return String(s)
@@ -128,11 +129,11 @@ export function readPost(file, text) {
   const title = data.title;
   const category = data.category;
   const date = data.date;
-  const status = data.Status;
+  const status = data.status;
   if (!title) errors.push("title is missing");
   if (!category) errors.push("category is missing");
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.push("date must be YYYY-MM-DD");
-  if (!STATUSES.includes(status)) errors.push(`Status must be ${STATUSES.join(" or ")}`);
+  if (!STATUSES.includes(status)) errors.push(`status must be ${STATUSES.join(" or ")}`);
   const slug = data.slug || slugFromFile(file);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`slug "${slug}" must be lowercase words joined by hyphens`);
   let aiAssisted = false;
@@ -317,9 +318,9 @@ export function todayInNewYork(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-// A post is live when it is Published and its date is today or earlier.
-// A Published post with a later date is scheduled: it is left out until a
-// build runs on or after that date (BLOG-D-05). --drafts shows everything.
+// A post is live when its status is Active and its date is today or earlier.
+// An Active post with a later date is scheduled: it is left out until a
+// build runs on or after that date (BLOG-D-05, BLOG-D-11). --drafts shows everything.
 export function build(postsDir, outDir, { drafts = false, today = todayInNewYork() } = {}) {
   const files = existsSync(postsDir) ? readdirSync(postsDir).filter((f) => f.endsWith(".md")).sort() : [];
   const posts = [];
@@ -329,12 +330,12 @@ export function build(postsDir, outDir, { drafts = false, today = todayInNewYork
     const p = readPost(f, readFileSync(join(postsDir, f), "utf8"));
     if (p.errors.length) { problems.push(`${f}: ${p.errors.join("; ")}`); continue; }
     if (p.status === "Draft" && !drafts) {
-      problems.push(`${f}: Status is Draft. Drafts stay out of this public repository until they are ready (BLOG-D-06); set Status: Published when it is ready, or remove the file`);
+      problems.push(`${f}: status is Draft. Drafts stay out of this public repository until they are ready (BLOG-D-06); set status: Active when it is ready (BLOG-D-11), or remove the file`);
       continue;
     }
-    const isScheduled = p.status === "Published" && p.date > today;
+    const isScheduled = p.status === "Active" && p.date > today;
     if (isScheduled) scheduled.push(p);
-    if ((p.status === "Published" && !isScheduled) || drafts) posts.push(p);
+    if ((p.status === "Active" && !isScheduled) || drafts) posts.push(p);
   }
   const slugs = new Map();
   for (const p of [...posts, ...scheduled.filter((s) => !posts.includes(s))]) {

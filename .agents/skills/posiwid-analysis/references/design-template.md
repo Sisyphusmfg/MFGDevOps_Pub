@@ -1,10 +1,9 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Template
-Topic: POSIWID design template
-Status: Active
+title: POSIWID design template
 doc_type: record
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-12-15
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -15,16 +14,15 @@ Save in the domain of the system being designed. The design is the grounding lay
 
 ````markdown
 ---
-Contributed By: Marc Dugas
-Last Updated: YYYY-MM-DD
-Document Type: POSIWID Design
-Topic: POSIWID design — [system name]
-Status: Draft
+title: "POSIWID design — [system name]"
 doc_type: posiwid-design
+status: Draft
+contributed_by: Marc Dugas
+last_updated: YYYY-MM-DD
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1
-Source: [facilitation draft path, or "direct"]
+source: "[facilitation draft path, or direct]"
 ---
 
 # POSIWID Design — [system name]
@@ -68,6 +66,6 @@ Source: [facilitation draft path, or "direct"]
 Run the diagnostic ([`analysis-template.md`](analysis-template.md)) against this design: diagnostic step 2 ↔ design step 1, step 1 ↔ design step 2, step 5 ↔ design step 3. When diagnostic findings are adopted (a `DECISIONS.md` row), revise this design and the execution artifacts, rather than promoting the diagnostic in place.
 ````
 
-When the owner approves the design: set `Status: Active` and `agent_grounding: true`, and record the approval date in the domain `DECISIONS.md`.
+When the owner approves the design: set `status: Active` and `agent_grounding: true`, and record the approval date in the domain `DECISIONS.md`.
 
 Each approved execution artifact gets its own file, with `authority_rank: 1`, an INDEX row, and front matter linking back to this design (`doc_type: procedure` for an SOP or procedure).

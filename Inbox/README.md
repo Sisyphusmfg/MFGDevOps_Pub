@@ -1,9 +1,12 @@
 ---
-Contributed By: Marc Dugas
-Last Updated: 2026-11-22
-Document Type: Folder README
-Status: Active
-agent_grounding: false
+title: Inbox — Overview
+doc_type: readme-index
+domain: Inbox
+status: Active
+contributed_by: Marc Dugas
+last_updated: 2026-11-22
+agent_grounding: true
+agent_maintenance: true
 ---
 
 # Inbox
