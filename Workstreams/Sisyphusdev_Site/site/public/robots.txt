@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sisyphusdev.com/sitemap.xml
+Sitemap: https://www.sisyphusdev.com/sitemap.xml
+Sitemap: https://purpose.sisyphusdev.com/sitemap.xml
+Sitemap: https://blog.sisyphusdev.com/sitemap.xml

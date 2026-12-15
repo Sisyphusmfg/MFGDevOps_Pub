@@ -32,4 +32,13 @@ done
 # Blog -> /blog/ (BLOG-D-02): one page per published post in Workstreams/Blog/posts/
 node scripts/build-blog.mjs Workstreams/Blog/posts dist/blog
 
+# Homepage cards from apps.json (MPUB-D-04). The list in the HTML matches the file.
+node scripts/build-home.mjs dist
+
+# /llms.txt from apps.json and the built pages (MPUB-D-05).
+node scripts/build-llms.mjs dist
+
+# Sitemaps, markdown alternates, canonical links and JSON-LD (MPUB-D-30).
+node scripts/build-discovery.mjs dist
+
 echo "build-site: $(find dist -type f | wc -l | tr -d ' ') files in dist/"

@@ -43,6 +43,7 @@
   .filters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   .card { display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card[hidden] { display: none; }
   .card .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .host { font-family: var(--mono); font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
   .status { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
@@ -137,7 +138,7 @@
 
 <script>
 (function () {
-  var apps = [], filter = 'All';
+  var filter = 'All';
   var grid = document.getElementById('grid');
   var count = document.getElementById('count');
   var buttons = document.querySelectorAll('.filters button');
@@ -149,10 +150,32 @@
     return e;
   }
 
-  function render() {
-    var shown = apps.filter(function (a) { return filter === 'All' || a.status === filter; });
+  function cards() {
+    return Array.prototype.filter.call(grid.children, function (node) {
+      return node.classList && node.classList.contains('card');
+    });
+  }
+
+  function statusOf(card) {
+    var s = card.querySelector('.status');
+    return s ? s.textContent.trim() : '';
+  }
+
+  // Hide and show the cards already in the page. The wording matches
+  // scripts/build-home.mjs countText: "5 apps", "2 apps · Live".
+  function showFiltered() {
+    var shown = 0;
+    cards().forEach(function (card) {
+      var on = filter === 'All' || statusOf(card) === filter;
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    count.textContent = shown + (shown === 1 ? ' app' : ' apps') + (filter === 'All' ? '' : ' · ' + filter);
+  }
+
+  function renderFromList(apps) {
     grid.replaceChildren();
-    shown.forEach(function (a) {
+    apps.forEach(function (a) {
       var card = el('article', 'card');
       var top = el('div', 'top');
       top.append(el('span', 'host', a.host), el('span', 'status ' + a.status, a.status));
@@ -168,27 +191,29 @@
       card.append(top, el('h3', null, a.name), el('p', 'desc', a.desc), tags, link);
       grid.append(card);
     });
-    count.textContent = shown.length + (shown.length === 1 ? ' app' : ' apps') + (filter === 'All' ? '' : ' · ' + filter);
+    var n = function (s) { return String(apps.filter(function (a) { return a.status === s; }).length); };
+    document.getElementById('n-live').textContent = n('Live');
+    document.getElementById('n-build').textContent = n('Building');
+    document.getElementById('n-plan').textContent = n('Planned');
+    showFiltered();
   }
 
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       filter = b.dataset.f;
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      render();
+      if (cards().length) showFiltered();
     });
   });
 
-  fetch('/apps.json').then(function (r) { return r.json(); }).then(function (data) {
-    apps = data;
-    var n = function (s) { return String(apps.filter(function (a) { return a.status === s; }).length); };
-    document.getElementById('n-live').textContent = n('Live');
-    document.getElementById('n-build').textContent = n('Building');
-    document.getElementById('n-plan').textContent = n('Planned');
-    render();
-  }).catch(function () {
-    count.textContent = 'Could not load the app list.';
-  });
+  // The build writes one card per apps.json entry. Filters hide and show
+  // those cards, and the count in the HTML is already right. An empty grid
+  // means this file was opened before the build: load the same list and draw it.
+  if (!cards().length) {
+    fetch('/apps.json').then(function (r) { return r.json(); }).then(renderFromList).catch(function () {
+      count.textContent = 'Could not load the app list.';
+    });
+  }
 })();
 </script>
 </body>

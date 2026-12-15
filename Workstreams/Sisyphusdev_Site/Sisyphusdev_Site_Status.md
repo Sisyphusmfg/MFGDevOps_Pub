@@ -1,6 +1,6 @@
 ---
 Contributed By: Marc Dugas
-Last Updated: 2026-12-08
+Last Updated: 2026-12-14
 Document Type: Status Report
 doc_type: record
 Topic: Sisyphusdev_Site — live status
@@ -49,6 +49,7 @@ Source: Cloudflare API output, 2026-11-22
 | 2026-11-26 | After pull request #21 merged: fetch `https://sisyphusdev.com/privacy` | HTTP 307. The Worker rewrote `/privacy` to `/privacy/index.html`, and assets HTML handling redirects that path back to `/privacy`, so the notice did not load. Fix: serve `privacy.html` at `/privacy` and do not rewrite the path |
 | 2026-11-30 | `curl` of `/robots.txt` and `/sitemap.xml` on sisyphusdev.com, www, blog and purpose | From this environment those hosts are not in the network allowlist. `curl` exited 35 (`SSL_ERROR_SYSCALL`) and a fetch of the same URLs was rejected. GitHub contents API returned 404 for `Workstreams/Sisyphusdev_Site/site/public/robots.txt` (the folder lists 404.html, apple-touch-icon.png, apps.json, favicon.png, index.html, logo-small.png, logo.png, privacy.html). This pull request adds `robots.txt`. It is not on the live site until merge |
 | 2026-12-08 | `curl -sI` of `https://sisyphusdev.com/` and `https://sisyphusdev.com/accessibility`; Lighthouse 12.8.2 on the live home page; local `wrangler dev` on `127.0.0.1:8787` | `curl` of both live URLs returned HTTP 403 with `cf-mitigated: challenge` and no `Set-Cookie`. Headless Chrome Lighthouse reached `https://sisyphusdev.com/`: performance 100, accessibility 100, best-practices 82 (deprecated APIs), SEO 100. Lighthouse on `https://sisyphusdev.com/accessibility` got HTTP 404, so the statement is not on the live site. Local Worker: `GET /accessibility` is 200 with the full statement and no `Set-Cookie` when `Host` is `sisyphusdev.com`, `www.sisyphusdev.com`, `purpose.sisyphusdev.com`, `blog.sisyphusdev.com`, or a preview host. `/accessibility/` is 307 to `/accessibility`. Lighthouse on the local home page and `/accessibility`: performance 100, accessibility 100, best-practices 100, SEO 100. The statement goes live on merge |
+| 2026-12-14 | Local `wrangler dev` 4.173.1 on `http://127.0.0.1:8787` after `bash scripts/build-site.sh`. `curl -sI` of `/`, `/llms.txt`, `/sitemap.xml`, `/index.md`, `/privacy`, `/accessibility`, `/robots.txt`. Worker `fetch` for each production host and a preview host, reading the built files. Mobile Lighthouse 12.8.2. `curl -sI https://sisyphusdev.com/` and `/sitemap.xml` | Local paths above are HTTP 200 with no `Set-Cookie`. `/` is `text/html` and contains 5 cards, count `5 apps`, Live 3, Building 0, Planned 2, one canonical link and one JSON-LD block. `/llms.txt` is `text/plain` and names all 5 apps. `/index.md` is `text/markdown`. `/sitemap.xml` is `application/xml`: sisyphusdev.com and www 5 URLs, purpose 6, blog 10, preview host 21, and every listed URL returned 200 with no `Set-Cookie`. `robots.txt` still starts `User-agent: *` and `Allow: /`, and adds four `Sitemap:` lines. Planned filter shows IOED Explainer and AI Lab (`2 apps · Planned`); Live shows the three Live cards; All shows 5. Lighthouse mobile home: first run performance 94, accessibility 100, best-practices 100, SEO 100; second run performance 100 (the 94 was render-blocking Google Fonts, already on the page). POSIWID page: 100, 100, 100, 100. Live `curl` of both URLs returned HTTP 403 with `cf-mitigated: challenge`. These URLs are not on the live site until merge |
 
 ## Deploy log
 
@@ -58,6 +59,7 @@ Source: Cloudflare API output, 2026-11-22
 | 2026-11-26 | pending merge | Observability block added to `wrangler.jsonc` (SDEV-D-21). Takes effect on the deploy after merge; check Workers & Pages → `mfgdevops-pub` → Observability shows logs and traces | — |
 | 2026-12-03 | pending merge | Cron trigger in `wrangler.jsonc` changed from daily `15 11 * * *` to weekly Monday `15 11 * * MON` (SDEV-D-13). Takes effect on the deploy after merge. Not checked live in this session | — |
 | 2026-12-08 | pending merge | Accessibility statement `accessibility.html` served at `/accessibility` on every host, with a footer link beside Privacy (MPUB-D-42). Takes effect on the deploy after merge | Local `wrangler dev`: `/accessibility` 200, no `Set-Cookie`. Live URL still 404 until merge |
+| 2026-12-14 | pending merge | Homepage cards, `/llms.txt`, per-host `/sitemap.xml`, markdown alternates, canonical links and JSON-LD (MPUB-D-04, MPUB-D-05, MPUB-D-30). Takes effect on the deploy after merge | Local Worker: the checks in the 2026-12-14 live-state row. Live site unchanged until merge |
 
 ## Open items
 

@@ -6,6 +6,7 @@
 // dist/accessibility.html, served at /accessibility the same way.
 // Do not rewrite /privacy or /accessibility to /<name>/index.html:
 // that path is redirected back to the extensionless path, which loops.
+// /sitemap.xml is chosen per host. /llms.txt and *.md keep a text content type (MPUB-D-30).
 // Owner domain: Workstreams/Sisyphusdev_Site/ (see its INDEX.md).
 
 // Subdomain -> the app paths it serves and the path "/" opens.
@@ -91,11 +92,65 @@ export async function checkSchedule(env, now = new Date()) {
   return { today, rebuilt: true, reason: "due" };
 }
 
+// One prebuilt sitemap per production host (MPUB-D-30). Preview hosts are not
+// known at build time, so the Worker fills preview-paths.txt with that host.
+export const SITEMAP_FILES = {
+  "sisyphusdev.com": "/sitemaps/sisyphusdev.com.xml",
+  "www.sisyphusdev.com": "/sitemaps/www.sisyphusdev.com.xml",
+  "purpose.sisyphusdev.com": "/sitemaps/purpose.sisyphusdev.com.xml",
+  "blog.sisyphusdev.com": "/sitemaps/blog.sisyphusdev.com.xml",
+};
+
+const PREVIEW_SITEMAP_PATHS = "/sitemaps/preview-paths.txt";
+
+export function escapeXml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+export function sitemapXml(locs) {
+  const rows = locs.map((loc) => `  <url><loc>${escapeXml(loc)}</loc></url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
+}
+
+export function assetContentType(pathname) {
+  if (pathname === "/llms.txt") return "text/plain; charset=utf-8";
+  if (pathname.endsWith(".md")) return "text/markdown; charset=utf-8";
+  return null;
+}
+
+function withType(res, type) {
+  const headers = new Headers(res.headers);
+  if (type && res.status === 200) headers.set("content-type", type);
+  return new Response(res.body, { status: res.status, headers });
+}
+
+export async function serveSitemap(env, url) {
+  const file = SITEMAP_FILES[url.hostname];
+  if (file) {
+    const res = await env.ASSETS.fetch(new Request(new URL(file, url.origin)));
+    return withType(res, "application/xml; charset=utf-8");
+  }
+  const list = await env.ASSETS.fetch(new Request(new URL(PREVIEW_SITEMAP_PATHS, url.origin)));
+  if (!list.ok) {
+    return new Response("sitemap unavailable\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+  const paths = (await list.text()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const origin = url.origin.replace(/\/$/, "");
+  return new Response(sitemapXml(paths.map((p) => origin + p)), {
+    status: 200,
+    headers: { "content-type": "application/xml; charset=utf-8" },
+  });
+}
+
 export default {
   async fetch(request, env) {
-    const r = route(new URL(request.url));
+    const url = new URL(request.url);
+    const r = route(url);
     if (r) return Response.redirect(r.redirect, r.status);
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/sitemap.xml") return serveSitemap(env, url);
+    const res = await env.ASSETS.fetch(request);
+    const type = assetContentType(url.pathname);
+    return type ? withType(res, type) : res;
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(checkSchedule(env, new Date(event.scheduledTime)));

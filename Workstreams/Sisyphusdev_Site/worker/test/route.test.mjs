@@ -107,6 +107,57 @@ test("robots.txt is a static file on every host", async () => {
   }
 });
 
+test("markdown on an apex app path redirects, and sitemap.xml does not", async () => {
+  assert.deepEqual(r("https://sisyphusdev.com/posiwid/index.md"), { redirect: "https://purpose.sisyphusdev.com/posiwid/index.md", status: 301 });
+  assert.deepEqual(r("https://www.sisyphusdev.com/blog/index.md"), { redirect: "https://blog.sisyphusdev.com/blog/index.md", status: 301 });
+  assert.equal(r("https://sisyphusdev.com/sitemap.xml"), null);
+  assert.equal(r("https://purpose.sisyphusdev.com/sitemap.xml"), null);
+  assert.equal(r("https://blog.sisyphusdev.com/llms.txt"), null);
+  assert.equal(r("https://preview.example.workers.dev/index.md"), null);
+});
+
+test("sitemap.xml is one file per host, and other hosts get a filled-in copy", async () => {
+  const files = {
+    "/sitemaps/sisyphusdev.com.xml": "<?xml apex?>",
+    "/sitemaps/www.sisyphusdev.com.xml": "<?xml www?>",
+    "/sitemaps/purpose.sisyphusdev.com.xml": "<?xml purpose?>",
+    "/sitemaps/blog.sisyphusdev.com.xml": "<?xml blog?>",
+    "/sitemaps/preview-paths.txt": "/\n/llms.txt\n",
+    "/llms.txt": "# sisyphusdev\n",
+    "/index.md": "# home\n",
+  };
+  const env = {
+    ASSETS: {
+      fetch: async (req) => {
+        const path = new URL(req.url).pathname;
+        if (!(path in files)) return new Response("missing " + path, { status: 404 });
+        return new Response(files[path], { status: 200, headers: { "content-type": "application/octet-stream" } });
+      },
+    },
+  };
+  const apex = await worker.fetch(new Request("https://sisyphusdev.com/sitemap.xml"), env);
+  assert.equal(apex.status, 200);
+  assert.match(apex.headers.get("content-type"), /^application\/xml/);
+  assert.equal(await apex.text(), "<?xml apex?>");
+  assert.equal(await (await worker.fetch(new Request("https://www.sisyphusdev.com/sitemap.xml"), env)).text(), "<?xml www?>");
+  assert.equal(await (await worker.fetch(new Request("https://purpose.sisyphusdev.com/sitemap.xml"), env)).text(), "<?xml purpose?>");
+  assert.equal(await (await worker.fetch(new Request("https://blog.sisyphusdev.com/sitemap.xml"), env)).text(), "<?xml blog?>");
+  const preview = await worker.fetch(new Request("https://preview.example.workers.dev/sitemap.xml"), env);
+  assert.match(preview.headers.get("content-type"), /^application\/xml/);
+  const xml = await preview.text();
+  assert.match(xml, /<loc>https:\/\/preview\.example\.workers\.dev\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/preview\.example\.workers\.dev\/llms\.txt<\/loc>/);
+  const llms = await worker.fetch(new Request("https://purpose.sisyphusdev.com/llms.txt"), env);
+  assert.equal(llms.status, 200);
+  assert.match(llms.headers.get("content-type"), /^text\/plain/);
+  const md = await worker.fetch(new Request("https://blog.sisyphusdev.com/index.md"), env);
+  assert.equal(md.status, 200);
+  assert.match(md.headers.get("content-type"), /^text\/markdown/);
+  const moved = await worker.fetch(new Request("https://sisyphusdev.com/posiwid/index.md"), env);
+  assert.equal(moved.status, 301);
+  assert.equal(moved.headers.get("location"), "https://purpose.sisyphusdev.com/posiwid/index.md");
+});
+
 test("fetch hands non-redirects to ASSETS", async () => {
   const env = { ASSETS: { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname) } };
   const ok = await worker.fetch(new Request("https://purpose.sisyphusdev.com/goals/"), env);
