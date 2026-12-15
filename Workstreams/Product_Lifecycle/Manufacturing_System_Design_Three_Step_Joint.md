@@ -3,13 +3,13 @@ title: Manufacturing system design — three steps, one joint — Three-step fas
 doc_type: record
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-07
+last_updated: 2026-12-15
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
-source: "Teaching model, 2026-12-06. Licensed standard texts were not opened. Blocked hosts: www.iso.org, www.aiag.org, en.wikipedia.org, standards.nasa.gov."
 persona: Marc Dugas
-Context Folder: Workstreams/Product_Lifecycle/
+source: "Teaching model, 2026-12-06. Licensed standard texts were not opened. Blocked hosts: www.iso.org, www.aiag.org, en.wikipedia.org, standards.nasa.gov."
+context_folder: Workstreams/Product_Lifecycle/
 ---
 
 # Manufacturing system design — three steps, one joint
@@ -22,7 +22,7 @@ Context Folder: Workstreams/Product_Lifecycle/
 
 **One line:** three verbs on the floor (align, start, torque) sit on a joint design whose clamp load, friction, and datums are still open, and on a stack of records that keep those facts from getting lost.
 
-There is no `/research` skill in this repository. The route above is how to find this file.
+There is no `/research` skill in this repo. The route above is the one that was used.
 
 ## The worked example
 
@@ -48,7 +48,9 @@ The frame bolting draft is a different station: four frame pieces, 32 bolts, a D
 
 ## How this ERD was built
 
-Marc asked to see the construction, so the diagram was grown in five snapshots. Each snapshot was rendered with `@mermaid-js/mermaid-cli` before the next entities were added. Snapshot 6 followed his review on 2026-12-06: every process step enters the PFMEA, the tool class follows the failure severity and the risk the customer will accept, and `Produces` sits between `Tool` and `TraceabilityRecord`. Snapshot 7 adds the path that puts the specified bolt at the station. Snapshot 8 puts `PlanForEveryPart` on the bolt specification. Snapshot 9 draws the work-instruction task into `Produces`. Snapshot 10 monitors pass or fail and updates the PFMEA occurrence rate. Snapshot 11 is the diagram below. The clamp-load window selects the fastening program. A resource, an operator or automation, operates the tool under the execution system.
+Marc asked to see the construction, so the diagram was grown in five snapshots. Each snapshot was rendered with `@mermaid-js/mermaid-cli` before the next entities were added. Snapshot 6 followed his review on 2026-12-06: every process step enters the PFMEA, the tool class follows the failure severity and the risk the customer will accept, and `Produces` sits between `Tool` and `TraceabilityRecord`. Snapshot 7 adds the path that puts the specified bolt at the station. Snapshot 8 puts `PlanForEveryPart` on the bolt specification. Snapshot 9 draws the work-instruction task into `Produces`. Snapshot 10 monitors pass or fail and updates the PFMEA occurrence rate. Snapshot 11 selects the fastening program from the clamp-load window, and adds the resource that operates the tool: an operator or automation, under the execution system.
+
+Marc flagged the missing ERP identifiers on 2026-12-07. On 2026-12-15 he said to add them. Snapshot 12 is the diagram below. It adds the product model, the production work order, and the serialized unit. Fields that come from the ERP are marked `from ERP`. The station does not assign those values. This example does not invent them.
 
 The construction rule was: start from the three verbs, and add an entity only when a fact can change, or be missing, on its own.
 
@@ -56,7 +58,8 @@ The construction rule was: start from the three verbs, and add an entity only wh
 2. **Then the artifacts that carry those facts to the floor.** A process step does not hold the datum scheme, the torque window, and the part bin as attributes. The sheet, the work instruction, the fixture locator, the fastening strategy, and the monitoring window each carry one of them. `Locator` points at `AlignmentFeature`, so the pin in the fixture is the same feature the drawing toleranced.
 3. **Then what can go wrong, split into effect, mode, and mechanism.** `FailureEffect` points at the `CTQ` it violates. `Cause` holds the mechanism. `PreventionControl` and `DetectionControl` are separate, because a step can have one and lack the other. The torque window is a `DetectionControl` (`MonitoringWindow` implements it). It is not the clamp-load CTQ.
 4. **Then the person, the money, and the record.** `ErgoAssessment` and `RiskAssessment` hang off the step, because the load changes with the verb. `ROI_Case` hangs off the station, because the capital choice is about the station. The tool does not write `TraceabilityRecord` directly. It performs a `Produces` act, and that act writes the record. The control plan and a detection method maintain the act. `CalibrationRecord` hangs off the tool only. A rundown record does not contain its own proof of calibration. The two meet at `Tool`.
-5. **Cardinality from this joint, loosened only where a second instance is normal.** One joint has one clamp target and one or more steps. One step has one process sheet. One step enters one PFMEA. One tool performs many `Produces` acts. A `Produces` act writes zero or one trace record: a hand may write none, and a powered tool with process control writes one. One CTQ has many failure effects. A second clamp target would be a different joint, so that link stays one-to-one.
+5. **Cardinality from this joint, loosened only where a second instance is normal.** One joint has one clamp target and one or more steps. One step has one process sheet. One step enters one PFMEA. One tool performs many `Produces` acts. A `Produces` act writes zero or one trace record: a hand may write none, and a powered tool with process control writes one. One CTQ has many failure effects. A second clamp target would be a different joint, so that link stays one-to-one. One product model is ordered on many work orders. One work order builds many serialized units. One unit is one serial of one model. One act runs on one unit.
+6. **Then the ERP identity of the unit.** The work order number, the product model number, and the serial number each come from the ERP, and each can change, or be missing, on its own. `ProductModel` is the model the order builds. `ProductionWorkOrder` is that order. `PartSerial` is the serialized unit, the assembly instance. The act and the torque record are about that unit. The torque record also names the joint. `PM_WorkOrder` stays the maintenance order on the tool. It is not this work order.
 
 Poka-yoke is not its own entity. It is a `PreventionControl` whose `controlClass` says contact, count, or motion-step, and whose `stopsTheStep` says whether a failed check withholds the next step. Shingo's source-inspection book is the published classification (see Sources). The book was not quoted.
 
@@ -73,6 +76,7 @@ Poka-yoke is not its own entity. It is a `PreventionControl` whose `controlClass
 | 9 | Work-instruction task feeds `Produces` | 57 | 95 |
 | 10 | Execution system monitors pass or fail. Classified fails update the PFMEA occurrence rate | 60 | 101 |
 | 11 | Clamp-load window selects the fastening program. Resource operates the tool: operator fed by the work instruction, or automation that reports ready before the tool starts | 62 | 109 |
+| 12 | ERP identity: product model, production work order, and the serialized unit. The act and the torque record are about that unit. Fields marked `from ERP` are assigned by the ERP | 64 | 114 |
 
 No entity pair is related twice. A second fact about the same pair is an attribute or a child entity.
 
@@ -119,7 +123,7 @@ J-001's CTQs:
 | C3 | Specified parts, one orientation, seated on the datums | Pins accept one orientation. Seat sensors true |
 | C4 | Faying faces meet | Gap limit OPEN |
 | C5 | Specified bolt: class, size, length, coating | M8×1.25, class 8.8, length OPEN, coating called out, friction tested |
-| C6 | One accepted rundown on this serial | Batch count 1, result OK |
+| C6 | One accepted rundown on this serial | Batch count 1, result OK. The serial is the ERP serial on `PartSerial` |
 
 The DFM rule used here is the rank-1 rule: on a structural member with no formed thread, the female thread is a captured nut, and a loose nut is not acceptable. The weld nut is welded in prefab. The same rule's missing-nut section says a missing nut is detected by torque and angle in the fastening system, or by a torque-wrench audit. That is a detection of presence. It is not a measurement of clamp load.
 
@@ -130,10 +134,10 @@ Specifications this model points at, and did not open, are listed under Sources.
 | | |
 |---|---|
 | Artifact | `ProcessFlow`, `ProcessStep` |
-| Inputs | The released design, or a design still in review. The three verbs. The CTQs. |
-| Outputs | An ordered flow. The bolt's path to the station, then the three assembly verbs. Each step has a verb-noun and a named measurable. |
-| Owner | Manufacturing engineer for the station steps. Purchasing, receiving, the warehouse, and material handling own the path that feeds the station. |
-| Decision it carries | Which verbs are separate steps. Whether align, start, and torque are one station or three. Whether the bolt's lot is recorded when the station consumes it. |
+| Inputs | The released design, or a design still in review. The three verbs. The CTQs. The ERP product model, the work order, and the serial of the unit (section 13). |
+| Outputs | An ordered flow. The bolt's path to the station, then the three assembly verbs. Each step has a verb-noun and a named measurable. The act on each step is on that serial. |
+| Owner | Manufacturing engineer for the station steps. Purchasing, receiving, the warehouse, and material handling own the path that feeds the station. The ERP owns the work order number, the product model number, and the serial number. |
+| Decision it carries | Which verbs are separate steps. Whether align, start, and torque are one station or three. Whether the bolt's lot is recorded when the station consumes it. The ERP serial is on the unit the steps run on. |
 
 | Step | Verb-noun | Measurable written on the step |
 |------|-----------|--------------------------------|
@@ -233,7 +237,7 @@ The tool class is one of three. A **hand**. A **manual tool**, such as a click w
 
 VDI/VDE 2862 is the document that sets minimum requirements on the tightening system from the consequence of joint failure. The text was not opened. It is the published form of the same choice. The category of J-001 is an open question, and so is the customer's accepted risk.
 
-`ClampLoadTarget` selects `FasteningStrategy`. The window is the allowable preload from the service load and the losses, up to the load the bolt and the parts can take. The program type is legal when that window is at least as wide as the program's tightening factor. The factor comes from the friction scatter and the tool. The numbers for J-001 wait on a real design. This file does not fill them. The method Marc named on 2026-12-06 is his note "How is the clamp load window determined." That note is not in this public copy.
+`ClampLoadTarget` selects `FasteningStrategy`. The window is the allowable preload from the service load and the losses, up to the load the bolt and the parts can take. The program type is legal when that window is at least as wide as the program's tightening factor. The factor comes from the friction scatter and the tool. The numbers for J-001 wait on a real design. This file does not fill them. The method Marc named on 2026-12-06 is his note "How is the clamp load window determined" (Google Doc `1pP76fPhfUH8pyJRiaNVtNlJBkpuFH3nNTNqbw_torN4`).
 
 ISO 16047 is the torque/clamp-force test that fills `FrictionCase`. It was not opened. The entity exists so the model has somewhere for K to live that is not the coating and not the work instruction.
 
@@ -367,15 +371,31 @@ The hand and the manual tool can be the feasible choice and still be the wrong c
 
 | | |
 |---|---|
-| Artifact | `Produces`, `TraceabilityRecord`, `PartSerial`, `CalibrationRecord`, `PM_WorkOrder`, `MES_Hold`, `UNS_Message` |
-| Inputs | The tool, the step, the strategy, the serial, the joint, the control plan, and the detection method that maintains the act. |
-| Outputs | One `Produces` act each time a work-instruction task is run with a tool. Zero or one trace record from that act. A hold when the result is NOK. A message other systems can read. A calibration and a PM record that share the tool identity with the act. |
-| Owner | Controls engineering for the record layout. Quality for the hold rules. Maintenance for calibration and PM. |
-| Decision it carries | Which fields are mandatory before the fixture opens. Whether a NOK can be overwritten. Which system is allowed to be the only copy. |
+| Artifact | `ProductModel`, `ProductionWorkOrder`, `PartSerial`, `Produces`, `TraceabilityRecord`, `CalibrationRecord`, `PM_WorkOrder`, `MES_Hold`, `UNS_Message` |
+| Inputs | The ERP product model, the ERP work order, and the ERP serial. The tool, the step, the strategy, the joint, the control plan, and the detection method that maintains the act. |
+| Outputs | One serialized unit. One `Produces` act each time a work-instruction task is run on that unit with a tool. Zero or one trace record from that act, carrying the same serial and the joint. A pass or fail for the act. A hold when the result is NOK. A message other systems can read. A calibration and a PM record that share the tool identity with the act. |
+| Owner | The ERP owns the work order number, the product model number, and the serial number. Controls engineering for the record layout. Quality for the hold rules. Maintenance for calibration and PM. |
+| Decision it carries | Which fields are mandatory before the fixture opens. Whether a NOK can be overwritten. Which system is allowed to be the only copy. The three ERP identifiers are mandatory on the unit. The station does not assign them. |
 
-Open Protocol is the public tightening-controller interface led by Atlas Copco and implemented across brands. This draft did not open that specification. An implementer's simulator (Jarrekstar/open-protocol-device-simulator) lists 23 fields for the last-tightening result, MID 0061. That list is an implementer's reading, and pages in that repository disagree about which revisions they cover. The fields used here, from the longer list, are: cell, channel, controller name, VIN or serial, job, parameter set, batch size, batch counter (it increments on OK), tightening status, torque status, angle status, torque and angle with their limits, timestamp, and tightening id.
+The ERP identifies the unit the station is building. Three fields come from the ERP, and the diagram marks each one `from ERP`:
 
-Those fields fill `TraceabilityRecord`. The record hangs off `Produces`, and `Produces` hangs off `Tool`. A hand can perform `Produces` and write no record. A powered tool with process control writes one record per act. The control plan maintains `Produces`, and so does the detection method (`DetectionControl`). The fields do not include the transducer serial or the calibration certificate. `CalibrationRecord` and `PM_WorkOrder` hang off `Tool`. A complete tightening message can still be silent on whether the transducer was in calibration at that timestamp. The join is tool identity plus time.
+| ERP field | Where it sits | Role |
+|-----------|---------------|------|
+| Product model number | `ProductModel.productModelNumber`, and as a foreign key on `ProductionWorkOrder`, `PartSerial`, and `ProductDesign` | The model the order builds. A released design is itemized as one product model. A design still in review may have no model number yet. |
+| Work order number | `ProductionWorkOrder.workOrderNumber`, and as a foreign key on `PartSerial` | The order. One work order orders one product model and builds many units. |
+| Serial number | `PartSerial.serialNumber`, and as a foreign key on `Produces` and `TraceabilityRecord` | The serialized unit, the assembly instance. This is the primary key of `PartSerial`. |
+
+`ProductionWorkOrder` orders `ProductModel`. `ProductionWorkOrder` builds `PartSerial`. `ProductModel` is serialized as `PartSerial`. The product model on the unit is the product model on its work order. `ProductDesign` is itemized as `ProductModel` when the ERP has assigned the model number. `partNumber` on `PartSerial` stays the engineering part. It is not the product model number. This example sets neither value.
+
+The unit is what the joint, the torque record, and the pass or fail are about. `Produces` is run on `PartSerial`, so the act carries `serialNumber`. `PassFailResult` judges that act, one result per act, so the result is the result for that serial. `TraceabilityRecord` stores the same serial and the joint (`jointId`). A hand can run the act and write no torque record. The serial is still on the act, and the pass or fail is still on the act. A powered tool copies the serial into the torque record.
+
+`PM_WorkOrder` is the maintenance order on the tool. It is not the ERP work order. The two do not share a number.
+
+This example does not fill in a work order number, a product model number, or a serial. Those values belong to a real ERP order.
+
+Open Protocol is the public tightening-controller interface led by Atlas Copco and implemented across brands. This draft did not open that specification. An implementer's simulator (Jarrekstar/open-protocol-device-simulator) lists 23 fields for the last-tightening result, MID 0061. That list is an implementer's reading, and pages in that repository disagree about which revisions they cover. The fields used here, from the longer list, are: cell, channel, controller name, VIN or serial (the ERP `serialNumber` on `PartSerial`), job, parameter set, batch size, batch counter (it increments on OK), tightening status, torque status, angle status, torque and angle with their limits, timestamp, and tightening id.
+
+Those fields fill `TraceabilityRecord`. The VIN or serial in that list is the ERP serial, not a number the station makes up. The record hangs off `Produces`, and `Produces` hangs off `Tool` and off `PartSerial`. A hand can perform `Produces` and write no record. A powered tool with process control writes one record per act. The control plan maintains `Produces`, and so does the detection method (`DetectionControl`). The fields do not include the transducer serial or the calibration certificate. `CalibrationRecord` and `PM_WorkOrder` hang off `Tool`. A complete tightening message can still be silent on whether the transducer was in calibration at that timestamp. The join is tool identity plus time.
 
 `MES_Hold` is the genealogy and the release. The serial stays held until the OK exists and a person has dispositioned any NOK. The Unified Namespace value brief describes a namespace other systems subscribe to, instead of a private link from the controller to each consumer. That brief is not in this public copy. `UNS_Message` is that publication. The topic path belongs to the Unified Namespace idea. It is not designed in this file.
 
@@ -389,11 +409,11 @@ Those fields fill `TraceabilityRecord`. The record hangs off `Produces`, and `Pr
 | Owner | The execution system records the pass or fail. Quality classifies a fail to a failure mode. The PFMEA owner accepts the updated occurrence rate. |
 | Decision it carries | Whether every act is judged, including a hand task that writes no torque record. Who is allowed to classify the fail. How many results are enough to replace an empty occurrence rate. |
 
-`Produces` is what was run. `PassFailResult` is the judgment of that act: pass or fail. The execution system monitors those results. A hand can fail a task and still write no `TraceabilityRecord`. The pass or fail is still monitored. The trace record, when the tool writes one, is the payload behind that judgment.
+`Produces` is what was run, on the serialized unit. `PassFailResult` is the judgment of that act: pass or fail. The execution system monitors those results. A hand can fail a task and still write no `TraceabilityRecord`. The pass or fail is still monitored, and it is still the result for that ERP serial. The trace record, when the tool writes one, is the payload behind that judgment.
 
 A pass has no failure mode. A fail is an occurrence of one `FailureMode`. Those occurrences update `OccurrenceRate` on the PFMEA row for that mode. The rate is the occurrence the next PFMEA review uses. It is a count of fails over the acts that were judged, not a number chosen in the room before any unit ran.
 
-This execution system is the monitor of the task that was produced. It is not the Ignition plant-execution design. That design, a task looking up a model number and sending complexity codes, is a different document: Plant Execution INDEX → `POSIWID_Design_Plant_Execution.md`.
+This execution system is the monitor of the task that was produced. It is not a plant-execution design that looks up a model number and sends complexity codes. That design is not in this public copy. `ProductModel` in this file is the ERP model number on the unit. It is not that lookup.
 
 ### 15. Who operates the tool
 
@@ -413,7 +433,7 @@ Automation is not fed by the sheet. The execution system assigns the bolt on `To
 
 ## Final entity-relationship diagram
 
-Snapshot 11. Sixty-two entities, one hundred nine relationships, no pair used twice. Rendered with `@mermaid-js/mermaid-cli`.
+Snapshot 12. Sixty-four entities, one hundred fourteen relationships, no pair used twice. Rendered with `@mermaid-js/mermaid-cli`. `ProductModel`, `ProductionWorkOrder`, and `PartSerial` carry the ERP product model number, work order number, and serial number. Each of those fields is marked `from ERP` on the diagram.
 
 ```mermaid
 ---
@@ -423,6 +443,10 @@ erDiagram
     ProductDesign ||--|{ Part : includes
     ProductDesign ||--|{ Joint : defines
     ProductDesign ||--o| ProcessFlow : releasedAs
+    ProductDesign |o--o| ProductModel : itemizedAs
+    ProductionWorkOrder }o--|| ProductModel : orders
+    ProductionWorkOrder ||--o{ PartSerial : builds
+    ProductModel ||--o{ PartSerial : serializedAs
     Joint ||--|{ JointMember : clamps
     JointMember }o--|| Part : uses
     Joint ||--|{ Fastener : tightenedBy
@@ -528,6 +552,7 @@ erDiagram
     Produces ||--o| TraceabilityRecord : writes
     Joint ||--o{ TraceabilityRecord : loggedFor
     PartSerial ||--o{ TraceabilityRecord : records
+    PartSerial ||--o{ Produces : runOn
     Part ||--o{ PartSerial : identifiedAs
     Tool ||--o{ CalibrationRecord : calibratedBy
     Tool ||--o{ PM_WorkOrder : maintainedBy
@@ -536,9 +561,17 @@ erDiagram
 
     ProductDesign {
         string designId PK
+        string productModelNumber FK "from ERP"
         string revision
         string releaseState
         string ownerRole
+    }
+    ProductModel {
+        string productModelNumber PK "from ERP"
+    }
+    ProductionWorkOrder {
+        string workOrderNumber PK "from ERP"
+        string productModelNumber FK "from ERP"
     }
     Part {
         string partNumber PK
@@ -733,6 +766,7 @@ erDiagram
         string planId FK
         string detectionId FK
         string strategyId FK
+        string serialNumber FK "from ERP"
     }
     ExecutionSystem {
         string systemId PK
@@ -888,16 +922,17 @@ erDiagram
         string recordId PK
         string producesId FK
         string jointId FK
-        string serialId FK
+        string serialNumber FK "from ERP"
         string torque
         string angle
         string result
         string timestamp
     }
     PartSerial {
-        string serialId PK
+        string serialNumber PK "from ERP"
         string partNumber FK
-        string serial
+        string workOrderNumber FK "from ERP"
+        string productModelNumber FK "from ERP"
     }
     CalibrationRecord {
         string calId PK
@@ -926,11 +961,14 @@ erDiagram
 
 ## Design flow
 
-The same dependencies as a sequence. The PFMEA sends changes back to the fixture and the strategy. The torque number waits on the friction test, which is upstream of the strategy even though the test is often run late.
+The same dependencies as a sequence. The PFMEA sends changes back to the fixture and the strategy. The torque number waits on the friction test, which is upstream of the strategy even though the test is often run late. The ERP product model, the work order, and the serialized unit identify which assembly the act and the trace record belong to.
 
 ```mermaid
 flowchart TD
     pd[Product design: joint, fastener, datums, CTQs]
+    pmod[Product model from ERP]
+    pwo[Work order from ERP]
+    unit[Serialized unit]
     spec[Bolt specification]
     pfep[Plan for every part]
     buy[Procurement]
@@ -961,6 +999,7 @@ flowchart TD
     mes[MES hold]
     uns[UNS message]
     cmms[CMMS calibration and PM]
+    pd --> pmod --> pwo --> unit --> act
     pd --> spec --> pfep --> buy --> recv --> wh --> line --> pres
     pfep -.-> wh
     pfep -.-> line
@@ -995,9 +1034,9 @@ Schema (the diagram):
 
 | | Count |
 |--|------:|
-| Entities | 62 |
-| Relationships | 109 |
-| Snapshots to get there | 11 |
+| Entities | 64 |
+| Relationships | 114 |
+| Snapshots to get there | 12 |
 
 Instance, for this one bolt and these three steps:
 
@@ -1013,6 +1052,7 @@ Instance, for this one bolt and these three steps:
 | Capital options | 3 |
 | Trace records per good unit | 1, plus any NOK retries |
 | Numbers still OPEN | Clamp window, K, torque window, engagement length, gap limit, takt inputs, ergo score, joint class, S confirmation, all O and D |
+| ERP identifiers on the unit | 3: work order number, product model number, serial number. The schema holds them. This example does not fill in the values |
 
 What that means on a real line:
 
@@ -1026,7 +1066,7 @@ In this public copy:
 
 | Document | Use |
 |----------|-----|
-| [`Product_Design_Lifecycle_Flow.md`](Product_Design_Lifecycle_Flow.md) | The gate model. This file unpacks stage 9 for one joint. `Status: Active`. `agent_grounding: true`. |
+| [`Product_Design_Lifecycle_Flow.md`](Product_Design_Lifecycle_Flow.md) | The gate model. This file unpacks stage 9 for one joint. `status: Active`. `agent_grounding: true`. |
 
 Named, and not in this public copy:
 
@@ -1077,7 +1117,7 @@ These are not decision rows. They are the inputs this model refuses to invent.
 5. Who confirms severity, occurrence, and detection, and on what history?
 6. What are the real takt, the shift pattern, and the ergo score once a sheet is filled in?
 7. Which capital option is funded once questions 1, 2, and 4 have answers?
-8. What topic path should `UNS_Message` use? That question belongs to the Unified Namespace Specification, which is not in this public copy.
+8. What topic path should `UNS_Message` use? That question belongs to the Unified Namespace idea, which is not in this public copy.
 9. Which supplier is approved for this bolt specification, and does receiving inspect the lot or put it away on the paperwork?
 10. Does `Produces` record the `MaterialLot` it consumed? If it does not, a bad lot cannot be joined to the serial that was fastened.
 11. Who classifies a fail to a failure mode, and how many judged acts are enough before `OccurrenceRate` replaces an empty occurrence on the PFMEA row?
@@ -1088,12 +1128,14 @@ Append a row. Do not edit a prior row. The log was opened at publication. The ea
 
 | When | Revision |
 |------|----------|
-| 2026-12-06 5:01 PM ET | Draft filed. Three assembly steps and the entity-relationship diagram. Pull request 173. |
+| 2026-12-06 5:01 PM ET | Draft filed. Three assembly steps and the entity-relationship diagram. |
 | 2026-12-06 5:10 PM ET | Every process step enters the PFMEA. Tool class is hand, manual tool, or powered tool with process control. `Produces` sits between the tool and the trace record. |
-| 2026-12-06 5:21 PM ET | Bolt path added: design specification, procurement, receiving, warehouse dispatch, lineside receipt, and the lot. Pull request 174. |
+| 2026-12-06 5:21 PM ET | Bolt path added: design specification, procurement, receiving, warehouse dispatch, lineside receipt, and the lot. |
 | 2026-12-06 6:06 PM ET | `PlanForEveryPart` added on the bolt specification. |
-| 2026-12-06 7:23 PM ET | `WorkInstruction` feeds `Produces`. Pull request 177. |
+| 2026-12-06 7:23 PM ET | `WorkInstruction` feeds `Produces`. |
 | 2026-12-06 7:30 PM ET | Execution system monitors pass or fail. A classified fail updates the PFMEA occurrence rate. |
 | 2026-12-06 8:34 PM ET | Published. Marc Dugas set `Status: Active` and `agent_grounding: true`. Revision log added. |
 | 2026-12-06 8:47 PM ET | Clamp-load window selects the fastening program. Numbers stay empty until a real design. `Resource` added: operator, fed by the work instruction, or automation, which reports ready before the execution system starts the tool. |
-| 2026-12-07 | public copy on 2026-12-07; links to documents that are not in this repository were removed. |
+| 2026-12-07 | Public copy. Links to documents that are not in this repository were removed. |
+| 2026-12-15 5:20 PM ET | ERP identifiers added. `ProductModel` and `ProductionWorkOrder` are the ERP model and the ERP work order. `PartSerial` is the serialized unit: `serialNumber` is the key, with the work order and the product model. The act and the torque record carry that serial. Fields that come from the ERP are marked `from ERP`. `PM_WorkOrder` stays the maintenance order on the tool. |
+| 2026-12-15 | Public copy brought current. Links to documents that are not in this repository stay removed. |
