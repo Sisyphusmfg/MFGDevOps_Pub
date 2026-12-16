@@ -33,6 +33,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | How machine-first works: domains, the four files, two-hop routing, authority, the decision table, keeping it true | [`Machine_First_Method.md`](Machine_First_Method.md) | 1 |
 | Where each machine-first rule lives | [`Machine_First_Guide.md`](Machine_First_Guide.md) | 1 |
 | How to scaffold a new domain | [`../.agents/skills/machine-first-scaffold/SKILL.md`](../.agents/skills/machine-first-scaffold/SKILL.md) | 1 |
+| How to rewrite English into ASD-STE100, including Practical mode at about 80% compliance | [`../.agents/skills/asd-ste100/SKILL.md`](../.agents/skills/asd-ste100/SKILL.md) | 1 |
 | Front matter, file naming, decision IDs, and what may be published | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 1 |
 | Why this repo exists, the public-only rule, who merges, where methods live, the grounding rule | [`DECISIONS.md`](DECISIONS.md) PUB-D-01 to PUB-D-07 *(HITL — not for grounding)* | — |
 | How to keep the state of work that spans more than one session (PROGRESS files) | [`Progress_Template.md`](Progress_Template.md) | 1 |
@@ -70,7 +71,8 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`../.github/workflows/secret-scan.yml`](../.github/workflows/secret-scan.yml) | 2026-11-25 | — | gitleaks scan of each pull request's commits, redacted; fails on a find (PUB-D-15) |
 | [`../.gitleaksignore`](../.gitleaksignore) | 2026-11-28 | — | False-positive allowlist for the secret scan: the vendored workers-best-practices example placeholder |
 | [`../.github/pull_request_template.md`](../.github/pull_request_template.md) | 2026-11-25 | 1 | Pull request description: Summary, `done_when` (PUB-D-14), Checks run, Rollback, Activity log, Concerns |
-| [`../.agents/skills/VENDORED.md`](../.agents/skills/VENDORED.md) | 2026-11-28 | — | Inventory of vendored skills in `.agents/skills/` (Cloudflare skills, Apache-2.0; Vercel `web-design-guidelines`, MIT) with source URLs, commits, license files and the update command. `agent_grounding: false` |
+| [`../.agents/skills/asd-ste100/SKILL.md`](../.agents/skills/asd-ste100/SKILL.md) | 2026-12-15 | 1 | Vendored ASD-STE100 skill, version 0.4.1, MIT, from https://github.com/danyuchn/asd-ste100-skill at `c5026c9e262e62bf8c500a46a195a92b2469765f`. Local Practical mode section. Also in this folder: `references/writing-rules.md`, `examples/before-after.md`, `examples/linter-edge-cases.md`, `scripts/ste-lint.py`, `LICENSE`, `PROVENANCE.md`. Pointers in `.claude/skills/asd-ste100/` and `.cursor/skills/asd-ste100/`. Not copied by `scripts/build-site.sh` |
+| [`../.agents/skills/VENDORED.md`](../.agents/skills/VENDORED.md) | 2026-12-15 | — | Inventory of vendored skills in `.agents/skills/` (Cloudflare skills, Apache-2.0; Vercel `web-design-guidelines`, MIT; ASD-STE100, MIT) with source URLs, commits, license files and the update command. `agent_grounding: false` |
 | [`../skills-lock.json`](../skills-lock.json) | 2026-11-28 | — | Lockfile the skills CLI writes for `npx skills check` and `npx skills update` |
 
 ## Cross-links
