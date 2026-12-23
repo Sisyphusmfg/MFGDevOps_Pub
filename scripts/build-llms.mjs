@@ -14,6 +14,7 @@ export const KEY_PAGES = [
   { file: "index.html", url: "https://sisyphusdev.com/", title: "Home" },
   { file: "privacy.html", url: "https://sisyphusdev.com/privacy", title: "Privacy" },
   { file: "accessibility.html", url: "https://sisyphusdev.com/accessibility", title: "Accessibility" },
+  { file: "feedback.html", url: "https://sisyphusdev.com/feedback", title: "Feedback" },
   { file: "blog/index.html", url: "https://blog.sisyphusdev.com/blog/", title: "Blog" },
   { file: "posiwid/index.html", url: "https://purpose.sisyphusdev.com/posiwid/", title: "POSIWID" },
   { file: "design/index.html", url: "https://purpose.sisyphusdev.com/design/", title: "POSIWID Design" },

@@ -43,6 +43,11 @@ test("everything else is served as-is", () => {
     "https://purpose.sisyphusdev.com/accessibility",
     "https://blog.sisyphusdev.com/accessibility",
     "https://abc-mfgdevops-pub.example.workers.dev/accessibility",
+    "https://sisyphusdev.com/feedback",
+    "https://www.sisyphusdev.com/feedback/",
+    "https://purpose.sisyphusdev.com/feedback",
+    "https://blog.sisyphusdev.com/feedback",
+    "https://abc-mfgdevops-pub.example.workers.dev/feedback",
   ]) assert.equal(r(u), null, u);
 });
 

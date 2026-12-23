@@ -7,6 +7,12 @@
 /index.md
   Content-Type: text/markdown; charset=utf-8
 
+/feedback.md
+  Content-Type: text/markdown; charset=utf-8
+
+/privacy.md
+  Content-Type: text/markdown; charset=utf-8
+
 /:tool/index.md
   Content-Type: text/markdown; charset=utf-8
 

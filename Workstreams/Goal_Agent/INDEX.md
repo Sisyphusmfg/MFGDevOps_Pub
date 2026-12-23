@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: goal-agent
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ How AI manages goals in this repo, and in public. It has three layers: the metho
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-15 |
+| Last Updated | 2026-12-23 |
 
 ## Question → authoritative document
 
@@ -52,7 +52,7 @@ How AI manages goals in this repo, and in public. It has three layers: the metho
 | [`Goal_Proposal_Template.md`](Goal_Proposal_Template.md) | 2026-12-15 | 1 | Template for `Engagements/GOAL-PROP-YYYYMMDD-topic.md`: source lineage, proposal, APPROVE |
 | [`Goal_Engagement_Template.md`](Goal_Engagement_Template.md) | 2026-12-15 | 1 | Template for `Engagements/GOAL-YYYYMMDD-topic.md`: approval, charter, POSIWID snapshot, backlog, measurable change, guardrails, milestones, health, check-ins, reviews, open stops, evidence, trace, closure, COMPLETE |
 | [`Goal_Agent_Status.md`](Goal_Agent_Status.md) | 2026-12-15 | 1 | Live state: form written, not deployed; open items GA-OI-01 and -02; GA-OI-03 POSIWID import done |
-| [`app/index.html`](app/index.html) | 2026-12-15 | 1 | Goal form: goal, source, measurable change, guardrails and kill criteria, milestones, AI limits, gates. Two outputs: "Prompt for an AI" (method + goal) and "Goal record". Copy or download. Fills from a POSIWID analysis, by upload or by the POSIWID page's "Start a goal" button. Draft kept in local storage only. Footer links to `/privacy` and `/accessibility` |
+| [`app/index.html`](app/index.html) | 2026-12-23 | 1 | Goal form: goal, source, measurable change, guardrails and kill criteria, milestones, AI limits, gates. Two outputs: "Prompt for an AI" (method + goal) and "Goal record". Copy or download. Fills from a POSIWID analysis, by upload or by the POSIWID page's "Start a goal" button. Draft kept in local storage only. Footer links to `/privacy`, `/accessibility` and `/feedback` |
 
 ## Agent layer register (outside this folder, owned here)
 

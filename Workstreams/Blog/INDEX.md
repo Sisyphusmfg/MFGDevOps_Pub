@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: blog
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -20,7 +20,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-15 |
+| Last Updated | 2026-12-23 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -58,8 +58,8 @@ Posts with `status: Active` appear on the blog from their date (BLOG-D-11). A dr
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-12-15 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. A post with `AI-Assisted: yes` gets a plain-HTML line at the bottom of the post body (BLOG-D-07). Leaves out Active posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05, BLOG-D-11). Stops on a `status: Draft` post (BLOG-D-06) and on an `AI-Assisted` value other than `yes`. Footer on the index and each post links to `/privacy` and `/accessibility`. No dependencies. `scripts/build-discovery.mjs` then adds the canonical link, Blog or BlogPosting JSON-LD, and `index.md` (MPUB-D-30) |
-| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-12-15 | — | Tests, including the AI-assistance line and the footer Accessibility link. Run `node --test scripts/test/build-blog.test.mjs` |
+| [`../../scripts/build-blog.mjs`](../../scripts/build-blog.mjs) | 2026-12-23 | 1 | Builds `dist/blog/` from `posts/`: post list with a featured latest post, category flags and filter, one page per post. A post with `AI-Assisted: yes` gets a plain-HTML line at the bottom of the post body (BLOG-D-07). Leaves out Active posts dated after today (New York) and writes `schedule.json` with the next scheduled date (BLOG-D-05, BLOG-D-11). Stops on a `status: Draft` post (BLOG-D-06) and on an `AI-Assisted` value other than `yes`. Footer on the index and each post links to `/privacy`, `/accessibility` and `/feedback`. No dependencies. `scripts/build-discovery.mjs` then adds the canonical link, Blog or BlogPosting JSON-LD, and `index.md` (MPUB-D-30) |
+| [`../../scripts/test/build-blog.test.mjs`](../../scripts/test/build-blog.test.mjs) | 2026-12-23 | — | Tests, including the AI-assistance line and the footer Privacy, Accessibility and Feedback links. Run `node --test scripts/test/build-blog.test.mjs` |
 
 ## Cross-links
 

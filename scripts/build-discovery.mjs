@@ -40,7 +40,7 @@ function htmlFiles(distDir) {
 
 export function kindOf(rel) {
   if (rel === "index.html") return "home";
-  if (rel === "privacy.html" || rel === "accessibility.html") return "webpage";
+  if (rel === "privacy.html" || rel === "accessibility.html" || rel === "feedback.html") return "webpage";
   if (rel === "404.html") return "skip";
   if (rel === "posiwid/index.html" || rel === "design/index.html" || rel === "goals/index.html") return "app";
   if (rel === "blog/index.html") return "blog";
@@ -53,6 +53,7 @@ export function canonicalUrl(rel) {
   if (rel === "index.html") return "https://sisyphusdev.com/";
   if (rel === "privacy.html") return "https://sisyphusdev.com/privacy";
   if (rel === "accessibility.html") return "https://sisyphusdev.com/accessibility";
+  if (rel === "feedback.html") return "https://sisyphusdev.com/feedback";
   if (rel === "posiwid/index.html") return "https://purpose.sisyphusdev.com/posiwid/";
   if (rel === "design/index.html") return "https://purpose.sisyphusdev.com/design/";
   if (rel === "goals/index.html") return "https://purpose.sisyphusdev.com/goals/";
@@ -72,13 +73,16 @@ export function publicPath(rel) {
 // Markdown for the home page, each tool, the blog index and each post.
 export function markdownPath(rel) {
   const kind = kindOf(rel);
-  if (kind === "skip" || kind === "webpage") return null;
+  if (kind === "skip") return null;
+  if (rel === "feedback.html") return "/feedback.md";
+  if (rel === "privacy.html") return "/privacy.md";
+  if (kind === "webpage") return null;
   if (rel === "index.html") return "/index.md";
   return `${publicPath(rel)}index.md`;
 }
 
 export function hostsForPath(p) {
-  if (p === "/" || p === "/index.md" || p === "/privacy" || p === "/accessibility" || p === "/llms.txt") {
+  if (p === "/" || p === "/index.md" || p === "/privacy" || p === "/privacy.md" || p === "/accessibility" || p === "/feedback" || p === "/feedback.md" || p === "/llms.txt") {
     return ["sisyphusdev.com", "www.sisyphusdev.com"];
   }
   if (p.startsWith("/posiwid/") || p.startsWith("/design/") || p.startsWith("/goals/")) return ["purpose.sisyphusdev.com"];
@@ -227,7 +231,7 @@ export function buildDiscovery(distDir) {
       if (!heading || !markdown.includes(heading)) {
         throw new Error(`build-discovery: markdown for ${rel} does not contain its heading`);
       }
-      const mdFile = rel === "index.html" ? "index.md" : rel.replace(/index\.html$/, "index.md");
+      const mdFile = rel === "index.html" ? "index.md" : rel === "feedback.html" ? "feedback.md" : rel === "privacy.html" ? "privacy.md" : rel.replace(/index\.html$/, "index.md");
       writeFileSync(join(distDir, mdFile), markdown);
       markdownHref = mdPath;
       add(mdPath);
