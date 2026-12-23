@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — sisyphusdev</title>
+<meta name="description" content="Send feedback about sisyphusdev.com. The form works without an account. A reply-to email is optional.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --ground: #F4F5F2;
+    --ink: #15181C;
+    --ink-2: #3B4148;
+    --line: #D5D8D2;
+    --link: #1D4ED8;
+    --link-hover: #1E3A8A;
+    --focus: #1D4ED8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { color: var(--link-hover); }
+  a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .wrap { max-width: 42rem; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 19px; text-decoration: none; }
+  .brand:hover { color: var(--ink); }
+  main { padding-top: 40px; padding-bottom: 64px; }
+  h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; }
+  p, li { color: var(--ink); }
+  .lede, .meta, .hint { color: var(--ink-2); }
+  .hint { font-size: 16px; margin: 0.25rem 0 0; }
+  form { margin-top: 1.5rem; }
+  .field { margin: 0 0 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  select, textarea, input[type="email"] {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #8B9188;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  textarea { min-height: 10rem; resize: vertical; }
+  button[type="submit"] {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font: 600 16px system-ui, sans-serif;
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--ground);
+    border: 1px solid var(--ink);
+  }
+  button[type="submit"]:hover { background: #2A2F35; }
+  .notice {
+    margin: 1rem 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  #feedback-status { min-height: 1.6em; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { padding-top: 20px; padding-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://sisyphusdev.com/">
+      <img src="/logo-small.png" alt="" width="40" height="35">
+      sisyphusdev
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Feedback</h1>
+  <p class="lede">Tell us about a page, a tool, or a problem on sisyphusdev.com. You can read this page with JavaScript turned off.</p>
+
+  <div id="feedback-status" role="status" aria-live="polite"></div>
+
+  <!--TURNSTILE_NOTICE-->
+
+  <form id="feedback-form" method="post" action="/feedback" accept-charset="utf-8">
+    <div class="field">
+      <label for="topic">Page or topic</label>
+      <select id="topic" name="topic" aria-describedby="topic-hint">
+        <option value="Homepage">Homepage</option>
+        <option value="Purpose tools">Purpose tools</option>
+        <option value="Blog">Blog</option>
+        <option value="Accessibility">Accessibility</option>
+        <option value="Other">Other</option>
+      </select>
+      <p class="hint" id="topic-hint">Choose the part of the site this note is about.</p>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required minlength="10" maxlength="4000" aria-describedby="message-hint"></textarea>
+      <p class="hint" id="message-hint">Required. 10 to 4000 characters. Do not include passwords or other secrets.</p>
+    </div>
+
+    <div class="field">
+      <label for="replyTo">Reply-to email (optional)</label>
+      <input id="replyTo" name="replyTo" type="email" autocomplete="email" maxlength="254" aria-describedby="reply-hint">
+      <p class="hint" id="reply-hint">Optional. Leave this blank to report a bug without giving personal data. If you fill it in, it is used only so the site owner can reply.</p>
+    </div>
+
+    <!--TURNSTILE_WIDGET-->
+
+    <button type="submit">Send feedback</button>
+  </form>
+
+  <h2>Privacy</h2>
+  <p>Submissions are forwarded by email to the site owner (<a href="mailto:Marc.Dugas@sisyphusmfg.com">Marc.Dugas@sisyphusmfg.com</a>) and an automated site-maintenance inbox for weekly site review. They are not stored in a database. There is no account and no marketing list. No automated emails are sent back. See the <a href="/privacy">privacy notice</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© Sisyphus Manufacturing · Anderson, SC</span>
+    <span><a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/feedback" aria-current="page">Feedback</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var form = document.getElementById("feedback-form");
+  var status = document.getElementById("feedback-status");
+  if (!form || !status) return;
+  form.addEventListener("submit", function (event) {
+    if (!window.fetch) return;
+    event.preventDefault();
+    status.textContent = "Sending…";
+    var data = new FormData(form);
+    fetch("/feedback", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams(data)
+    }).then(function (res) {
+      return res.json().then(function (body) {
+        return { ok: res.ok, body: body };
+      }).catch(function () {
+        return { ok: false, body: { error: "The site could not read the reply." } };
+      });
+    }).then(function (result) {
+      if (result.ok && result.body && result.body.ok) {
+        status.textContent = result.body.message || "Thank you. Your feedback was sent.";
+        form.reset();
+      } else {
+        status.textContent = (result.body && result.body.error) || "The feedback could not be sent.";
+      }
+      if (window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset();
+      }
+    }).catch(function () {
+      status.textContent = "The feedback could not be sent.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

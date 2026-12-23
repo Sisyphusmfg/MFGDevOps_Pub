@@ -3,7 +3,7 @@ title: Site Deploy Procedure — sisyphusdev.com — Build, preview, deploy, add
 doc_type: procedure
 status: Draft
 contributed_by: Marc Dugas
-last_updated: 2026-12-14
+last_updated: 2026-12-23
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1
@@ -26,8 +26,9 @@ Cloudflare Workers Builds watches `main` on `Sisyphusmfg/MFGDevOps_Pub`. On ever
 | `blog.sisyphusdev.com/blog/` (Blog) | `/blog/` | Built from `Workstreams/Blog/posts/` by `scripts/build-blog.mjs` |
 | `/privacy` on every host the Worker serves (apex, www, purpose, blog, and preview hosts) | `/privacy.html` | `Workstreams/Sisyphusdev_Site/site/public/privacy.html` |
 | `/accessibility` on every host the Worker serves (apex, www, purpose, blog, and preview hosts) | `/accessibility.html` | `Workstreams/Sisyphusdev_Site/site/public/accessibility.html` |
+| `/feedback` on every host the Worker serves (apex, www, purpose, blog, and preview hosts) | `/feedback.html` | `Workstreams/Sisyphusdev_Site/site/public/feedback.html` |
 
-The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static files (SDEV-D-12). On `sisyphusdev.com` and `www.sisyphusdev.com` it redirects `/posiwid/`, `/design/` and `/goals/` (301) to `purpose.sisyphusdev.com`. On `purpose.sisyphusdev.com` it sends `/` to `/posiwid/`. The privacy notice is `dist/privacy.html`. Assets HTML handling (`auto-trailing-slash`) serves that file at `/privacy` with status 200, and redirects `/privacy/` to `/privacy`. The accessibility statement is `dist/accessibility.html`, served at `/accessibility` the same way, including the redirect from `/accessibility/` to `/accessibility`. The Worker does not rewrite `/privacy` or `/accessibility`. Rewriting either path to `/<name>/index.html` makes assets redirect back to the extensionless path, which loops. Every other request, including previews on `workers.dev`, is a static file from `dist/`. To add an app on its own subdomain: add its folder to `scripts/build-site.sh`, its subdomain and paths to `APPS` in the script, a custom-domain route in `wrangler.jsonc`, and a card in `apps.json`. Run the tests with `node --test Workstreams/Sisyphusdev_Site/worker/test/route.test.mjs`.
+The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static files (SDEV-D-12). On `sisyphusdev.com` and `www.sisyphusdev.com` it redirects `/posiwid/`, `/design/` and `/goals/` (301) to `purpose.sisyphusdev.com`. On `purpose.sisyphusdev.com` it sends `/` to `/posiwid/`. The privacy notice is `dist/privacy.html`. Assets HTML handling (`auto-trailing-slash`) serves that file at `/privacy` with status 200, and redirects `/privacy/` to `/privacy`. The accessibility statement is `dist/accessibility.html`, served at `/accessibility` the same way, including the redirect from `/accessibility/` to `/accessibility`. The feedback form is `dist/feedback.html`, served at `/feedback`. The Worker injects `TURNSTILE_SITE_KEY` into that HTML and handles `POST /feedback`. The Worker does not rewrite `/privacy`, `/accessibility` or `/feedback`. Rewriting either path to `/<name>/index.html` makes assets redirect back to the extensionless path, which loops. Every other request, including previews on `workers.dev`, is a static file from `dist/`. To add an app on its own subdomain: add its folder to `scripts/build-site.sh`, its subdomain and paths to `APPS` in the script, a custom-domain route in `wrangler.jsonc`, and a card in `apps.json`. Run the tests with `node --test Workstreams/Sisyphusdev_Site/worker/test/route.test.mjs`.
 
 ## What the build writes into the home page (MPUB-D-04)
 
@@ -35,7 +36,7 @@ The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static 
 
 ## /llms.txt (MPUB-D-05)
 
-`scripts/build-llms.mjs` writes `dist/llms.txt` in the llmstxt.org shape: a title, a short summary, then every app in `apps.json` with its description and URL, then the privacy notice, the accessibility statement, the blog and the three purpose tool pages. A planned app with no URL links to its card on the home page. The file is served at `/llms.txt` as `text/plain`.
+`scripts/build-llms.mjs` writes `dist/llms.txt` in the llmstxt.org shape: a title, a short summary, then every app in `apps.json` with its description and URL, then the privacy notice, the accessibility statement, the feedback form, the blog and the three purpose tool pages. A planned app with no URL links to its card on the home page. The file is served at `/llms.txt` as `text/plain`.
 
 ## Sitemaps, markdown and structured data (MPUB-D-30)
 
@@ -43,11 +44,11 @@ The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static 
 
 | What | Where |
 |------|--------|
-| Sitemap for sisyphusdev.com and for www | `/sitemap.xml` on that host. Lists `/`, `/index.md`, `/privacy`, `/accessibility` and `/llms.txt` |
+| Sitemap for sisyphusdev.com and for www | `/sitemap.xml` on that host. Lists `/`, `/index.md`, `/privacy`, `/privacy.md`, `/accessibility`, `/feedback`, `/feedback.md` and `/llms.txt` |
 | Sitemap for purpose.sisyphusdev.com | `/sitemap.xml` on that host. Lists `/posiwid/`, `/design/`, `/goals/` and each `index.md`. `/` is a redirect, so it is not listed |
 | Sitemap for blog.sisyphusdev.com | `/sitemap.xml` on that host. Lists `/blog/`, each post and each markdown alternate. `/` is a redirect, so it is not listed |
 | Preview hosts | `/sitemap.xml` lists the same paths on the preview host, because a preview serves every path |
-| Markdown alternate | `/index.md`, `/posiwid/index.md`, `/design/index.md`, `/goals/index.md`, `/blog/index.md` and `/blog/<slug>/index.md`, linked with `<link rel="alternate" type="text/markdown">`. Served as `text/markdown` |
+| Markdown alternate | `/index.md`, `/privacy.md`, `/feedback.md`, `/posiwid/index.md`, `/design/index.md`, `/goals/index.md`, `/blog/index.md` and `/blog/<slug>/index.md`, linked with `<link rel="alternate" type="text/markdown">`. Served as `text/markdown` |
 | Canonical link and JSON-LD | One `<link rel="canonical">` and one `application/ld+json` block on each content page. The 404 page is a template for missing URLs, so it has neither |
 
 `robots.txt` stays `User-agent: *` and `Allow: /` (MPUB-D-25). It also names the four sitemaps. It has no `Disallow`.

@@ -4,10 +4,14 @@
 // The privacy notice is dist/privacy.html. Assets HTML handling serves that file
 // at /privacy with status 200. The accessibility statement is
 // dist/accessibility.html, served at /accessibility the same way.
-// Do not rewrite /privacy or /accessibility to /<name>/index.html:
+// The feedback form is dist/feedback.html, served at /feedback. The Worker
+// injects TURNSTILE_SITE_KEY into that HTML and handles POST /feedback.
+// Do not rewrite /privacy, /accessibility or /feedback to /<name>/index.html:
 // that path is redirected back to the extensionless path, which loops.
 // /sitemap.xml is chosen per host. /llms.txt and *.md keep a text content type (MPUB-D-30).
 // Owner domain: Workstreams/Sisyphusdev_Site/ (see its INDEX.md).
+
+import { handleFeedbackPost, isFeedbackPath, serveFeedbackPage } from "./feedback.mjs";
 
 // Subdomain -> the app paths it serves and the path "/" opens.
 export const APPS = {
@@ -48,7 +52,7 @@ export function route(url) {
     }
   }
   // Every other host (workers.dev previews included) and path serves files as-is.
-  // /privacy and /accessibility are two of those paths. They must reach ASSETS unchanged.
+  // /privacy, /accessibility and /feedback are three of those paths. GET must reach the form.
   return null;
 }
 
@@ -148,6 +152,12 @@ export default {
     const r = route(url);
     if (r) return Response.redirect(r.redirect, r.status);
     if (url.pathname === "/sitemap.xml") return serveSitemap(env, url);
+    if (isFeedbackPath(url.pathname) && request.method === "POST") {
+      return handleFeedbackPost(request, env);
+    }
+    if (isFeedbackPath(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+      return serveFeedbackPage(request, env);
+    }
     const res = await env.ASSETS.fetch(request);
     const type = assetContentType(url.pathname);
     return type ? withType(res, type) : res;

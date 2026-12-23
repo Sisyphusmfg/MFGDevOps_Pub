@@ -24,11 +24,12 @@ test("llms.txt names every app and the key pages", () => {
   assert.match(text, /\[AI Lab\]\(https:\/\/sisyphusdev\.com\/#apps\): Planned\./);
   assert.match(text, /\[System Design and Analysis\]\(https:\/\/purpose\.sisyphusdev\.com\/\):/);
   assert.match(text, /\[MFGDevOps Public\]\(https:\/\/github\.com\/Sisyphusmfg\/MFGDevOps_Pub\):/);
-  for (const title of ["Home", "Privacy", "Accessibility", "Blog", "POSIWID", "POSIWID Design", "Goal"]) {
+  for (const title of ["Home", "Privacy", "Accessibility", "Feedback", "Blog", "POSIWID", "POSIWID Design", "Goal"]) {
     assert.match(text, new RegExp(`^- \\[${title}\\]\\(`, "m"));
   }
   assert.match(text, /https:\/\/blog\.sisyphusdev\.com\/blog\//);
   assert.match(text, /https:\/\/purpose\.sisyphusdev\.com\/posiwid\//);
   assert.match(text, /https:\/\/sisyphusdev\.com\/privacy/);
   assert.match(text, /https:\/\/sisyphusdev\.com\/accessibility/);
+  assert.match(text, /https:\/\/sisyphusdev\.com\/feedback/);
 });

@@ -58,7 +58,7 @@ test("the build emits cards, llms.txt, sitemaps, markdown, canonical links and J
   const llms = readFileSync("dist/llms.txt", "utf8");
   assert.match(llms, /^# sisyphusdev\n\n> /);
   for (const app of apps) assert.ok(llms.includes(`[${app.name}](`), app.name);
-  for (const page of ["Privacy", "Accessibility", "Blog", "POSIWID", "POSIWID Design", "Goal"]) {
+  for (const page of ["Privacy", "Accessibility", "Feedback", "Blog", "POSIWID", "POSIWID Design", "Goal"]) {
     assert.match(llms, new RegExp(`^- \\[${page}\\]\\(`, "m"));
   }
 
@@ -86,6 +86,21 @@ test("the build emits cards, llms.txt, sitemaps, markdown, canonical links and J
   assert.ok(purpose.some((u) => u.endsWith("/posiwid/")));
   assert.ok(blog.some((u) => u.endsWith("/blog/")));
   assert.ok(apex.includes("https://sisyphusdev.com/llms.txt"));
+  assert.ok(apex.includes("https://sisyphusdev.com/feedback"));
+  assert.ok(apex.includes("https://sisyphusdev.com/feedback.md"));
+  const feedbackHtml = readFileSync("dist/feedback.html", "utf8");
+  assert.match(feedbackHtml, /rel="alternate" type="text\/markdown" href="\/feedback.md"/);
+  assert.match(readFileSync("dist/feedback.md", "utf8"), /^# Feedback$/m);
+  assert.ok(apex.includes("https://sisyphusdev.com/privacy.md"));
+  const privacyHtml = readFileSync("dist/privacy.html", "utf8");
+  assert.match(privacyHtml, /rel="alternate" type="text\/markdown" href="\/privacy.md"/);
+  const privacyMd = readFileSync("dist/privacy.md", "utf8");
+  assert.match(privacyMd, /CCPA\/CPRA\), applies to sisyphusdev\.com/);
+  assert.match(privacyMd, /lawyer review/);
+  assert.match(privacyMd, /Louisiana's state privacy act, effective January 1, 2027/);
+  assert.match(privacyMd, /Oklahoma's state privacy act, effective January 1, 2027/);
+  assert.match(privacyMd, /Alabama's state privacy act, effective May 1, 2027/);
+  assert.doesNotMatch(privacyMd, /not a statement about whether any particular state law applies/);
 
   const htmlFiles = walk("dist").filter((p) => p.endsWith(".html"));
   for (const file of htmlFiles) {
