@@ -1,0 +1,14 @@
+---
+description: Use Context7 for third-party library documentation while writing code
+alwaysApply: true
+---
+
+# Context7 for library documentation
+
+Context7 is the coding-agent tool for current third-party library docs. Cursor registers it in [`.cursor/mcp.json`](.cursor/mcp.json) as the remote server `https://mcp.context7.com/mcp`. No API key is stored in this repository.
+
+When writing or changing code that depends on a library API, call `resolve-library-id`, then `query-docs`, before relying on memory. Name the official library id when you know it (for example `/cloudflare/workers`). Follow the source URL on a snippet that will be committed. The index can lag a registry by a few patches, and a high benchmark score is not proof of the official package.
+
+Send only the library name and the question. Do not put secrets, private repository text, or decision prose in the query.
+
+Use this repository's own route for its artifacts: root `README.md`, then the domain `INDEX.md`, then the document. Context7 does not answer questions about `DECISIONS.md`, POSIWID designs, or the scorecard.

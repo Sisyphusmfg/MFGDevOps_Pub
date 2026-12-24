@@ -1,0 +1,49 @@
+{
+  "_note": "Topic profiles for structured evidence matching against git files. No database is queried.",
+  "verification": {
+    "topics": ["post-save-compliance", "front-matter", "index-registration"],
+    "task": {
+      "post_save_task": "after (a |the )?(file )?(save|edit)|post-save|saved (a|the) file|afterFileEdit",
+      "front_matter_or_index_task": "front[- ]matter|agent_grounding|INDEX register|register audit|doc_type"
+    },
+    "failure": {
+      "compliance_check_failed": "check_front_matter|readme_audit|not an allowed|requires .* agent_grounding|unregistered"
+    },
+    "mechanism": {
+      "names_skill": "\\bverification skill\\b|skills/verification"
+    },
+    "exclusion": {
+      "verification_email_or_identity": "verification email|verify (my |the |your )?(email|address|identity|domain)"
+    },
+    "rule": "match if names_skill, or (post_save_task AND compliance_check_failed)",
+    "explicit_attribution": "skills/verification"
+  },
+  "decision-review": {
+    "topics": ["open-decisions", "proposed-rows"],
+    "task": {
+      "decision_review_task": "open decisions|proposed decisions|what's still open|go through the open"
+    },
+    "failure": {},
+    "mechanism": {
+      "names_skill": "decision-review"
+    },
+    "exclusion": {},
+    "rule": "match if names_skill or decision_review_task",
+    "explicit_attribution": "decision-review"
+  },
+  "research": {
+    "topics": ["sourced-draft", "open-values"],
+    "task": {
+      "research_task": "/research|research a question|sourced draft|look up"
+    },
+    "failure": {
+      "blocked_host": "blocked|paywalled|NETWORK:"
+    },
+    "mechanism": {
+      "names_skill": "skill research|skills/research"
+    },
+    "exclusion": {},
+    "rule": "match if names_skill or research_task",
+    "explicit_attribution": "skills/research"
+  }
+}

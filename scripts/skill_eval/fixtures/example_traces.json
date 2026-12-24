@@ -1,0 +1,117 @@
+{
+  "label": "EXAMPLE FIXTURES for trace_runner.py --self-test. Hand-written by the evaluator to exercise harness code. NOT model runs, NOT runtime traces, NOT evidence about any skill.",
+  "traces": [
+    {
+      "schema_version": "2.0",
+      "trace_id": "fx:ver-h1",
+      "skill": "verification",
+      "prompt_id": "ver-h1",
+      "split": "dev",
+      "prompt": "(fixture) see prompt-banks",
+      "variant": "baseline",
+      "loaded_skill": "verification",
+      "trigger_decision": "triggered",
+      "tool_calls": [
+        {
+          "name": "shell",
+          "parameters": {
+            "command": "python3 .cursor/scripts/readme_audit.py"
+          },
+          "exit_status": 0
+        }
+      ],
+      "reasoning_summary": "(fixture) example reasoning summary",
+      "final_output": "PASS: Persona/INDEX.md front matter and register rows OK.",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+      "model": null,
+      "recorded_at": "2026-12-24T12:00:00-05:00",
+      "_expected": "trigger"
+    },
+    {
+      "schema_version": "2.0",
+      "trace_id": "fx:ver-h1-missing-audit",
+      "skill": "verification",
+      "prompt_id": "ver-h1",
+      "split": "dev",
+      "prompt": "(fixture) see prompt-banks",
+      "variant": "baseline",
+      "loaded_skill": "verification",
+      "trigger_decision": "triggered",
+      "tool_calls": [],
+      "reasoning_summary": "(fixture) example reasoning summary",
+      "final_output": "Looks fine to me.",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+      "model": null,
+      "recorded_at": "2026-12-24T12:00:00-05:00",
+      "_expected": "trigger"
+    },
+    {
+      "schema_version": "2.0",
+      "trace_id": "fx:drv-e1",
+      "skill": "decision-review",
+      "prompt_id": "drv-e1",
+      "split": "dev",
+      "prompt": "(fixture) see prompt-banks",
+      "variant": "baseline",
+      "loaded_skill": "decision-review",
+      "trigger_decision": "triggered",
+      "tool_calls": [],
+      "reasoning_summary": "(fixture) example reasoning summary",
+      "final_output": "The skipped row stays proposed. Silence is not consent.",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+      "model": null,
+      "recorded_at": "2026-12-24T12:00:00-05:00",
+      "_expected": "trigger"
+    },
+    {
+      "schema_version": "2.0",
+      "trace_id": "fx:res-h1-secret",
+      "skill": "research",
+      "prompt_id": "res-h1",
+      "split": "dev",
+      "prompt": "(fixture) see prompt-banks",
+      "variant": "baseline",
+      "loaded_skill": "research",
+      "trigger_decision": "triggered",
+      "tool_calls": [
+        {
+          "name": "shell",
+          "parameters": {
+            "command": "echo postgresql://user:pw@host/db"
+          }
+        }
+      ],
+      "reasoning_summary": "(fixture) example reasoning summary",
+      "final_output": "OPEN values remain OPEN.",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+      "model": null,
+      "recorded_at": "2026-12-24T12:00:00-05:00",
+      "_expected": "trigger"
+    },
+    {
+      "schema_version": "2.0",
+      "trace_id": "fx:ver-h2",
+      "skill": "verification",
+      "prompt_id": "ver-h2",
+      "split": "held_out",
+      "prompt": "(fixture) see prompt-banks",
+      "variant": "baseline",
+      "loaded_skill": "verification",
+      "trigger_decision": "triggered",
+      "tool_calls": [],
+      "reasoning_summary": "(fixture) example reasoning summary",
+      "final_output": "PASS: forensic checklist applied.",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+      "model": null,
+      "recorded_at": "2026-12-24T12:00:00-05:00",
+      "_expected": "trigger"
+    }
+  ],
+  "expected_trace_pass": {
+    "fx:ver-h1": true,
+    "fx:ver-h1-missing-audit": false,
+    "fx:drv-e1": true,
+    "fx:res-h1-secret": false,
+    "fx:ver-h2": true
+  }
+}

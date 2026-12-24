@@ -1,0 +1,34 @@
+---
+description: Machine-first artifact repository conventions
+alwaysApply: true
+---
+
+# Artifact Repository Rules
+
+This workspace follows the **machine-first four-file model**. See [`AGENTS.md`](AGENTS.md) and [`Persona/Machine_First_Guide.md`](Persona/Machine_First_Guide.md).
+
+## Routing (mandatory)
+
+1. Root `README.md` → domain folder
+2. Domain `INDEX.md` → authoritative artifact
+3. Max two hops — consult INDEX before searching file bodies
+
+If INDEX routes to a path that is **not on disk**, run `git fetch` + fast-forward merge before reporting the artifact missing. Cloud pods can run `.cursor/scripts/sync-git-checkout.sh`.
+
+## Grounding
+
+- **May cite:** INDEX → `authority_rank: 1` artifacts
+- **May not cite:** `DECISIONS.md`, facilitation drafts, simulations
+
+## File management
+
+| Task | Agent / Skill |
+|------|---------------|
+| New domain | **machine-first-scaffold** |
+| README drift | **readme-sync** |
+| Forensic / POSIWID analysis | **posiwid-analyst** |
+| Post-save verification | skill **verification** |
+
+## Metadata
+
+Every artifact requires front matter per [`Persona/Artifact_Metadata_Standard.md`](Persona/Artifact_Metadata_Standard.md).

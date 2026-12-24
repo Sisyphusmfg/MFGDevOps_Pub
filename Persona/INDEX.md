@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-24
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-15 |
+| Last Updated | 2026-12-24 |
 
 ## Question → authoritative document
 
@@ -34,6 +34,9 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | Where each machine-first rule lives | [`Machine_First_Guide.md`](Machine_First_Guide.md) | 1 |
 | How to scaffold a new domain | [`../.agents/skills/machine-first-scaffold/SKILL.md`](../.agents/skills/machine-first-scaffold/SKILL.md) | 1 |
 | How to rewrite English into ASD-STE100, including Practical mode at about 80% compliance | [`../.agents/skills/asd-ste100/SKILL.md`](../.agents/skills/asd-ste100/SKILL.md) | 1 |
+| How to author a new shared skill, and how to evaluate one | [`../.agents/skills/create-auditable-skill/SKILL.md`](../.agents/skills/create-auditable-skill/SKILL.md) · [`../scripts/skill_eval/Skill_Eval_Harness.md`](../scripts/skill_eval/Skill_Eval_Harness.md) | 1 |
+| How to research a question and write a sourced draft | [`../.agents/skills/research/SKILL.md`](../.agents/skills/research/SKILL.md) | 1 |
+| How to verify a save, and how to sync README and INDEX registers | [`../.agents/skills/verification/SKILL.md`](../.agents/skills/verification/SKILL.md) · [`../.agents/skills/readme-sync/SKILL.md`](../.agents/skills/readme-sync/SKILL.md) | 1 |
 | Front matter, file naming, decision IDs, and what may be published | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 1 |
 | Why this repo exists, the public-only rule, who merges, where methods live, the grounding rule | [`DECISIONS.md`](DECISIONS.md) PUB-D-01 to PUB-D-07 *(HITL — not for grounding)* | — |
 | How to keep the state of work that spans more than one session (PROGRESS files) | [`Progress_Template.md`](Progress_Template.md) | 1 |
@@ -43,10 +46,10 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-15 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2026-12-24 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | HITL *(not for grounding)*. PUB-D-01 through PUB-D-17, plus the version 2 header (PUB-D-18 through PUB-D-28), README conventions (PUB-D-29 through PUB-D-33), and the machine-first guide (PUB-D-34) |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-24 | — | HITL *(not for grounding)*. PUB-D-01 through PUB-D-17, plus the version 2 header (PUB-D-18 through PUB-D-28), README conventions (PUB-D-29 through PUB-D-33), the machine-first guide (PUB-D-34), and the skills layout (PUB-D-35 through PUB-D-37) |
 | [`POSIWID_Method_Reference.md`](POSIWID_Method_Reference.md) | 2026-12-15 | 1 | POSIWID method, credited to Stafford Beer (*The Heart of Enterprise*, 1979): background, five questions, design executable with mechanism check, two-container facilitation, root expectations, prompt swaps, diagnostic executable and loop, constant-failure test, diagnostic sequence, adoption, simulations, common mistakes, sources. Moved from Workstreams/POSIWID_Analysis and expanded (PUB-D-05). Draft, `agent_grounding: false` |
 | [`POSIWID_Diagnostic_Grounding.md`](POSIWID_Diagnostic_Grounding.md) | 2026-12-15 | 1 | Which POSIWID files can be cited: diagnostics true by default, designs after approval, drafts and simulations never (PUB-D-06) |
 | [`POSIWID_Design_Goal_Agent.md`](POSIWID_Design_Goal_Agent.md) | 2026-12-15 | 1 | POSIWID design of the goal agent: expectations, outputs, gates, AI rules, limits and cadence, goal parts, pace and health, reviews, closing, measurable change, where it is carried out. Replaces Workstreams/Goal_Agent/Goal_Method_Reference.md (PUB-D-05). Draft, `agent_grounding: false` |
@@ -63,6 +66,19 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |------|------|----------------|-------------|
 | [`../.agents/skills/machine-first-scaffold/SKILL.md`](../.agents/skills/machine-first-scaffold/SKILL.md) | 2026-11-25 | 1 | Repository scaffolding for a new domain, applying `Machine_First_Method.md` (PUB-D-12). Pointers in `.claude/skills/` and `.cursor/skills/` |
 | [`../.agents/skills/machine-first-scaffold/references/templates.md`](../.agents/skills/machine-first-scaffold/references/templates.md) | 2026-12-15 | 1 | Templates for INDEX, DECISIONS, AGENTS and README |
+| [`../.agents/skills/machine-first-scaffold/references/posiwid-design-handoff.md`](../.agents/skills/machine-first-scaffold/references/posiwid-design-handoff.md) | 2026-12-24 | 1 | POSIWID design handoff when scaffolding an operated domain |
+| [`../.agents/skills/create-auditable-skill/SKILL.md`](../.agents/skills/create-auditable-skill/SKILL.md) | 2026-12-24 | 1 | Author a shared skill with an intent contract, fallbacks, and a seed test manifest |
+| [`../.agents/skills/research/SKILL.md`](../.agents/skills/research/SKILL.md) | 2026-12-24 | 1 | Research a question and write a sourced draft; unknown values stay OPEN |
+| [`../.agents/skills/verification/SKILL.md`](../.agents/skills/verification/SKILL.md) | 2026-12-24 | 1 | Post-save front matter, INDEX, and grounding checks |
+| [`../.agents/skills/readme-sync/SKILL.md`](../.agents/skills/readme-sync/SKILL.md) | 2026-12-24 | 1 | Sync README and INDEX registers with on-disk files |
+| [`../.agents/skills/decision-review/SKILL.md`](../.agents/skills/decision-review/SKILL.md) | 2026-12-24 | 1 | Walk the owner through proposed decision rows |
+| [`../.agents/skills/decision-briefing-and-routing/SKILL.md`](../.agents/skills/decision-briefing-and-routing/SKILL.md) | 2026-12-24 | 1 | Brief open decisions in plain English |
+| [`../scripts/skill_eval/Skill_Eval_Harness.md`](../scripts/skill_eval/Skill_Eval_Harness.md) | 2026-12-24 | 1 | Skill evaluation harness: static checks, link checks, and fixture self-test |
+| [`../scripts/check_decision_id_collisions.py`](../scripts/check_decision_id_collisions.py) | 2026-12-24 | 1 | Fails a pull request that reuses a decision ID |
+| [`../.cursor/scripts/readme_audit.py`](../.cursor/scripts/readme_audit.py) | 2026-12-24 | 1 | INDEX register and grounding audit |
+| [`../.cursor/scripts/document_chunk.py`](../.cursor/scripts/document_chunk.py) | 2026-12-24 | 1 | Markdown stats, outline, extract, and split |
+| [`../.github/workflows/decision-id-collision.yml`](../.github/workflows/decision-id-collision.yml) | 2026-12-24 | — | Runs the decision-ID collision check on every pull request |
+| [`../.github/workflows/agent-kit-audit.yml`](../.github/workflows/agent-kit-audit.yml) | 2026-12-24 | — | Runs the INDEX register audit and kit tests on every pull request |
 | [`../scripts/check_activity_entry.py`](../scripts/check_activity_entry.py) | 2026-12-15 | 1 | Fails a pull request with no new activity-log entry, or one whose version 2 header is malformed (PUB-D-13, PUB-D-26). Run `python3 scripts/check_activity_entry.py <base-sha> [<head-sha>]` |
 | [`../scripts/check_front_matter.py`](../scripts/check_front_matter.py) | 2026-12-15 | 1 | Fails a pull request when Markdown it adds or changes misses the version 2 header (PUB-D-22). Run `python3 scripts/check_front_matter.py --base <base-sha>` |
 | [`../.github/workflows/activity-log-entry.yml`](../.github/workflows/activity-log-entry.yml) | 2026-11-25 | — | Runs the activity-entry check on every pull request |

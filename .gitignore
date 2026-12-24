@@ -23,3 +23,12 @@ node_modules/
 # Python bytecode from local checks
 __pycache__/
 *.pyc
+
+# Cursor hook log
+.cursor/hooks/readme_audit.log
+
+# Skill eval outputs
+scripts/skill_eval/out-v1/
+scripts/skill_eval/out-v2/
+scripts/skill_eval/selftest/
+scripts/skill_eval/live/

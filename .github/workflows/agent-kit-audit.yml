@@ -1,0 +1,29 @@
+name: Agent Kit Audit
+
+# INDEX register and grounding audit for this public repository.
+# Rollback: revert the pull request that added this workflow and
+# .cursor/scripts/readme_audit.py.
+
+on:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run INDEX register audit
+        run: python3 .cursor/scripts/readme_audit.py
+
+      - name: Kit integrity tests
+        run: python3 .cursor/scripts/tests/test_kit_integrity.py
+
+      - name: Document chunk tests
+        run: python3 .cursor/scripts/tests/test_document_chunk.py

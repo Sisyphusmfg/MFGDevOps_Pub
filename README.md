@@ -3,7 +3,7 @@ title: MFGDevOps_Pub — Overview
 doc_type: readme-index
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-24
 agent_grounding: true
 agent_maintenance: true
 ---
@@ -29,9 +29,9 @@ The public, machine-first workspace for Sisyphus Manufacturing: tools, methods a
 | `Workstreams/Goal_Agent/` | How AI manages goals: method, goal-agent and skills, templates, engagement register, and the goal form at purpose.sisyphusdev.com/goals | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
 | `Workstreams/Blog/` | The blog at blog.sisyphusdev.com: one Markdown file per post, the post template and the post register | [`Workstreams/Blog/INDEX.md`](Workstreams/Blog/INDEX.md) |
 | `Workstreams/Product_Lifecycle/` | Product design lifecycle from requirements to end of life, and the manufacturing system for one fastened joint, including where the work order, product model, and serial sit on the unit | [`Workstreams/Product_Lifecycle/INDEX.md`](Workstreams/Product_Lifecycle/INDEX.md) |
-| `.agents/` (`.claude/`, `.cursor/` point to it) | AI agent layer: `goal-agent` and five goal skills; `posiwid-facilitator`, `posiwid-analyst` and two POSIWID skills. Vendored skills, including asd-ste100, are registered in [`Persona/INDEX.md`](Persona/INDEX.md) | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
+| `.agents/` (`.claude/`, `.cursor/` point to it) | AI agent layer: goal and POSIWID agents and skills, plus shared skills for research, verification, GD&T, design review, and skill authoring. Vendored skills, including asd-ste100, are registered in [`Persona/INDEX.md`](Persona/INDEX.md) | [`Persona/INDEX.md`](Persona/INDEX.md) |
 | `wrangler.jsonc` · `scripts/` | Cloudflare Worker config and the build that assembles the site. Merging to `main` deploys (SDEV-D-05) | [`Workstreams/Sisyphusdev_Site/INDEX.md`](Workstreams/Sisyphusdev_Site/INDEX.md) |
-| `.github/workflows/` | CI: public-link check (PUB-D-03), activity-log entry (PUB-D-13), secret scan (PUB-D-15), front matter (PUB-D-22) | [`public-link-check.yml`](.github/workflows/public-link-check.yml) |
+| `.github/workflows/` | CI: public-link check (PUB-D-03), activity-log entry (PUB-D-13), secret scan (PUB-D-15), front matter (PUB-D-22), decision-ID collision, agent-kit audit | [`public-link-check.yml`](.github/workflows/public-link-check.yml) |
 | `Inbox/` | Unsorted drops waiting to be filed (not grounding) | [`Inbox/README.md`](Inbox/README.md) |
 
 ## Rules of the road

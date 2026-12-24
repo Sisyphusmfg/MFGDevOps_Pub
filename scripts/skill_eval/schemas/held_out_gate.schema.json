@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-evidence-eval/held-out-gate/v2.0",
+  "title": "Stage 4 held-out anti-Goodhart gate result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "candidate_id",
+    "baseline_held_out_pass_rate",
+    "candidate_held_out_pass_rate",
+    "held_out_delta",
+    "new_regressions",
+    "decision",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "held_out_prompt_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "baseline_held_out_pass_rate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "candidate_held_out_pass_rate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "held_out_delta": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "new_regressions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "enum": [
+        "promote_to_marc_review",
+        "block",
+        "not_run"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "enum": [
+        "live_model",
+        "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN",
+        "not_run"
+      ]
+    }
+  }
+}

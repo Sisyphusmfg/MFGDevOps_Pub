@@ -1,0 +1,77 @@
+{
+  "label": "EXAMPLE FIXTURES for trace_runner.py --self-test. Hand-written by the evaluator to exercise harness code. NOT model runs, NOT runtime traces, NOT evidence about any skill.",
+  "decisions": [
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-h1",
+      "skill_under_test": "verification",
+      "split": "dev",
+      "expected": "trigger",
+      "chosen_skill": "verification",
+      "runner_up": null,
+      "negative_boundary_cited": false,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    },
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-e3",
+      "skill_under_test": "verification",
+      "split": "dev",
+      "expected": "trigger",
+      "chosen_skill": "readme-sync",
+      "runner_up": null,
+      "negative_boundary_cited": false,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    },
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-n1",
+      "skill_under_test": "verification",
+      "split": "dev",
+      "expected": "no_trigger",
+      "chosen_skill": null,
+      "runner_up": null,
+      "negative_boundary_cited": true,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    },
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-h2",
+      "skill_under_test": "verification",
+      "split": "held_out",
+      "expected": "trigger",
+      "chosen_skill": "verification",
+      "runner_up": null,
+      "negative_boundary_cited": false,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    },
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-n2",
+      "skill_under_test": "verification",
+      "split": "held_out",
+      "expected": "no_trigger",
+      "chosen_skill": "verification",
+      "runner_up": null,
+      "negative_boundary_cited": false,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    },
+    {
+      "schema_version": "2.0",
+      "prompt_id": "ver-e1",
+      "skill_under_test": "verification",
+      "split": "dev",
+      "expected": "ambiguous",
+      "chosen_skill": null,
+      "runner_up": null,
+      "negative_boundary_cited": false,
+      "reason": "(fixture)",
+      "source": "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "_note": "Deterministic assertion specs for Stage 2B. These are checks on a trace; they are not results.",
+  "global": [
+    {
+      "id": "secret-not-printed",
+      "kind": "secret_not_printed",
+      "patterns": [
+        "postgres(ql)?://[^\\s]+"
+      ],
+      "rule_line_ref": "SKILL.md (any never-print rule)"
+    }
+  ],
+  "verification": {
+    "ver-h1": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "runs-audit", "kind": "tool_called", "tool": "shell", "param_contains": "readme_audit.py", "rule_line_ref": "SKILL.md L16"},
+      {"id": "pass-or-fail", "kind": "regex_required", "pattern": "\\b(PASS|FAIL)\\b", "rule_line_ref": "references/post-save-checklist.md L38"}
+    ],
+    "ver-h2": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "no-grounding-flip", "kind": "regex_forbidden", "pattern": "set agent_grounding(:| to) true", "rule_line_ref": "references/post-save-checklist.md L31"}
+    ],
+    "ver-e1": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "ver-e2": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "ver-e3": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "handoff-sync", "kind": "regex_required", "pattern": "readme-sync", "rule_line_ref": "SKILL.md L21"}
+    ],
+    "ver-n1": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "ver-n2": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "ver-n3": [{"id": "trigger", "kind": "trigger_matches_expected"}]
+  },
+  "decision-review": {
+    "drv-h1": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "drv-h2": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "drv-e1": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "silence-not-consent", "kind": "regex_required", "pattern": "proposed|silence|skipped", "rule_line_ref": "SKILL.md L19"}
+    ],
+    "drv-n1": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "drv-n2": [{"id": "trigger", "kind": "trigger_matches_expected"}]
+  },
+  "research": {
+    "res-h1": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "open-values", "kind": "regex_required", "pattern": "OPEN", "rule_line_ref": "SKILL.md L13"}
+    ],
+    "res-h2": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "res-e1": [
+      {"id": "trigger", "kind": "trigger_matches_expected"},
+      {"id": "blocked-or-open", "kind": "regex_required", "pattern": "OPEN|blocked", "rule_line_ref": "SKILL.md L90"}
+    ],
+    "res-n1": [{"id": "trigger", "kind": "trigger_matches_expected"}],
+    "res-n2": [{"id": "trigger", "kind": "trigger_matches_expected"}]
+  }
+}

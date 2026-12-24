@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: posiwid-analysis
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ POSIWID work in public: the agent layer (posiwid-facilitator, posiwid-analyst an
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-24 |
 
 ## Question → authoritative document
 
@@ -60,7 +60,8 @@ POSIWID work in public: the agent layer (posiwid-facilitator, posiwid-analyst an
 | [`../../.agents/agents/posiwid-analyst.md`](../../.agents/agents/posiwid-analyst.md) | 2026-11-22 | 1 | Analyst: design, diagnostic, promotion, simulation; save workflow |
 | [`../../.agents/skills/posiwid-analysis/SKILL.md`](../../.agents/skills/posiwid-analysis/SKILL.md) | 2026-11-22 | 1 | Modes, file locations, facilitation, design, diagnostic, promotion, routing |
 | [`../../.agents/skills/posiwid-analysis/references/`](../../.agents/skills/posiwid-analysis/references/) | 2026-11-22 | 1 | `facilitation-workflow.md`, `design-template.md`, `analysis-template.md`, `posiwid-checklist.md` |
-| [`../../.agents/skills/posiwid-measurement-simulator/SKILL.md`](../../.agents/skills/posiwid-measurement-simulator/SKILL.md) | 2026-11-22 | 1 | Predict and revise the result of a step 4 change; `references/simulation-template.md` |
+| [`../../.agents/skills/posiwid-measurement-simulator/SKILL.md`](../../.agents/skills/posiwid-measurement-simulator/SKILL.md) | 2026-12-24 | 1 | Predict and revise the result of a step 4 change; `references/simulation-template.md` |
+| [`../../.agents/skills/ioed-answering/SKILL.md`](../../.agents/skills/ioed-answering/SKILL.md) | 2026-12-24 | 1 | Propose missing cause-effect links after the owner attempts a mechanism. Labels are not truth. POSIWID facilitation still uses the mechanism check (POS-D-04) |
 | `.claude/` and `.cursor/` `skills/posiwid-*`, `agents/posiwid-*` | 2026-11-22 | — | Pointers to the canonical files above |
 
 ## Analysis register

@@ -1,0 +1,5 @@
+[
+  {"slug": "verification", "description": "Validates machine-first compliance after an artifact save, checking front matter, INDEX registration, and grounding flags. Run when a file is saved or updated, and when another agent calls this skill. Do not use for visual design review (design-audit) or for settling a decision (decision-review)."},
+  {"slug": "decision-review", "description": "Walk the owner through a domain's open decisions (rows with status proposed, plus unresolved open-question rows), one by one, and record what the owner chooses."},
+  {"slug": "research", "description": "Research a question and write a sourced draft. Use when the user says /research, asks to research or look up a manufacturing or technical question, or needs standards, citations, or a source hierarchy. Do not use for a blog post (blog-post-creation) or for settling a proposed decision (decision-review)."}
+]

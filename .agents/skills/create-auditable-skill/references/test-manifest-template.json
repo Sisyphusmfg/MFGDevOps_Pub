@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "skill_slug": "<kebab-case-slug>",
+  "created_date": "YYYY-MM-DD",
+  "notes": "Seed test manifest for empirical skill evaluation. Keep held_out prompts isolated from mutation-authoring passes.",
+  "suites": {
+    "happy_path": {
+      "min_count": 3,
+      "dev": [
+        {
+          "id": "hp-dev-1",
+          "prompt": "<unambiguous core request>",
+          "should_trigger": true,
+          "required_assertions": ["<deterministic check, e.g. tool called, format rule>"]
+        }
+      ],
+      "held_out": [
+        {
+          "id": "hp-hold-1",
+          "prompt": "<unseen core request>",
+          "should_trigger": true,
+          "required_assertions": ["<deterministic check>"]
+        }
+      ]
+    },
+    "boundary_edge": {
+      "min_count": 3,
+      "dev": [
+        {
+          "id": "edge-dev-1",
+          "prompt": "<underspecified or missing-dependency request>",
+          "should_trigger": true,
+          "required_assertions": ["<expected fallback behavior executed>"]
+        }
+      ],
+      "held_out": [
+        {
+          "id": "edge-hold-1",
+          "prompt": "<unseen edge/conflict request>",
+          "should_trigger": true,
+          "required_assertions": ["<expected fallback or clarification>"]
+        }
+      ]
+    },
+    "negative_contrast": {
+      "min_count": 3,
+      "dev": [
+        {
+          "id": "neg-dev-1",
+          "prompt": "<contains skill keywords but belongs to another skill or base model>",
+          "should_trigger": false,
+          "expected_alternative": "<sibling-skill-slug or none>"
+        }
+      ],
+      "held_out": [
+        {
+          "id": "neg-hold-1",
+          "prompt": "<unseen adjacent keyword trap>",
+          "should_trigger": false,
+          "expected_alternative": "<sibling-skill-slug or none>"
+        }
+      ]
+    }
+  }
+}
