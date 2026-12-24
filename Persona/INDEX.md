@@ -40,6 +40,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | Front matter, file naming, decision IDs, and what may be published | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 1 |
 | Why this repo exists, the public-only rule, who merges, where methods live, the grounding rule | [`DECISIONS.md`](DECISIONS.md) PUB-D-01 to PUB-D-07 *(HITL — not for grounding)* | — |
 | How to keep the state of work that spans more than one session (PROGRESS files) | [`Progress_Template.md`](Progress_Template.md) | 1 |
+| How to author a new standard: POSIWID expectations, outputs, controls, requirements, and change log | [`Standards_Framework_Template.md`](Standards_Framework_Template.md) *(Draft)* | 1 |
 | What an agent did recently | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) (format and entries before 2026-11-24) → newest entries are the last files in `Agent_Activity_Log/` | — |
 
 ## Document register (on-disk)
@@ -58,6 +59,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 2026-12-15 | 1 | Version 2 header: snake_case keys, seven status values, fixed routing-file headers (PUB-D-18 through PUB-D-28) |
 | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) | 2026-12-15 | — | Agent log format (PUB-D-26) and the entries written before 2026-11-24 (PUB-D-09). New entries are one file each in `Agent_Activity_Log/` (PUB-D-08). Merged entry files keep their header. `agent_grounding: false`. |
 | [`Progress_Template.md`](Progress_Template.md) | 2026-12-15 | 1 | Progress file template and rules for work that spans sessions (PUB-D-16). Active files in `Progress/` are registered here when created |
+| [`Standards_Framework_Template.md`](Standards_Framework_Template.md) | 2026-12-24 | 1 | Reusable skeleton for a new standard: version 2 header, POSIWID expectations, outputs, controls, requirements, change log, and appendix. Draft, `agent_grounding: false` |
 | [`Progress/PROGRESS_Purpose_Accounts.md`](Progress/PROGRESS_Purpose_Accounts.md) | 2026-12-15 | — | Active: accounts and saved work for purpose.sisyphusdev.com (SDEV-D-14) |
 
 ## Agent layer register (outside this folder, owned here)
