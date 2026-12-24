@@ -27,7 +27,7 @@ Don't run it without a diagnostic, and don't invent a baseline.
 
 1. Route root `README.md` → the diagnostic's domain `INDEX.md` → the diagnostic. Read steps 1 to 5 and the loop, and the linked design if there is one.
 2. If step 1 (what the system is doing) is missing or is only a wish, stop and say what's missing.
-3. Save one file, `POSIWID_Simulation_<short-topic>.md`, beside the diagnostic, from the template.
+3. Save one file, `POSIWID_Simulation_<short-topic>.md`, beside the diagnostic, from the template. Do not save it under `Sessions/`.
 4. For each step 4 change, write the simulated observed behavior, the simulated measure readings, the evidence that would confirm or refute them, and the predicted remaining gap. The target stays the step 5 target.
 5. Label every number or behavior that wasn't supplied as `assumption`. Don't invent occurrence data, defect history or baselines.
 6. Never paste the prediction into diagnostic step 1.
@@ -43,6 +43,6 @@ Don't run it without a diagnostic, and don't invent a baseline.
 
 ## Grounding and saving
 
-- Simulation file: `doc_type: record`, `Document Type: POSIWID Simulation`, `agent_grounding: false`, `authority_rank: —`. Always. Never cite it as what the system does.
+- Simulation file: `title` includes `POSIWID Simulation`, `doc_type: record`, `agent_grounding: false`, `authority_rank: —`. Always. Never cite it as what the system does.
 - Register it in the analysis register of the POSIWID_Analysis INDEX (and in its own domain INDEX), marked as a prediction, not for grounding.
 - Add an activity-log entry, with a rollback path, in the same pull request. Don't merge.

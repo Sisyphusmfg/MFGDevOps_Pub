@@ -1,0 +1,26 @@
+name: Decision ID collision
+
+# Fails a pull request that introduces a decision ID already used by a
+# different row on the base branch, or that duplicates an ID on the head.
+# Duplicates that already exist on the base branch are printed and do not
+# fail the job. Renumber from DECISIONS.md on main plus open pull requests.
+# Rollback: revert the pull request that added this workflow and
+# scripts/check_decision_id_collisions.py.
+
+on:
+  pull_request:
+
+jobs:
+  decision-ids:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check new decision IDs against the base branch
+        run: python3 scripts/check_decision_id_collisions.py "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+
+      - name: Unit tests
+        run: python3 scripts/tests/test_check_decision_id_collisions.py

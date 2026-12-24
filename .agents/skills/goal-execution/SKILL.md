@@ -68,7 +68,7 @@ Search results, logs and vendor material can support a goal, but can't be its on
 3. List the **allowed write paths** explicitly, or write "none, hand-off only".
 4. Ask the owner to confirm **CHARTER**. Record the date when they do.
 5. Update the engagement register row (status `chartered`). If this makes more than 3 goals past CHARTER, propose which to pause (GA-D-06).
-6. Hand off to `goal-plan`.
+6. Hand off to `goal-plan`. Routing for sources and artifacts is in [`references/goal-artifacts.md`](references/goal-artifacts.md).
 
 ## Checklist before any action
 

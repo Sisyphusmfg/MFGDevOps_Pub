@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: goal-agent
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ How AI manages goals in this repo, and in public. It has three layers: the metho
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-24 |
 
 ## Question → authoritative document
 
@@ -59,7 +59,8 @@ How AI manages goals in this repo, and in public. It has three layers: the metho
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
 | [`../../.agents/agents/goal-agent.md`](../../.agents/agents/goal-agent.md) | 2026-11-25 | 1 | Canonical goal-agent: who does what, 10 operating rules, steps and skills |
-| [`../../.agents/skills/goal-execution/SKILL.md`](../../.agents/skills/goal-execution/SKILL.md) | 2026-11-22 | 1 | Propose from a primary source, APPROVE, anchor, charter, CHARTER |
+| [`../../.agents/skills/goal-execution/SKILL.md`](../../.agents/skills/goal-execution/SKILL.md) | 2026-12-24 | 1 | Propose from a primary source, APPROVE, anchor, charter, CHARTER |
+| [`../../.agents/skills/goal-execution/references/goal-artifacts.md`](../../.agents/skills/goal-execution/references/goal-artifacts.md) | 2026-12-24 | 1 | Goal source lineage and Goal_Agent artifact routes |
 | [`../../.agents/skills/goal-plan/SKILL.md`](../../.agents/skills/goal-plan/SKILL.md) | 2026-11-22 | 1 | Measurable change quality test, milestones, backlog order, one active row, re-plan triggers |
 | [`../../.agents/skills/goal-checkin/SKILL.md`](../../.agents/skills/goal-checkin/SKILL.md) | 2026-11-22 | 1 | Evidence, facts, pace formula, health thresholds, escalation, entry format |
 | [`../../.agents/skills/goal-review/SKILL.md`](../../.agents/skills/goal-review/SKILL.md) | 2026-11-22 | 1 | Monthly and milestone reviews, 0–1 scoring, independent check, six decision options, entry format |

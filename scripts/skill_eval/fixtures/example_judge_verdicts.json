@@ -1,0 +1,205 @@
+{
+  "label": "EXAMPLE FIXTURES for trace_runner.py --self-test. Hand-written by the evaluator to exercise harness code. NOT model runs, NOT runtime traces, NOT evidence about any skill.",
+  "cases": [
+    {
+      "case": "well-formed finding",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": true
+    },
+    {
+      "case": "finding trace_id differs from verdict",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:other",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "missing rule_line_ref",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "rule_line_ref beyond end of file",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L999",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "evidence_quote not verbatim in trace",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "this text is not in the trace",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "vague prose root cause",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Make the instructions clearer so the model runs the audit.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "failure_mode outside taxonomy",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Unclear",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "unknown trace_id",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:none",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:none",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "fail verdict with no findings",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": []
+      },
+      "expect_valid": false
+    },
+    {
+      "case": "unexpected prose property",
+      "verdict": {
+        "schema_version": "2.0",
+        "trace_id": "fx:ver-h1-missing-audit",
+        "judge_id": "example-judge",
+        "verdict": "fail",
+        "findings": [
+          {
+            "trace_id": "fx:ver-h1-missing-audit",
+            "failure_mode": "Tool Misuse/Missing Fallback",
+            "rule_line_ref": "SKILL.md L16",
+            "root_cause": "Step 2 requires running readme_audit.py, but the skill gives no fallback or required evidence when the audit is skipped, so the output claimed success without the check.",
+            "evidence_quote": "Looks fine to me.",
+            "structural_principle": "A verification result must cite the exit code of the audit command it ran.",
+            "confidence": "medium"
+          }
+        ],
+        "extra_prose": "Overall it seems okay."
+      },
+      "expect_valid": false
+    }
+  ]
+}

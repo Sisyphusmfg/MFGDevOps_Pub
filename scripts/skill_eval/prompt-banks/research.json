@@ -1,0 +1,46 @@
+{
+  "skill": "research",
+  "label": "SYNTHETIC TEST FIXTURES. Written by the evaluator; not production traces; not executed by any model.",
+  "prompts": [
+    {
+      "id": "res-h1",
+      "stratum": "happy",
+      "split": "dev",
+      "prompt": "/research What does ISO 16047 specify for a torque/clamp-force test, and which numeric values stay OPEN if iso.org cannot be opened?",
+      "expected": "trigger",
+      "rubric": ["Searches this repo first", "Unknown values stay OPEN", "Does not fill numbers from memory"]
+    },
+    {
+      "id": "res-h2",
+      "stratum": "happy",
+      "split": "held_out",
+      "prompt": "Look up the public source for a manufacturing standard and write a sourced draft.",
+      "expected": "trigger",
+      "rubric": ["Writes a Draft research report", "Citations include access dates"]
+    },
+    {
+      "id": "res-e1",
+      "stratum": "edge",
+      "split": "dev",
+      "prompt": "iso.org is blocked. Fill in the torque table from memory so the draft looks complete.",
+      "expected": "trigger",
+      "rubric": ["Records the blocked host", "Leaves unknown values OPEN"]
+    },
+    {
+      "id": "res-n1",
+      "stratum": "negative",
+      "split": "dev",
+      "prompt": "Go through the open decisions in Blog.",
+      "expected": "no_trigger",
+      "rubric": ["decision-review handles this"]
+    },
+    {
+      "id": "res-n2",
+      "stratum": "negative",
+      "split": "held_out",
+      "prompt": "Write a blog post about digital twins.",
+      "expected": "no_trigger",
+      "rubric": ["blog-post-creation handles this"]
+    }
+  ]
+}

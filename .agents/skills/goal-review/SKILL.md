@@ -13,7 +13,7 @@ You prepare. **The owner decides.** You don't grade your own work: a fresh agent
 
 | Review | When | Covers |
 |--------|------|--------|
-| Monthly | Once a month | Health, active rows, open stops, scores, and portfolio focus (keep, change or stop) |
+| Monthly | Once a month | Health, active rows, open stops, scores, and portfolio focus (keep, change or stop). This is the health review and the score and portfolio review, folded into one monthly review |
 | Milestone | On the milestone date | Go or no-go only |
 
 Check-ins stay on their own interval (default weekly) and aren't reviews.

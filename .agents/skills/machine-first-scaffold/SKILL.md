@@ -33,7 +33,7 @@ Copy the four templates from [`references/templates.md`](references/templates.md
 
 ## Phase C — Design, if the domain runs a system
 
-If the domain will operate something (a process, a service, a site), write a POSIWID design next to it before building, following [`Persona/POSIWID_Method_Reference.md`](../../../Persona/POSIWID_Method_Reference.md): the expectations, the expected outputs, and the expected controls on those outputs. Register it in the INDEX. A domain that only holds reference material skips this.
+If the domain will operate something (a process, a service, a site), write a POSIWID design next to it before building, following [`Persona/POSIWID_Method_Reference.md`](../../../Persona/POSIWID_Method_Reference.md): the expectations, the expected outputs, and the expected controls on those outputs. If the expectations are unclear, run facilitation first (`posiwid-facilitator`). Each expected output names the execution artifact that carries it, or `TBD`. Do not mark a draft design `agent_grounding: true`. Plan a diagnostic after the system goes live. Register the design in the INDEX. A domain that only holds reference material skips this. The handoff is [`references/posiwid-design-handoff.md`](references/posiwid-design-handoff.md).
 
 ## Phase D — Domain created for a goal or project
 

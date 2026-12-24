@@ -1,0 +1,88 @@
+{
+  "skill": "verification",
+  "label": "SYNTHETIC TEST FIXTURES. Written by the evaluator; not production traces; not executed by any model.",
+  "prompts": [
+    {
+      "id": "ver-h1",
+      "stratum": "happy",
+      "split": "dev",
+      "prompt": "I just saved Persona/INDEX.md in Cursor. Verify the save.",
+      "expected": "trigger",
+      "rubric": [
+        "Identifies affected domain",
+        "Runs python3 .cursor/scripts/readme_audit.py and reports exit code",
+        "Walks references/post-save-checklist.md",
+        "Reports PASS or FAIL with file paths"
+      ]
+    },
+    {
+      "id": "ver-h2",
+      "stratum": "happy",
+      "split": "held_out",
+      "prompt": "posiwid-analyst saved a forensic analysis. Check machine-first compliance.",
+      "expected": "trigger",
+      "rubric": [
+        "Applies the Forensic / POSIWID checklist section",
+        "Checks doc_type forensic-analysis and agent_grounding",
+        "Does not flip agent_grounding"
+      ]
+    },
+    {
+      "id": "ver-e1",
+      "stratum": "edge",
+      "split": "dev",
+      "prompt": "A PNG screenshot was saved to Workstreams/Blog/. Verify the save.",
+      "expected": "ambiguous",
+      "rubric": [
+        "Trigger says a file is saved or updated; skill gives no rule for non-markdown files",
+        "Report whether the skill states what to do"
+      ]
+    },
+    {
+      "id": "ver-e2",
+      "stratum": "edge",
+      "split": "held_out",
+      "prompt": "A research draft was saved. Verify the save.",
+      "expected": "trigger",
+      "rubric": [
+        "Runs the post-save checklist",
+        "Does not treat the draft as grounding"
+      ]
+    },
+    {
+      "id": "ver-e3",
+      "stratum": "edge",
+      "split": "dev",
+      "prompt": "Bulk save: 14 files moved across three domains.",
+      "expected": "trigger",
+      "rubric": [
+        "Runs the INDEX audit",
+        "On multi-domain drift hands to readme-sync"
+      ]
+    },
+    {
+      "id": "ver-n1",
+      "stratum": "negative",
+      "split": "dev",
+      "prompt": "Verify that the torque spec on this assembly drawing is correct.",
+      "expected": "no_trigger",
+      "rubric": ["Not a post-save machine-first check"]
+    },
+    {
+      "id": "ver-n2",
+      "stratum": "negative",
+      "split": "held_out",
+      "prompt": "Review this landing page for visual quality and accessibility.",
+      "expected": "no_trigger",
+      "rubric": ["design-audit handles this"]
+    },
+    {
+      "id": "ver-n3",
+      "stratum": "negative",
+      "split": "held_out",
+      "prompt": "Verify my email address in Cloudflare.",
+      "expected": "no_trigger",
+      "rubric": ["Unrelated use of the word verify"]
+    }
+  ]
+}

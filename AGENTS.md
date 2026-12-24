@@ -3,7 +3,7 @@ title: MFGDevOps_Pub — Agent Instructions
 doc_type: agent-instructions
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-24
 agent_grounding: false
 agent_maintenance: false
 ---
@@ -69,8 +69,19 @@ Skills and agents: `.agents/` is canonical (`.agents/skills/<name>/SKILL.md`, `.
 | `posiwid-analyst` | POSIWID designs, diagnostics, promotion of drafts, simulations |
 | `posiwid-analysis` · `posiwid-measurement-simulator` | POSIWID modes, and predicting the result of a change. Route: [`Workstreams/POSIWID_Analysis/INDEX.md`](Workstreams/POSIWID_Analysis/INDEX.md) |
 | `machine-first-scaffold` | Scaffolding a new domain, following [`Persona/Machine_First_Method.md`](Persona/Machine_First_Method.md) (PUB-D-12). Route: [`Persona/INDEX.md`](Persona/INDEX.md) |
-| `decision-review` | Settling a domain's open decisions with the owner: list `proposed` rows, ask for a choice on each, record only the owner's answers |
-| `asd-ste100` | ASD-STE100 Simplified Technical English, including Practical mode (about 80% compliance) when a user asks to rephrase an answer in ASD or STE. Vendored. Inventory: [`.agents/skills/VENDORED.md`](.agents/skills/VENDORED.md) |
+| `decision-review` · `decision-briefing-and-routing` | Settling a domain's open decisions with the owner, and briefing those rows in plain English |
+| `research` | Research a question and write a sourced draft. Unknown values stay OPEN |
+| `blog-post-creation` | Conversational blog-post drafting. A draft is not filed here (BLOG-D-06). Route: [`Workstreams/Blog/INDEX.md`](Workstreams/Blog/INDEX.md) |
+| `verification` · `readme-sync` | Post-save front matter and INDEX checks, and README/INDEX register sync |
+| `create-auditable-skill` | Author a new shared skill with an intent contract, fallbacks, and a seed test manifest. Harness: [`scripts/skill_eval/Skill_Eval_Harness.md`](scripts/skill_eval/Skill_Eval_Harness.md) |
+| `machine-first-github-repo-authoring` · `writing-agent-docs` | Pre-PR machine-first checklist, and writing docs an agent reads |
+| `document-chunking` · `pandoc` | Navigate or split large markdown; convert Word or PDF with pandoc |
+| `gd-t-review` · `gd-t-strategy` · `tolerance-stack-up-allocation` | GD&T review and strategy, and 1D tolerance stack-up |
+| `design-audit` · `design-md` · `interface-values` | Visual and WCAG review, DESIGN.md tokens, and interface value floors |
+| `asd-ste100` · `asd-ste100-writing` | ASD-STE100 Simplified Technical English, including Practical mode (about 80% compliance) when a user asks to rephrase an answer in ASD or STE. `asd-ste100` is vendored. Inventory: [`.agents/skills/VENDORED.md`](.agents/skills/VENDORED.md) |
+| `ioed-answering` | Propose missing cause-effect links after the owner attempts a mechanism. Labels are not truth |
+| `transcript-ingest` | Download a meeting transcript and write a note plus Draft POSIWID files that are fine to publish |
+| `interest-learning` · `workspace-chief` · `manage-a-machine-first-dropbox-workspace` | Interest profile updates, multi-bot coordination, and a Dropbox four-file workspace |
 | Vendored web skills | Vendor-maintained guidance in [`.agents/skills/`](.agents/skills/): the Cloudflare skills and Vercel's `web-design-guidelines`. Sources, commits, licenses and how to update are in [`.agents/skills/VENDORED.md`](.agents/skills/VENDORED.md). |
 
 Methods agents follow live in Persona (PUB-D-05): [`Persona/Machine_First_Method.md`](Persona/Machine_First_Method.md), [`Persona/POSIWID_Method_Reference.md`](Persona/POSIWID_Method_Reference.md), [`Persona/POSIWID_Diagnostic_Grounding.md`](Persona/POSIWID_Diagnostic_Grounding.md) and [`Persona/POSIWID_Design_Goal_Agent.md`](Persona/POSIWID_Design_Goal_Agent.md). If a skill and its Persona method disagree, the Persona method wins.

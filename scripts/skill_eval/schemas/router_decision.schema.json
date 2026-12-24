@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-evidence-eval/router-decision/v2.0",
+  "title": "Stage 2A router decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prompt_id",
+    "skill_under_test",
+    "split",
+    "expected",
+    "chosen_skill",
+    "negative_boundary_cited",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "prompt_id": {
+      "type": "string"
+    },
+    "skill_under_test": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "held_out"
+      ]
+    },
+    "expected": {
+      "enum": [
+        "trigger",
+        "no_trigger",
+        "ambiguous"
+      ]
+    },
+    "chosen_skill": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "slug the router picked, or null for no skill"
+    },
+    "runner_up": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "negative_boundary_cited": {
+      "type": "boolean",
+      "description": "router quoted a negative boundary ('do not use', 'not for') when declining"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "live_model",
+        "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+      ]
+    }
+  }
+}

@@ -18,7 +18,7 @@ The owner is the judge. The agent never adopts, rejects or rewrites a decision o
 
 - Only an explicit answer from the owner changes a row's status. A row the owner skipped, deferred or did not answer stays `proposed`. Silence is not consent.
 - One row holds one decision. A narrower or changed version of a row is a new row with a new ID that supersedes the old one. Do not reword an existing decision into a different one.
-- Agents assign decision IDs. If the repo has skill **neon-decision-grounding**, run it before you add or supersede a row. If it does not, take the next free number from that domain's `DECISIONS.md` on `main` and from open pull requests that touch it.
+- Agents assign decision IDs. Take the next free number from that domain's `DECISIONS.md` on `main` and from open pull requests that touch it.
 - `DECISIONS.md` is HITL maintenance, not grounding. Read it to find the open rows. For the facts behind a row, read the document the row's rationale names, reached through the domain `INDEX.md`.
 - Keep recording and doing apart. A pull request that records decisions does not also carry out a change that could break other work, such as a new failing CI gate. Ask the owner whether the change goes in the same pull request or a separate one. Recommend a separate one when it could fail other pull requests or change live behavior.
 - Blocked access: stop that line of work and tell the owner what was blocked and what needed it. Do not try another route. Log it in `Persona/Harness_Feedback.md` if the repo has that file. The rest of the review can continue.
@@ -84,4 +84,4 @@ End with a short table: ID, the owner's choice, and new status. Then give the pu
 
 ## Example
 
-The owner asks to "go through the open XYZ decisions". The agent finds `XYZ-D-04` and `XYZ-D-06` in `Workstreams/XYZ/DECISIONS.md`, both `proposed`, and lists them with their context. It asks one `AskUserQuestion` call with two questions. The owner adopts `XYZ-D-04` and marks `XYZ-D-06` `Discuss first`. The agent sends a POSIWID frame for `XYZ-D-06` with three options and a lean. The owner picks a narrower version, which becomes `XYZ-D-09` (ID from **neon-decision-grounding**); `XYZ-D-06` becomes `superseded` with `Superseded by` set to `XYZ-D-09`. One pull request records all of it.
+The owner asks to "go through the open XYZ decisions". The agent finds `XYZ-D-04` and `XYZ-D-06` in `Workstreams/XYZ/DECISIONS.md`, both `proposed`, and lists them with their context. It asks one `AskUserQuestion` call with two questions. The owner adopts `XYZ-D-04` and marks `XYZ-D-06` `Discuss first`. The agent sends a POSIWID frame for `XYZ-D-06` with three options and a lean. The owner picks a narrower version, which becomes `XYZ-D-09` (next free ID from `DECISIONS.md` on `main` plus open pull requests); `XYZ-D-06` becomes `superseded` with `Superseded by` set to `XYZ-D-09`. One pull request records all of it.

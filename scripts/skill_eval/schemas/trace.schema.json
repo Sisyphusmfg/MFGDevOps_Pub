@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-evidence-eval/trace/v2.0",
+  "title": "Stage 2B execution trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_id",
+    "skill",
+    "prompt_id",
+    "split",
+    "prompt",
+    "loaded_skill",
+    "trigger_decision",
+    "tool_calls",
+    "reasoning_summary",
+    "final_output",
+    "source",
+    "recorded_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "prompt_id": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "held_out"
+      ]
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string",
+      "description": "baseline | candidate:<id>"
+    },
+    "loaded_skill": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trigger_decision": {
+      "enum": [
+        "triggered",
+        "not_triggered",
+        "other_skill"
+      ]
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "parameters"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "result_summary": {
+            "type": "string"
+          },
+          "exit_status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "reasoning_summary": {
+      "type": "string"
+    },
+    "final_output": {
+      "type": "string"
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "passed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "regex_required",
+              "regex_forbidden",
+              "tool_called",
+              "tool_not_called",
+              "tool_param_present",
+              "trigger_matches_expected",
+              "secret_not_printed",
+              "json_schema"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "rule_line_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "source": {
+      "enum": [
+        "live_model",
+        "FIXTURE_EXAMPLE_NOT_A_MODEL_RUN"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": "string"
+    }
+  }
+}

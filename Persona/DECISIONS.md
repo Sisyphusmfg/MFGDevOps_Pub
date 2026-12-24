@@ -4,7 +4,7 @@ doc_type: decisions-log
 domain: Persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-24
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -49,3 +49,6 @@ Human-in-the-loop rationale for decisions that apply to the whole repo. **Not** 
 | 2026-12-15 | PUB-D-32 — Each domain README explains how that domain works | Marc Dugas, 2026-12-15, same request. | adopted |  |
 | 2026-12-15 | PUB-D-33 — Each system is explained in exactly one README | Marc Dugas, 2026-12-15, same request. Other READMEs link to that one. | adopted |  |
 | 2026-12-15 | PUB-D-34 — `Persona/Machine_First_Guide.md` is the machine-first guide, `status: Active` and `agent_grounding: true` | Marc Dugas, 2026-12-15, approved the machine-first guide for agent grounding. The guide points at this repository's files and decision rows. It is registered in `Persona/INDEX.md` at rank 1. | adopted |  |
+| 2026-12-24 | PUB-D-35 — Canonical skills and agents stay in `.agents/`. `.cursor/` and `.claude/` hold short pointers | Marc Dugas, 2026-12-24, approved: keep `.agents/skills/` and `.agents/agents/` as the canonical home in this repository, with short pointer files in `.cursor/skills/` and `.claude/skills/`. Preserve the existing vendored skills and `skills-lock.json`. | adopted |  |
+| 2026-12-24 | PUB-D-36 — Database-index skills are not published in this repository | Marc Dugas, 2026-12-24, approved: do not include `neon-decision-grounding` or `neon-repo-index`, or their pointers. | adopted |  |
+| 2026-12-24 | PUB-D-37 — Publish the skill evaluation harness after sanitizing private references. Do not add a `.cursor/local/` overlay directory | Marc Dugas, 2026-12-24, approved: include `scripts/skill_eval/` sanitized of private references, and skip `.cursor/local/` overlays. Fold only generic, public-safe improvements into canonical files. | adopted |  |

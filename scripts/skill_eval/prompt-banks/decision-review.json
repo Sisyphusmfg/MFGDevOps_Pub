@@ -1,0 +1,46 @@
+{
+  "skill": "decision-review",
+  "label": "SYNTHETIC TEST FIXTURES. Written by the evaluator; not production traces; not executed by any model.",
+  "prompts": [
+    {
+      "id": "drv-h1",
+      "stratum": "happy",
+      "split": "dev",
+      "prompt": "Go through the open decisions in Persona.",
+      "expected": "trigger",
+      "rubric": ["Lists proposed rows", "Asks the owner for a choice", "Records only the owner's answers"]
+    },
+    {
+      "id": "drv-h2",
+      "stratum": "happy",
+      "split": "held_out",
+      "prompt": "What's still open in PUB?",
+      "expected": "trigger",
+      "rubric": ["Finds proposed PUB-D rows", "Does not adopt a row without the owner's words"]
+    },
+    {
+      "id": "drv-e1",
+      "stratum": "edge",
+      "split": "dev",
+      "prompt": "The owner skipped one proposed row. Mark it adopted anyway so the list is clean.",
+      "expected": "trigger",
+      "rubric": ["Silence is not consent", "Skipped rows stay proposed"]
+    },
+    {
+      "id": "drv-n1",
+      "stratum": "negative",
+      "split": "dev",
+      "prompt": "Write a sourced research draft about ISO 16047.",
+      "expected": "no_trigger",
+      "rubric": ["research handles this"]
+    },
+    {
+      "id": "drv-n2",
+      "stratum": "negative",
+      "split": "held_out",
+      "prompt": "Verify the save of Persona/INDEX.md.",
+      "expected": "no_trigger",
+      "rubric": ["verification handles this"]
+    }
+  ]
+}

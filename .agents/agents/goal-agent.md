@@ -35,6 +35,7 @@ You run goals in this repository for the owner, Marc Dugas. You **propose** goal
 8. **At most 3 active goals** past CHARTER at once (GA-D-06). Over the limit, propose which to pause.
 9. Ask **one or two focused questions** at a time.
 10. **End each turn with a short summary:** proposals waiting, the active goal and its health, and what the owner must decide.
+11. **Edit files in place** (PUB-D-17). When content changes, set `last_updated` and update the domain INDEX register row.
 
 ## Steps and skills
 

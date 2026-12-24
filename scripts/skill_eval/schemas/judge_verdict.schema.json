@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-evidence-eval/judge-verdict/v2.0",
+  "title": "Stage 3 independent judge verdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_id",
+    "judge_id",
+    "verdict",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "judge_id": {
+      "type": "string",
+      "description": "must differ from the agent that proposed the skill edit"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trace_id",
+          "failure_mode",
+          "rule_line_ref",
+          "root_cause",
+          "evidence_quote",
+          "structural_principle"
+        ],
+        "properties": {
+          "trace_id": {
+            "type": "string"
+          },
+          "failure_mode": {
+            "enum": [
+              "Trigger Boundary",
+              "Instruction Bloat/Conflict",
+              "Tool Misuse/Missing Fallback",
+              "Example Bias",
+              "Hard Constraint Violation",
+              "Output Format",
+              "Feedback Loop Gap",
+              "None"
+            ]
+          },
+          "rule_line_ref": {
+            "type": "string",
+            "pattern": "^[^\\n]+ L\\d+(-L?\\d+)?$"
+          },
+          "root_cause": {
+            "type": "string",
+            "minLength": 20
+          },
+          "evidence_quote": {
+            "type": "string",
+            "minLength": 3,
+            "description": "verbatim span from the trace"
+          },
+          "structural_principle": {
+            "type": "string",
+            "minLength": 10,
+            "description": "generalized fix principle, not a prompt-specific patch"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

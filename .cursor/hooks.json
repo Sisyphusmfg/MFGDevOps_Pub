@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/run-readme-audit.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/run-readme-audit.sh"
+      }
+    ]
+  }
+}
