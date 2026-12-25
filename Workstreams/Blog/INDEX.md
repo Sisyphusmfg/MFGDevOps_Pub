@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: blog
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -20,7 +20,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-24 |
+| Last Updated | 2026-12-25 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -39,7 +39,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 
 | File | Updated | Rank | Description |
 |------|---------|------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-24 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2026-12-25 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-15 | — | Human onboarding. Points at the `AI-Assisted` field |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Agent instructions for this domain |
 | [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | Decision log: BLOG-D-01 to BLOG-D-12. A ready post uses `status: Active` (BLOG-D-11) |
@@ -55,6 +55,7 @@ Posts with `status: Active` appear on the blog from their date (BLOG-D-11). A dr
 | [`posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md`](posts/2026-11-29_Blog_Thank_You_For_Writing_It_Down.md) | 2026-11-29 | Systems | Active | Thank you for writing it down: what a harness engineering article changed in my repositories |
 | [`posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md`](posts/2026-11-29_Blog_IOED_Is_the_FMEA_of_Knowledge.md) | 2026-11-29 | Systems | Active | The illusion of explanatory depth is the FMEA of knowledge |
 | [`posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md`](posts/2026-11-29_Blog_Why_AI_Factory_Needs_Digital_Twin.md) | 2026-11-29 | Systems | Active | Why an AI-Enabled Factory Needs a Digital Twin (Not Just Better Dashboards) |
+| [`posts/2026-12-25_Blog_Hypothesis_Future_AI_Use.md`](posts/2026-12-25_Blog_Hypothesis_Future_AI_Use.md) | 2026-12-25 | AI | Active | A Hypothesis for the Future of AI Use |
 
 ## Agent layer register (outside this folder, owned here)
 
