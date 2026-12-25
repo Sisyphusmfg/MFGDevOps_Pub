@@ -2,17 +2,17 @@
 title: Standards Framework Template
 doc_type: canonical-spec
 domain: Persona
-status: Draft
+status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-24
-agent_grounding: false
+last_updated: 2026-12-25
+agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
 ---
 
 # Standards Framework Template
 
-This file is a reusable skeleton for a new standard in `MFGDevOps_Pub`. It is a Draft template. Agents do not cite it as an adopted standard (`agent_grounding: false`).
+This file is a reusable skeleton for a new standard in `MFGDevOps_Pub`. Marc Dugas approved it on 2026-12-25 as `status: Active` and `agent_grounding: true`. Agents may cite this template. Each new standard copied from the skeleton still starts as Draft until the owner approves it.
 
 The copy-ready block emits the version 2 header (PUB-D-28). Front matter rules live in [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md). POSIWID design steps live in [`POSIWID_Method_Reference.md`](POSIWID_Method_Reference.md) and [`POSIWID_Design_Goal_Agent.md`](POSIWID_Design_Goal_Agent.md).
 

@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-24 |
+| Last Updated | 2026-12-25 |
 
 ## Question → authoritative document
 
@@ -40,15 +40,15 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | Front matter, file naming, decision IDs, and what may be published | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 1 |
 | Why this repo exists, the public-only rule, who merges, where methods live, the grounding rule | [`DECISIONS.md`](DECISIONS.md) PUB-D-01 to PUB-D-07 *(HITL — not for grounding)* | — |
 | How to keep the state of work that spans more than one session (PROGRESS files) | [`Progress_Template.md`](Progress_Template.md) | 1 |
-| How to author a new standard: POSIWID expectations, outputs, controls, requirements, and change log | [`Standards_Framework_Template.md`](Standards_Framework_Template.md) *(Draft)* | 1 |
+| How to author a new standard: POSIWID expectations, outputs, controls, requirements, and change log | [`Standards_Framework_Template.md`](Standards_Framework_Template.md) | 1 |
 | What an agent did recently | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) (format and entries before 2026-11-24) → newest entries are the last files in `Agent_Activity_Log/` | — |
 
 ## Document register (on-disk)
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-24 | 1 | This file — domain router |
-| [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
+| [`INDEX.md`](INDEX.md) | 2026-12-25 | 1 | This file — domain router |
+| [`README.md`](README.md) | 2026-12-25 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
 | [`DECISIONS.md`](DECISIONS.md) | 2026-12-24 | — | HITL *(not for grounding)*. PUB-D-01 through PUB-D-17, plus the version 2 header (PUB-D-18 through PUB-D-28), README conventions (PUB-D-29 through PUB-D-33), the machine-first guide (PUB-D-34), and the skills layout (PUB-D-35 through PUB-D-37) |
 | [`POSIWID_Method_Reference.md`](POSIWID_Method_Reference.md) | 2026-12-15 | 1 | POSIWID method, credited to Stafford Beer (*The Heart of Enterprise*, 1979): background, five questions, design executable with mechanism check, two-container facilitation, root expectations, prompt swaps, diagnostic executable and loop, constant-failure test, diagnostic sequence, adoption, simulations, common mistakes, sources. Moved from Workstreams/POSIWID_Analysis and expanded (PUB-D-05). Draft, `agent_grounding: false` |
@@ -59,7 +59,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 2026-12-15 | 1 | Version 2 header: snake_case keys, seven status values, fixed routing-file headers (PUB-D-18 through PUB-D-28) |
 | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) | 2026-12-15 | — | Agent log format (PUB-D-26) and the entries written before 2026-11-24 (PUB-D-09). New entries are one file each in `Agent_Activity_Log/` (PUB-D-08). Merged entry files keep their header. `agent_grounding: false`. |
 | [`Progress_Template.md`](Progress_Template.md) | 2026-12-15 | 1 | Progress file template and rules for work that spans sessions (PUB-D-16). Active files in `Progress/` are registered here when created |
-| [`Standards_Framework_Template.md`](Standards_Framework_Template.md) | 2026-12-24 | 1 | Reusable skeleton for a new standard: version 2 header, POSIWID expectations, outputs, controls, requirements, change log, and appendix. Draft, `agent_grounding: false` |
+| [`Standards_Framework_Template.md`](Standards_Framework_Template.md) | 2026-12-25 | 1 | Reusable skeleton for a new standard: version 2 header, POSIWID expectations, outputs, controls, requirements, change log, and appendix. Active, `agent_grounding: true` (approved by Marc Dugas on 2026-12-25) |
 | [`Progress/PROGRESS_Purpose_Accounts.md`](Progress/PROGRESS_Purpose_Accounts.md) | 2026-12-15 | — | Active: accounts and saved work for purpose.sisyphusdev.com (SDEV-D-14) |
 
 ## Agent layer register (outside this folder, owned here)
