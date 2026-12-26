@@ -4,7 +4,7 @@ doc_type: decisions-log
 domain: Blog
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-26
 agent_grounding: false
 agent_maintenance: true
 ---
@@ -26,4 +26,4 @@ Why things are the way they are. Not for citing as fact.
 | 2026-11-25 | BLOG-D-09 — Scheduling uses `Status: Published` with a future `date` (from BLOG-D-05) | Split from BLOG-D-05 on 2026-12-15 so each row holds one decision (PUB-D-11). The replaced clause was: `Status: Published` with a future `date` is the scheduled post. Replaced by BLOG-D-11. | superseded | BLOG-D-11 |
 | 2026-11-25 | BLOG-D-10 — A post comes here only when it is ready, with `Status: Published` (from BLOG-D-06) | Split from BLOG-D-06 on 2026-12-15 so each row holds one decision (PUB-D-11). The replaced clause was: a ready post uses `Status: Published`. Replaced by BLOG-D-11. | superseded | BLOG-D-11 |
 | 2026-12-15 | BLOG-D-11 — A post is ready when `status` is `Active` | Marc Dugas, 2026-12-15, asked to apply the metadata standard, whose `status` list has no `Published` (PUB-D-21, PUB-D-25). Merging a pull request with `status: Active` publishes the post. A future `date` on that post is the schedule (BLOG-D-05). `status: Draft` still stops the build (BLOG-D-06). The site still renders `title` as the headline. | adopted |  |
-| 2026-12-15 | BLOG-D-12 — A blog post `title` stays the published headline | The migration rule (PUB-D-19) would append `Document Type` to `title`. The site renders `title`, so appending would change the live headline. This row is proposed until Marc adopts or rejects it. The four posts keep the headline they already had. | proposed |  |
+| 2026-12-15 | BLOG-D-12 — A blog post `title` stays the published headline | The migration rule (PUB-D-19) would append `Document Type` to `title`. The site renders `title`, so appending would change the live headline. Blog posts keep the clean published headline as `title`. Adopted by Marc Dugas on 2026-12-26. His words: "BLOG-D-12 is adopted." | adopted |  |

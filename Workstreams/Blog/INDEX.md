@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: blog
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -20,7 +20,7 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 |-------|-------|
 | Domain | blog |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-26 |
 | Parent | Root [`README.md`](../../README.md) |
 
 ## Question → authoritative document
@@ -39,10 +39,10 @@ The sisyphusdev blog at `blog.sisyphusdev.com`: one Markdown file per post in `p
 
 | File | Updated | Rank | Description |
 |------|---------|------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-25 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2026-12-26 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-15 | — | Human onboarding. Points at the `AI-Assisted` field |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Agent instructions for this domain |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-12-15 | — | Decision log: BLOG-D-01 to BLOG-D-12. A ready post uses `status: Active` (BLOG-D-11) |
+| [`DECISIONS.md`](DECISIONS.md) | 2026-12-26 | — | Decision log: BLOG-D-01 to BLOG-D-12. A ready post uses `status: Active` (BLOG-D-11). A blog post `title` stays the published headline (BLOG-D-12) |
 | [`Post_Template.md`](Post_Template.md) | 2026-12-15 | 1 | Post front matter, including optional `AI-Assisted: yes` (BLOG-D-07), file naming, the Markdown the build supports, how to publish and how to schedule a post (BLOG-D-05, weekly Monday check, SDEV-D-13); a draft is not filed here (BLOG-D-06) |
 
 ## Post register
