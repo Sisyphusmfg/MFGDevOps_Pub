@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-25
+last_updated: 2026-12-29
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-29 |
 
 ## Question → authoritative document
 
@@ -47,7 +47,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-25 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2026-12-29 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-25 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
 | [`DECISIONS.md`](DECISIONS.md) | 2026-12-24 | — | HITL *(not for grounding)*. PUB-D-01 through PUB-D-17, plus the version 2 header (PUB-D-18 through PUB-D-28), README conventions (PUB-D-29 through PUB-D-33), the machine-first guide (PUB-D-34), and the skills layout (PUB-D-35 through PUB-D-37) |
@@ -55,7 +55,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`POSIWID_Diagnostic_Grounding.md`](POSIWID_Diagnostic_Grounding.md) | 2026-12-15 | 1 | Which POSIWID files can be cited: diagnostics true by default, designs after approval, drafts and simulations never (PUB-D-06) |
 | [`POSIWID_Design_Goal_Agent.md`](POSIWID_Design_Goal_Agent.md) | 2026-12-15 | 1 | POSIWID design of the goal agent: expectations, outputs, gates, AI rules, limits and cadence, goal parts, pace and health, reviews, closing, measurable change, where it is carried out. Replaces Workstreams/Goal_Agent/Goal_Method_Reference.md (PUB-D-05). Draft, `agent_grounding: false` |
 | [`Machine_First_Method.md`](Machine_First_Method.md) | 2026-12-15 | 1 | Machine-first method: domains, four files, two-hop routing, front matter, authority, decision table, keeping it true (PUB-D-12). README is citable for what the folder is; question routing stays in INDEX (PUB-D-23) |
-| [`Machine_First_Guide.md`](Machine_First_Guide.md) | 2026-12-15 | 1 | Where each machine-first rule lives. `status: Active`, `agent_grounding: true` (PUB-D-34) |
+| [`Machine_First_Guide.md`](Machine_First_Guide.md) | 2026-12-29 | 1 | Where each machine-first rule lives, including how to write a standard from the framework template, the Relationships field on a new decision row, and the GitHub repo-authoring skill. `status: Active`, `agent_grounding: true` (PUB-D-34) |
 | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 2026-12-15 | 1 | Version 2 header: snake_case keys, seven status values, fixed routing-file headers (PUB-D-18 through PUB-D-28) |
 | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) | 2026-12-15 | — | Agent log format (PUB-D-26) and the entries written before 2026-11-24 (PUB-D-09). New entries are one file each in `Agent_Activity_Log/` (PUB-D-08). Merged entry files keep their header. `agent_grounding: false`. |
 | [`Progress_Template.md`](Progress_Template.md) | 2026-12-15 | 1 | Progress file template and rules for work that spans sessions (PUB-D-16). Active files in `Progress/` are registered here when created |
