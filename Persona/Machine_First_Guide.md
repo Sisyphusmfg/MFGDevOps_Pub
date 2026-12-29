@@ -74,7 +74,7 @@ Copy [`Standards_Framework_Template.md`](Standards_Framework_Template.md). The s
 
 ## Decisions
 
-Open the domain `DECISIONS.md` before citing a row. The index names the file. The file is the decision. Answering agents still do not ground on it.
+Open the domain `DECISIONS.md` before citing a row. The index names the file. The file is the decision. Answering agents still do not ground on it. How decisions are managed is [`Decision_Management_Specification.md`](Decision_Management_Specification.md) (PUB-D-47).
 
 PUB-D-10 set the table to Date, Decision, Rationale, Status, Superseded by. Decision status is `proposed`, `adopted`, `superseded`, or `rejected`. `Superseded by` holds the replacing ID only when status is `superseded`.
 
@@ -82,7 +82,7 @@ PUB-D-11: each row holds one decision. To replace part of a row, split that part
 
 Agents assign the next free ID and check open pull requests so two branches do not take the same number. Marc adopts or rejects. An agent records what he said.
 
-A new decision row carries a Relationships field at the end of the Rationale cell. The field is separated from the rest of the rationale by the last `<br>Relationships:` in that cell. Write either `Relationships: relies-on=<ids>; amends=<ids>; split-from=<ids>; separate-from=<ids>; history=<ids>.` or `Relationships: none.` The five kinds are `relies-on`, `amends`, `split-from`, `separate-from`, and `history`. Replacement stays only in `Superseded by`. The field stores the canonical decision ID. Reliance and format checks are advisory. When a row is superseded or rejected, list the rows that rely on it or amend it. Existing rows are not rewritten in bulk.
+A new decision row carries a Relationships field at the end of the Rationale cell (PUB-D-38). The field is separated from the rest of the rationale by the last `<br>Relationships:` in that cell. Write either `Relationships: relies-on=<ids>; amends=<ids>; split-from=<ids>; separate-from=<ids>; history=<ids>.` or `Relationships: none.` The five kinds are `relies-on`, `amends`, `split-from`, `separate-from`, and `history` (PUB-D-39). Replacement stays only in `Superseded by` (PUB-D-40). The field stores the canonical decision ID (PUB-D-41). A reliance flag stays advisory (PUB-D-42). The format check stays advisory (PUB-D-46). When a row is superseded or rejected, list the rows that rely on it or amend it (PUB-D-43). Later consumers store typed relationships from the field (PUB-D-44). Existing rows are rewritten only for a review set after Marc reviews that case (PUB-D-45). The grammar is §2.2 of the specification.
 
 ## Pull request lifecycle
 
