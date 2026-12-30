@@ -4,7 +4,7 @@ doc_type: canonical-spec
 domain: Persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-15
+last_updated: 2026-12-29
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -68,15 +68,21 @@ Change `last_updated` only when the file's content changes (PUB-D-27). A header-
 
 [`../scripts/check_front_matter.py`](../scripts/check_front_matter.py) fails a pull request when Markdown it adds or changes misses a required key or uses a value that is not allowed (PUB-D-22). Untouched files that miss the rules warn. The job is `front-matter` in [`.github/workflows/front-matter-yaml.yml`](../.github/workflows/front-matter-yaml.yml).
 
+## Writing a standard or specification
+
+Copy [`Standards_Framework_Template.md`](Standards_Framework_Template.md). The skeleton is a POSIWID summary (Expectations, Expected Outputs, Output Control), Functional Requirements, Change Log, and Appendix. A new copy starts as Draft until Marc approves it.
+
 ## Decisions
 
-Open the domain `DECISIONS.md` before citing a row. The index names the file. The file is the decision. Answering agents still do not ground on it.
+Open the domain `DECISIONS.md` before citing a row. The index names the file. The file is the decision. Answering agents still do not ground on it. How decisions are managed is [`Decision_Management_Specification.md`](Decision_Management_Specification.md) (PUB-D-47).
 
 PUB-D-10 set the table to Date, Decision, Rationale, Status, Superseded by. Decision status is `proposed`, `adopted`, `superseded`, or `rejected`. `Superseded by` holds the replacing ID only when status is `superseded`.
 
 PUB-D-11: each row holds one decision. To replace part of a row, split that part out first and mark it `superseded`.
 
 Agents assign the next free ID and check open pull requests so two branches do not take the same number. Marc adopts or rejects. An agent records what he said.
+
+A new decision row carries a Relationships field at the end of the Rationale cell (PUB-D-38). The field is separated from the rest of the rationale by the last `<br>Relationships:` in that cell. Write either `Relationships: relies-on=<ids>; amends=<ids>; split-from=<ids>; separate-from=<ids>; history=<ids>.` or `Relationships: none.` The five kinds are `relies-on`, `amends`, `split-from`, `separate-from`, and `history` (PUB-D-39). Replacement stays only in `Superseded by` (PUB-D-40). The field stores the canonical decision ID (PUB-D-41). A reliance flag stays advisory (PUB-D-42). The format check stays advisory (PUB-D-46). When a row is superseded or rejected, list the rows that rely on it or amend it (PUB-D-43). Later consumers store typed relationships from the field (PUB-D-44). Existing rows are rewritten only for a review set after Marc reviews that case (PUB-D-45). The grammar is §2.2 of the specification.
 
 ## Pull request lifecycle
 
@@ -114,6 +120,7 @@ These skills operate the model above. One-line purpose is the skill's own descri
 | Skill | What it does | Path |
 |-------|----------------|------|
 | machine-first-scaffold | Scaffolds a folder into INDEX, DECISIONS, AGENTS, and README. | [`.agents/skills/machine-first-scaffold/SKILL.md`](../.agents/skills/machine-first-scaffold/SKILL.md) |
+| machine-first-github-repo-authoring | Pre-PR checklist: front matter, titles, INDEX registration, activity log, and checks. | [`.agents/skills/machine-first-github-repo-authoring/SKILL.md`](../.agents/skills/machine-first-github-repo-authoring/SKILL.md) |
 | decision-review | Walks `proposed` rows with the owner and records the choice the owner made. | [`.agents/skills/decision-review/SKILL.md`](../.agents/skills/decision-review/SKILL.md) |
 | goal-execution, goal-plan, goal-checkin, goal-review, goal-close | The steps of a goal. | [`../Workstreams/Goal_Agent/INDEX.md`](../Workstreams/Goal_Agent/INDEX.md) |
 | posiwid-analysis, posiwid-measurement-simulator | POSIWID modes, and predicting the result of a change. | [`../Workstreams/POSIWID_Analysis/INDEX.md`](../Workstreams/POSIWID_Analysis/INDEX.md) |
