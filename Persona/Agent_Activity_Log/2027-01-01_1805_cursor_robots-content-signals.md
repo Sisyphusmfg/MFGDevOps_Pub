@@ -7,7 +7,7 @@ last_updated: 2027-01-01
 agent_grounding: false
 Agent: Cursor cloud agent
 Timestamp: "2027-01-01T18:05:15-0500"
-Pull Request: this pull request
+Pull Request: https://github.com/Sisyphusmfg/MFGDevOps_Pub/pull/49
 Decisions: PUB-D-03, PUB-D-04, PUB-D-08, PUB-D-13, SDEV-D-05
 ---
 
