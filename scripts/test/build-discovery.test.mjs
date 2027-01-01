@@ -63,7 +63,9 @@ test("the build emits cards, llms.txt, sitemaps, markdown, canonical links and J
   }
 
   const robots = readFileSync("dist/robots.txt", "utf8");
-  assert.ok(robots.startsWith("User-agent: *\nAllow: /\n"));
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/m);
   assert.doesNotMatch(robots, /Disallow/i);
   for (const host of ["sisyphusdev.com", "www.sisyphusdev.com", "purpose.sisyphusdev.com", "blog.sisyphusdev.com"]) {
     assert.ok(robots.includes(`Sitemap: https://${host}/sitemap.xml`), host);
