@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -22,8 +24,15 @@ jobs:
       - name: Run INDEX register audit
         run: python3 .cursor/scripts/readme_audit.py
 
+      - name: Run README drift prevention audit
+        if: github.event_name == 'pull_request'
+        run: python3 .cursor/scripts/readme_audit_pub.py --live-only --base "${{ github.event.pull_request.base.sha }}"
+
       - name: Kit integrity tests
         run: python3 .cursor/scripts/tests/test_kit_integrity.py
 
       - name: Document chunk tests
         run: python3 .cursor/scripts/tests/test_document_chunk.py
+
+      - name: README drift prevention tests
+        run: python3 .cursor/scripts/tests/test_readme_audit_pub.py

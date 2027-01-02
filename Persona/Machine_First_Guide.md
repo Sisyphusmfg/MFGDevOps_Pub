@@ -4,7 +4,7 @@ doc_type: canonical-spec
 domain: Persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -45,6 +45,24 @@ README roles (PUB-D-29 through PUB-D-33):
 | PUB-D-33 | Each system is explained in exactly one README. Other READMEs link to it. |
 
 A README does not name or link any `Sisyphusmfg` repository other than `MFGDevOps_Pub` (PUB-D-03).
+
+## README drift prevention
+
+Marc Dugas adopted these controls on 2027-01-02. His words: "Implement the updated standard in the rest of my active GitHub repositories."
+
+| ID | Rule |
+|----|------|
+| PUB-D-48 | `LIVE_SCOPES` in [`.cursor/scripts/readme_audit_pub.py`](../.cursor/scripts/readme_audit_pub.py) is the single canonical live-domain list. |
+| PUB-D-49 | Root [`AGENTS.md`](../AGENTS.md) § Domains points at `LIVE_SCOPES`. It does not repeat the domain list from the root README. |
+| PUB-D-50 | The root README and each live domain README do not hard-code a decision ceiling. |
+| PUB-D-51 | The root README and each live domain README do not duplicate an `INDEX.md` register. The root README still routes to each domain (PUB-D-31). |
+| PUB-D-52 | `python3 .cursor/scripts/readme_audit_pub.py --live-only` requires 0 missing and 0 unregistered files in the live domains and in `scripts/`. |
+| PUB-D-53 | The same command flags a stale decision ceiling on the root README and each live domain README. |
+| PUB-D-54 | `--base <ref>` fails when a substantively changed Markdown file has an INDEX row date older than its `last_updated`. A header-only edit that leaves `last_updated` unchanged is exempt. |
+| PUB-D-55 | `--base <ref>` fails when a changed registered non-Markdown file has an INDEX row date older than the pull-request date. |
+| PUB-D-56 | This guide records the controls above. |
+
+CI runs the audit and its unit tests in [`.github/workflows/agent-kit-audit.yml`](../.github/workflows/agent-kit-audit.yml). Print the live list with `python3 .cursor/scripts/readme_audit_pub.py --print-scopes`.
 
 ## Routing
 
@@ -102,6 +120,7 @@ CI jobs that enforce a row:
 | [`.github/workflows/activity-log-entry.yml`](../.github/workflows/activity-log-entry.yml) | `activity-entry` | PUB-D-13 |
 | [`.github/workflows/secret-scan.yml`](../.github/workflows/secret-scan.yml) | `secret-scan` | PUB-D-15 |
 | [`.github/workflows/public-link-check.yml`](../.github/workflows/public-link-check.yml) | `check` | PUB-D-03 |
+| [`.github/workflows/agent-kit-audit.yml`](../.github/workflows/agent-kit-audit.yml) | `audit` | PUB-D-52, PUB-D-53, PUB-D-54, PUB-D-55 |
 
 ## Housekeeping
 
