@@ -3,7 +3,7 @@ title: MFGDevOps_Pub — Overview
 doc_type: readme-index
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-24
+last_updated: 2027-01-02
 agent_grounding: true
 agent_maintenance: true
 ---
@@ -37,7 +37,7 @@ The public, machine-first workspace for Sisyphus Manufacturing: tools, methods a
 ## Rules of the road
 
 - Every domain folder has INDEX / DECISIONS / AGENTS / README. Operated workstreams also keep a `*_Status.md`.
-- New domain: copy an existing domain's four files, then add a row here and in [`AGENTS.md`](AGENTS.md).
+- New domain: copy an existing domain's four files, then add a row here and add the folder to `LIVE_SCOPES` in [`.cursor/scripts/readme_audit_pub.py`](.cursor/scripts/readme_audit_pub.py). The domain `INDEX.md` holds the file register. This README does not copy that register and does not hard-code a decision ceiling.
 - Projects published here are written for a public reader (PUB-D-02). Each one becomes its own domain under `Workstreams/`. When it has a usable app, it also gets a card on sisyphusdev.com.
 - Secrets (passwords, passphrases, tokens, keys, account or ID numbers) are **never** stored in this tree.
 - License: [`LICENSE`](LICENSE).

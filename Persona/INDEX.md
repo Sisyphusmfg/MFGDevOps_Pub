@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: persona
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2027-01-02 |
 
 ## Question → authoritative document
 
@@ -31,7 +31,7 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | Which POSIWID files (diagnostics, designs, drafts, simulations) an agent may cite | [`POSIWID_Diagnostic_Grounding.md`](POSIWID_Diagnostic_Grounding.md) | 1 |
 | How AI manages goals: gates, AI rules, limits, pace and health, reviews, closing | [`POSIWID_Design_Goal_Agent.md`](POSIWID_Design_Goal_Agent.md) *(Draft)* | 1 |
 | How machine-first works: domains, the four files, two-hop routing, authority, the decision table, keeping it true | [`Machine_First_Method.md`](Machine_First_Method.md) | 1 |
-| Where each machine-first rule lives | [`Machine_First_Guide.md`](Machine_First_Guide.md) | 1 |
+| Where each machine-first rule lives, including README drift prevention | [`Machine_First_Guide.md`](Machine_First_Guide.md) | 1 |
 | How to scaffold a new domain | [`../.agents/skills/machine-first-scaffold/SKILL.md`](../.agents/skills/machine-first-scaffold/SKILL.md) | 1 |
 | How to rewrite English into ASD-STE100, including Practical mode at about 80% compliance | [`../.agents/skills/asd-ste100/SKILL.md`](../.agents/skills/asd-ste100/SKILL.md) | 1 |
 | How to author a new shared skill, and how to evaluate one | [`../.agents/skills/create-auditable-skill/SKILL.md`](../.agents/skills/create-auditable-skill/SKILL.md) · [`../scripts/skill_eval/Skill_Eval_Harness.md`](../scripts/skill_eval/Skill_Eval_Harness.md) | 1 |
@@ -48,15 +48,15 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-29 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2027-01-02 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-29 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
-| [`DECISIONS.md`](DECISIONS.md) | 2026-12-29 | — | HITL *(not for grounding)*. PUB-D-01 through PUB-D-17, plus the version 2 header (PUB-D-18 through PUB-D-28), README conventions (PUB-D-29 through PUB-D-33), the machine-first guide (PUB-D-34), the skills layout (PUB-D-35 through PUB-D-37), and decision relationship metadata (PUB-D-38 through PUB-D-47) |
+| [`DECISIONS.md`](DECISIONS.md) | 2027-01-02 | — | HITL *(not for grounding)*. Repo-wide decisions, including README drift prevention (PUB-D-48 onward) |
 | [`POSIWID_Method_Reference.md`](POSIWID_Method_Reference.md) | 2026-12-15 | 1 | POSIWID method, credited to Stafford Beer (*The Heart of Enterprise*, 1979): background, five questions, design executable with mechanism check, two-container facilitation, root expectations, prompt swaps, diagnostic executable and loop, constant-failure test, diagnostic sequence, adoption, simulations, common mistakes, sources. Moved from Workstreams/POSIWID_Analysis and expanded (PUB-D-05). Draft, `agent_grounding: false` |
 | [`POSIWID_Diagnostic_Grounding.md`](POSIWID_Diagnostic_Grounding.md) | 2026-12-15 | 1 | Which POSIWID files can be cited: diagnostics true by default, designs after approval, drafts and simulations never (PUB-D-06) |
 | [`POSIWID_Design_Goal_Agent.md`](POSIWID_Design_Goal_Agent.md) | 2026-12-15 | 1 | POSIWID design of the goal agent: expectations, outputs, gates, AI rules, limits and cadence, goal parts, pace and health, reviews, closing, measurable change, where it is carried out. Replaces Workstreams/Goal_Agent/Goal_Method_Reference.md (PUB-D-05). Draft, `agent_grounding: false` |
 | [`Machine_First_Method.md`](Machine_First_Method.md) | 2026-12-15 | 1 | Machine-first method: domains, four files, two-hop routing, front matter, authority, decision table, keeping it true (PUB-D-12). README is citable for what the folder is; question routing stays in INDEX (PUB-D-23) |
-| [`Machine_First_Guide.md`](Machine_First_Guide.md) | 2026-12-29 | 1 | Where each machine-first rule lives, including how to write a standard from the framework template, the decision management specification, the Relationships field on a new decision row, and the GitHub repo-authoring skill. `status: Active`, `agent_grounding: true` (PUB-D-34) |
+| [`Machine_First_Guide.md`](Machine_First_Guide.md) | 2027-01-02 | 1 | Where each machine-first rule lives, including how to write a standard from the framework template, the decision management specification, the Relationships field on a new decision row, the GitHub repo-authoring skill, and README drift prevention. `status: Active`, `agent_grounding: true` (PUB-D-34, PUB-D-56) |
 | [`Artifact_Metadata_Standard.md`](Artifact_Metadata_Standard.md) | 2026-12-15 | 1 | Version 2 header: snake_case keys, seven status values, fixed routing-file headers (PUB-D-18 through PUB-D-28) |
 | [`Agent_Activity_Log.md`](Agent_Activity_Log.md) | 2026-12-15 | — | Agent log format (PUB-D-26) and the entries written before 2026-11-24 (PUB-D-09). New entries are one file each in `Agent_Activity_Log/` (PUB-D-08). Merged entry files keep their header. `agent_grounding: false`. |
 | [`Progress_Template.md`](Progress_Template.md) | 2026-12-15 | 1 | Progress file template and rules for work that spans sessions (PUB-D-16). Active files in `Progress/` are registered here when created |
@@ -80,9 +80,13 @@ Repo-wide rules for `MFGDevOps_Pub`: the methods that agents follow (POSIWID and
 | [`../scripts/skill_eval/Skill_Eval_Harness.md`](../scripts/skill_eval/Skill_Eval_Harness.md) | 2026-12-24 | 1 | Skill evaluation harness: static checks, link checks, and fixture self-test |
 | [`../scripts/check_decision_id_collisions.py`](../scripts/check_decision_id_collisions.py) | 2026-12-24 | 1 | Fails a pull request that reuses a decision ID |
 | [`../.cursor/scripts/readme_audit.py`](../.cursor/scripts/readme_audit.py) | 2026-12-24 | 1 | INDEX register and grounding audit |
+| [`../.cursor/scripts/readme_audit_pub.py`](../.cursor/scripts/readme_audit_pub.py) | 2027-01-02 | 1 | Canonical `LIVE_SCOPES` list, live-only register audit, README decision-ceiling check, and INDEX date freshness check (PUB-D-48, PUB-D-52, PUB-D-53, PUB-D-54, PUB-D-55) |
+| [`../.cursor/scripts/tests/test_readme_audit_pub.py`](../.cursor/scripts/tests/test_readme_audit_pub.py) | 2027-01-02 | — | Unit tests for `readme_audit_pub.py` |
 | [`../.cursor/scripts/document_chunk.py`](../.cursor/scripts/document_chunk.py) | 2026-12-24 | 1 | Markdown stats, outline, extract, and split |
+| [`../scripts/skill_eval/`](../scripts/skill_eval/) | 2027-01-02 | — | Skill evaluation harness folder. The Markdown harness stays on its own row. Folder row covers the remaining files (PUB-D-52) |
+| [`../scripts/tests/`](../scripts/tests/) | 2027-01-02 | — | Python unit tests and fixtures for repo check scripts (PUB-D-52) |
 | [`../.github/workflows/decision-id-collision.yml`](../.github/workflows/decision-id-collision.yml) | 2026-12-24 | — | Runs the decision-ID collision check on every pull request |
-| [`../.github/workflows/agent-kit-audit.yml`](../.github/workflows/agent-kit-audit.yml) | 2026-12-24 | — | Runs the INDEX register audit and kit tests on every pull request |
+| [`../.github/workflows/agent-kit-audit.yml`](../.github/workflows/agent-kit-audit.yml) | 2027-01-02 | — | Runs the INDEX register audit, the README drift prevention audit, and kit tests on every pull request |
 | [`../scripts/check_activity_entry.py`](../scripts/check_activity_entry.py) | 2026-12-15 | 1 | Fails a pull request with no new activity-log entry, or one whose version 2 header is malformed (PUB-D-13, PUB-D-26). Run `python3 scripts/check_activity_entry.py <base-sha> [<head-sha>]` |
 | [`../scripts/check_front_matter.py`](../scripts/check_front_matter.py) | 2026-12-15 | 1 | Fails a pull request when Markdown it adds or changes misses the version 2 header (PUB-D-22). Run `python3 scripts/check_front_matter.py --base <base-sha>` |
 | [`../.github/workflows/activity-log-entry.yml`](../.github/workflows/activity-log-entry.yml) | 2026-11-25 | — | Runs the activity-entry check on every pull request |

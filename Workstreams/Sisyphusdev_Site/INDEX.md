@@ -4,7 +4,7 @@ doc_type: readme-index
 domain: sisyphusdev-site
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 agent_grounding: true
 agent_maintenance: true
 authority_rank: 1
@@ -21,7 +21,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 |-------|-------|
 | Authority | Domain INDEX — canonical routing |
 | Owner | Marc Dugas |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 
 ## Question → authoritative document
 
@@ -49,7 +49,7 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 
 | File | Date | authority_rank | Description |
 |------|------|----------------|-------------|
-| [`INDEX.md`](INDEX.md) | 2026-12-23 | 1 | This file — domain router |
+| [`INDEX.md`](INDEX.md) | 2027-01-02 | 1 | This file — domain router |
 | [`README.md`](README.md) | 2026-12-15 | — | Human onboarding |
 | [`AGENTS.md`](AGENTS.md) | 2026-12-15 | — | Domain agent instructions |
 | [`POSIWID_Design_Purpose_Accounts.md`](POSIWID_Design_Purpose_Accounts.md) | 2026-11-25 | 1 | Draft POSIWID design: optional sign-in (Neon Auth), personal and team spaces, Neon Postgres with row-level security, Worker `/api/*`, account approval by Marc (SDEV-D-19), decisions D1–D6 (all but D4 decided), phases P0–P6, measurable change |
@@ -66,6 +66,9 @@ sisyphusdev.com is the active place to use the apps Marc builds. This domain hol
 | [`../../scripts/build-llms.mjs`](../../scripts/build-llms.mjs) | 2026-12-23 | 1 | Writes `dist/llms.txt` from `apps.json` and the built pages' descriptions (MPUB-D-05). Every app is listed, plus privacy, accessibility and feedback. Run `node --test scripts/test/build-llms.test.mjs` |
 | [`../../scripts/build-discovery.mjs`](../../scripts/build-discovery.mjs) | 2027-01-01 | 1 | Writes one sitemap per host, a markdown alternate of the home page, `/privacy.md`, `/feedback.md`, each tool and each blog page, one canonical link and JSON-LD on each content page (MPUB-D-30). Checks that `robots.txt` keeps `User-agent: *`, `Allow: /`, the Content-Signal line, and the four Sitemap lines. Uses [`../../scripts/html-to-markdown.mjs`](../../scripts/html-to-markdown.mjs). Run `node --test scripts/test/build-discovery.test.mjs` |
 | [`../../scripts/html-to-markdown.mjs`](../../scripts/html-to-markdown.mjs) | 2026-12-14 | — | Turns a built HTML page into Markdown of its visible text for the markdown alternates |
+| [`../../scripts/test/build-home.test.mjs`](../../scripts/test/build-home.test.mjs) | 2027-01-02 | — | Tests for homepage card writing. Run `node --test scripts/test/build-home.test.mjs` |
+| [`../../scripts/test/build-llms.test.mjs`](../../scripts/test/build-llms.test.mjs) | 2027-01-02 | — | Tests for `/llms.txt`. Run `node --test scripts/test/build-llms.test.mjs` |
+| [`../../scripts/test/build-discovery.test.mjs`](../../scripts/test/build-discovery.test.mjs) | 2027-01-02 | — | Tests for sitemaps, markdown alternates, canonical links, JSON-LD, and the `robots.txt` Content-Signal line. Run `node --test scripts/test/build-discovery.test.mjs` |
 | [`site/public/index.html`](site/public/index.html) | 2026-12-23 | 1 | Home page and app directory. The build fills the cards from `apps.json`. Status filters hide and show those cards. Header uses `/logo-small.png`. Footer links to `/privacy`, `/accessibility` and `/feedback` |
 | [`site/public/privacy.html`](site/public/privacy.html) | 2026-12-23 | 1 | Privacy notice. Assets HTML handling serves this file at `/privacy` with status 200. Readable without JavaScript. Effective 2026-12-23. Discloses the `/feedback` form and states that CCPA/CPRA apply to sisyphusdev.com. The build writes `/privacy.md`. Footer links to `/accessibility` and `/feedback` |
 | [`site/public/accessibility.html`](site/public/accessibility.html) | 2026-12-23 | 1 | Accessibility statement (MPUB-D-42). Assets HTML handling serves this file at `/accessibility` with status 200 on every host. States a WCAG 2.1 Level AA target, known limits, and a report address. Readable without JavaScript. The home list is in the HTML (MPUB-D-04); the tool forms and the status filters need JavaScript. Last reviewed 2026-12-23. Not a conformance claim |

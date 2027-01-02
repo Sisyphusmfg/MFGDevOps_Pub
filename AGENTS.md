@@ -3,7 +3,7 @@ title: MFGDevOps_Pub — Agent Instructions
 doc_type: agent-instructions
 status: Active
 contributed_by: Marc Dugas
-last_updated: 2026-12-24
+last_updated: 2027-01-02
 agent_grounding: false
 agent_maintenance: false
 ---
@@ -111,15 +111,7 @@ Design artifacts use `doc_type: posiwid-design`. Diagnostics use `doc_type: fore
 
 ## Domains
 
-| Domain | INDEX |
-|--------|-------|
-| Persona | [`Persona/INDEX.md`](Persona/INDEX.md) |
-| Reference | [`Reference/INDEX.md`](Reference/INDEX.md) |
-| Sisyphusdev_Site | [`Workstreams/Sisyphusdev_Site/INDEX.md`](Workstreams/Sisyphusdev_Site/INDEX.md) |
-| POSIWID_Analysis | [`Workstreams/POSIWID_Analysis/INDEX.md`](Workstreams/POSIWID_Analysis/INDEX.md) |
-| Goal_Agent | [`Workstreams/Goal_Agent/INDEX.md`](Workstreams/Goal_Agent/INDEX.md) |
-| Blog | [`Workstreams/Blog/INDEX.md`](Workstreams/Blog/INDEX.md) |
-| Product_Lifecycle | [`Workstreams/Product_Lifecycle/INDEX.md`](Workstreams/Product_Lifecycle/INDEX.md) |
+The live domain folders are `LIVE_SCOPES` in [`.cursor/scripts/readme_audit_pub.py`](.cursor/scripts/readme_audit_pub.py). Print them with `python3 .cursor/scripts/readme_audit_pub.py --print-scopes`. Root [`README.md`](README.md) routes to each domain INDEX. This file does not repeat that list.
 
 ## Hard rules
 
