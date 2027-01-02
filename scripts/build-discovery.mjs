@@ -191,8 +191,15 @@ function injectHead(html, { canonical, markdown, data }) {
 }
 
 export function assertRobots(text) {
-  if (!text.startsWith("User-agent: *\nAllow: /\n")) {
+  const body = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== "" && !line.startsWith("#"));
+  if (body[0] !== "User-agent: *" || !body.includes("Allow: /")) {
     throw new Error("build-discovery: robots.txt allow policy must stay User-agent: * / Allow: / (MPUB-D-25)");
+  }
+  if (!body.includes("Content-Signal: search=yes, ai-input=yes, ai-train=yes")) {
+    throw new Error("build-discovery: robots.txt is missing Content-Signal: search=yes, ai-input=yes, ai-train=yes");
   }
   if (/^\s*Disallow\s*:/im.test(text)) throw new Error("build-discovery: robots.txt must not disallow a path");
   for (const host of SITEMAP_HOSTS) {

@@ -3,7 +3,7 @@ title: Site Deploy Procedure — sisyphusdev.com — Build, preview, deploy, add
 doc_type: procedure
 status: Draft
 contributed_by: Marc Dugas
-last_updated: 2026-12-23
+last_updated: 2027-01-01
 agent_grounding: false
 agent_maintenance: true
 authority_rank: 1
@@ -51,7 +51,7 @@ The Worker script [`worker/index.mjs`](worker/index.mjs) runs before the static 
 | Markdown alternate | `/index.md`, `/privacy.md`, `/feedback.md`, `/posiwid/index.md`, `/design/index.md`, `/goals/index.md`, `/blog/index.md` and `/blog/<slug>/index.md`, linked with `<link rel="alternate" type="text/markdown">`. Served as `text/markdown` |
 | Canonical link and JSON-LD | One `<link rel="canonical">` and one `application/ld+json` block on each content page. The 404 page is a template for missing URLs, so it has neither |
 
-`robots.txt` stays `User-agent: *` and `Allow: /` (MPUB-D-25). It also names the four sitemaps. It has no `Disallow`.
+`robots.txt` stays `User-agent: *` and `Allow: /` (MPUB-D-25). Under that group it states `Content-Signal: search=yes, ai-input=yes, ai-train=yes` (owner decision, Jan 1, 2027) and includes Cloudflare's CC0 Content Signals Policy comment block. It also names the four sitemaps. It has no `Disallow`. The same file is served at `/robots.txt` on sisyphusdev.com, www, purpose and blog, so HTML pages and Markdown alternates share that policy.
 
 **Merging to `main` publishes the site.** Treat every merge that touches these folders, `wrangler.jsonc` or `scripts/build-site.sh` as a publication (PUB-D-04).
 
